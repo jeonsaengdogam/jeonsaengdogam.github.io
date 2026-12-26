@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전생도감</title>
+<meta name="description" content="이름과 생일만 넣으면 여러 번의 전생과 우리 둘의 전생 인연이 나와요. 재미로 보는 전생 테스트예요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전생도감">
+<meta property="og:title" content="전생도감 · 내 전생은 무엇이었을까?">
+<meta property="og:description" content="이름과 생일만 넣으면 여러 번의 전생과 우리 둘의 전생 인연이 나와요. 혼자도, 커플도, 단톡방도.">
+<meta property="og:url" content="https://tkdals1278.github.io/jeonsaengdogam/">
+<meta property="og:image" content="https://tkdals1278.github.io/jeonsaengdogam/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tkdals1278.github.io/jeonsaengdogam/">
+<meta name="claude:search" content="이름과 생일로 여러 번의 전생을 찾아보는 재미용 전생 테스트예요. 전생마다 귀여운 도트 캐릭터와 연표, 여섯 장의 생애 이야기와 웃픈 사건, 전생의 내가 지금의 나에게 쓴 편지, 능력치, 명대사가 나오고, 잠긴 전생은 한 번 공유하면 전부 열려요. 두 사람이나 단톡방 여러 명의 전생을 맞대 같은 시대에 만난 인연도 보여줘요. 노란 바탕에 굵은 테두리 스티커 카드 느낌이에요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6cf,#151227);--hero:light-dark(#ffe15a,#262046);--ink:light-dark(#1b1830,#fff4d6);--sub:light-dark(#5e5672,#bdb4d6);
+--card:light-dark(#ffffff,#211c3b);--soft:light-dark(#fff0b3,#2d2752);--line:light-dark(#1b1830,#fff4d6);--tom:light-dark(#ff4d2e,#ff6b4f);
+--gS:#ff7a3d;--gA:#3d5afe;--gB:#8a5cf6;--gC:#ff7eb6;--sh:light-dark(#1b1830,#000000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,Pretendard,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:0 max(16px,4vw)}
+button,input{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 18px;border-radius:16px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+.btn.main{background:var(--tom);color:#fff;font-family:Jua,sans-serif;font-size:22px;font-weight:400;width:100%;min-height:58px}
+.btn.yel{background:#ffe15a;color:#1b1830}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gA);outline-offset:2px}
+.box{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:4px 4px 0 var(--sh);padding:18px}
+.view[hidden],[hidden]{display:none!important}
+
+/* 첫 화면 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-family:Jua,sans-serif;font-size:24px;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:36px;border:2.5px solid var(--line);border-radius:6px;background:var(--gS);transform:rotate(-8deg);display:inline-block}
+.hero{background:var(--hero);border-bottom:2.5px solid var(--line);padding-bottom:26px}
+.hero h1{font-size:clamp(40px,11vw,52px);margin-top:6px}
+.hero h1 b{font-weight:400;color:var(--tom)}
+.hero p{margin:10px 0 0;color:var(--sub);font-weight:600}
+.fan{display:block;width:100%;max-width:440px;height:auto;margin:10px auto 0}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;border:2.5px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0 14px;background:var(--card);box-shadow:3px 3px 0 var(--sh)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:52px;font-family:Jua,sans-serif;font-size:19px;cursor:pointer;color:var(--sub)}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--gA);outline-offset:-4px}
+fieldset{border:0;margin:0 0 12px;padding:0}
+legend{font-family:Jua,sans-serif;font-size:19px;margin-bottom:6px}
+.row{display:grid;gap:8px}
+.bd{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;margin-top:2px}
+.sel{padding:10px 8px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:22px}
+.pxrow{display:flex;justify-content:center;gap:4px;margin:18px 0 4px;flex-wrap:wrap}
+.pxrow img{width:64px;height:64px;image-rendering:pixelated;animation:bob 1.6s ease-in-out infinite}
+.pxrow img:nth-child(2n){animation-delay:.4s}.pxrow img:nth-child(3n){animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+img.px{image-rendering:pixelated}
+.lab{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+.in{width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:2.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.err{color:var(--tom);font-weight:700;font-size:14px;min-height:22px;margin:8px 0 0}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+
+/* 뽑기 연출 */
+#reveal{position:fixed;inset:0;z-index:20;background:#1b1830;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#fff4d6;cursor:pointer}
+#reveal p{font-family:Jua,sans-serif;font-size:22px;margin:0}
+.flip{width:190px;height:280px;perspective:900px}
+.flip .in3{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:spin 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+.flip .f,.flip .b{position:absolute;inset:0;border:3px solid #fff4d6;border-radius:18px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.flip .b{background:repeating-linear-gradient(45deg,#ff4d2e 0 14px,#ffe15a 14px 28px)}
+.flip .f{transform:rotateY(180deg);flex-direction:column;font-family:Jua,sans-serif;color:#fff}
+.flip .f b{font-size:120px;font-weight:400;line-height:1}
+@keyframes spin{0%{transform:rotateY(0) scale(.8)}55%{transform:rotateY(540deg) scale(1.05)}100%{transform:rotateY(540deg) scale(1)}}
+
+/* 결과 */
+.res{padding:20px 0 10px}
+.gcard{position:relative;border:3px solid var(--line);border-radius:26px;box-shadow:6px 6px 0 var(--sh);padding:20px 20px 22px;color:#fff;overflow:hidden;isolation:isolate}
+.gcard .gl{font-family:Jua,sans-serif;font-size:110px;line-height:.9;position:absolute;right:16px;top:12px;opacity:.95;text-shadow:3px 3px 0 #1b1830}
+.gcard .gn{display:inline-block;background:#1b1830;color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+.gcard h2{font-size:clamp(30px,8.5vw,40px);margin:14px 0 6px;max-width:76%;text-shadow:2px 2px 0 #1b183055}
+.gcard .meta{font-weight:700;opacity:.95}
+.gcard .stamp{position:absolute;right:18px;bottom:16px;border:2.5px solid #fff;border-radius:8px;padding:2px 8px;font-family:Jua,sans-serif;transform:rotate(-8deg)}
+.gS{background:linear-gradient(125deg,#ffcf3f,#ff7a3d 35%,#ff5fa2 65%,#7ad7ff);background-size:220% 220%;animation:holo 5s ease-in-out infinite alternate}
+.gA{background:var(--gA)}.gB{background:var(--gB)}.gC{background:var(--gC)}
+@keyframes holo{to{background-position:100% 100%}}
+.sum{font-family:Jua,sans-serif;font-size:22px;margin:18px 2px 4px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.acts .w{grid-column:1/-1}
+.sec{margin-top:26px}
+.sec>h3{font-size:24px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.sec>h3 i{width:12px;height:12px;border-radius:50%;background:var(--tom);border:2px solid var(--line)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 16px 26px;border-left:2.5px dashed var(--line);margin-left:8px}
+.tl li:last-child{border-left-color:transparent;padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-10px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--hero);border:2.5px solid var(--line)}
+.tl b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:18px}
+.tl p{margin:2px 0 0}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 2.2em;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.bar span{height:16px;border:2px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+.bar span i{display:block;height:100%;background:var(--tom)}
+.bar.pk span i{background:var(--gA)}
+.bar em{font-style:normal;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-weight:700}
+.tot b{font-family:Jua,sans-serif;font-size:30px;font-weight:400}
+.quote{font-family:Jua,sans-serif;font-size:26px;line-height:1.3;text-align:center;padding:22px 16px;position:relative}
+.quote::before,.quote::after{font-size:48px;line-height:0;color:var(--tom);position:relative;top:14px}
+.quote::before{content:"“";margin-right:4px}.quote::after{content:"”";margin-left:4px}
+.traces{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.traces li{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border:2.5px solid var(--line);border-radius:18px;padding:12px;color:#fff;box-shadow:3px 3px 0 var(--sh);min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.mini small{font-weight:800;font-size:12px;background:#1b1830;border-radius:999px;padding:1px 8px;align-self:flex-start}
+.mini b{font-family:Jua,sans-serif;font-weight:400;font-size:19px;line-height:1.2}
+.mini span{font-family:Jua,sans-serif;font-size:34px;line-height:1;align-self:flex-end;text-shadow:2px 2px 0 #1b1830}
+.more{background:var(--ink);color:var(--bg);border:2.5px solid var(--line);border-radius:22px;padding:20px;margin-top:28px}
+.more h3{font-size:24px}
+.more p{margin:6px 0 14px;opacity:.85}
+.cg{text-align:center}
+.cg .big{font-family:Jua,sans-serif;font-size:76px;line-height:1;margin:8px 0 0}
+.cg .lbl{font-family:Jua,sans-serif;font-size:28px}
+.story p{margin:0 0 12px}
+.story p:last-child{margin:0;font-weight:700}
+.mis{background:var(--hero);border:2.5px solid var(--line);border-radius:16px;padding:14px;font-weight:700}
+.cardimg{display:block;width:100%;max-width:320px;margin:0 auto;border:2.5px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--sh);aspect-ratio:9/16;background:var(--soft)}
+#sheet,.sheet{position:fixed;inset:0;z-index:15;background:#1b1830cc;display:flex;align-items:flex-end;justify-content:center}
+#sheet .pan,.sheet .pan{background:var(--bg);width:100%;max-width:520px;border-radius:24px 24px 0 0;border:2.5px solid var(--line);border-bottom:0;padding:18px max(16px,4vw) 28px;max-height:92vh;overflow:auto}
+
+.shgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sht{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;font:700 13px Pretendard,sans-serif;color:var(--ink);cursor:pointer;padding:4px 0}.sht i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:18px;border:2.5px solid var(--line);box-shadow:3px 3px 0 var(--sh);font:400 20px Jua,sans-serif;font-style:normal}
+.mini .find{min-height:40px;font-size:14px;padding:0 10px;margin-top:8px;width:100%}
+.lives{display:grid;gap:0}
+.lv{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:2.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.lv img{width:48px;height:48px;image-rendering:pixelated}
+.lv b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px;line-height:1.2}
+.lv small{color:var(--sub);font-weight:700;font-size:13px}
+.lv.on{background:var(--hero);box-shadow:3px 3px 0 var(--sh)}
+.lv.lock{border-style:dashed;cursor:default}
+.seg label{font-size:17px}
+.gadd{display:flex;gap:8px;margin:0 0 12px}.gadd .btn{flex:1;font-size:16px;padding:10px}
+.grow{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.gm{display:flex;flex-direction:column;align-items:center;width:62px;font-size:13px;font-weight:800;text-align:center;line-height:1.25}
+.gm img{width:56px;height:56px}
+.gm small{font-weight:600;color:var(--sub);font-size:11px}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.awards div{border:2.5px solid var(--line);border-radius:16px;background:var(--card);padding:10px 12px;box-shadow:3px 3px 0 var(--sh)}
+.awards b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:15px;color:var(--tom)}
+.awards span{font-weight:800;font-size:16px}.awards small{display:block;color:var(--sub);font-weight:600;font-size:13px}
+.pairs details{border:2.5px solid var(--line);border-radius:16px;background:var(--card);margin:0 0 8px;box-shadow:3px 3px 0 var(--sh)}
+.pairs summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;font-weight:800}
+.pairs summary::-webkit-details-marker{display:none}
+.pairs summary img{width:30px;height:30px}
+.pairs summary em{font-style:normal;margin-left:auto;font-size:13px;color:#fff;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.pairs .pst{padding:0 14px 12px;font-size:15px;line-height:1.65}
+.pairs .pst p{margin:0 0 8px}
+.peek{display:flex;flex-wrap:wrap;gap:8px}.peek .btn{flex:1 1 45%;font-size:15px;padding:10px}
+.morel{margin:10px 0 0;padding:10px 14px;border:2.5px dashed var(--line);border-radius:16px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.morel .btn{font-size:14px;padding:8px 10px;white-space:nowrap}
+.backg{margin:0 0 10px}
+.lv.lock.glow{border-style:solid;border-color:#e0a420;background:linear-gradient(110deg,#fff7d6 0%,#fff 40%,#ffe9a8 55%,#fff7d6 100%);background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(255,207,63,.35),4px 4px 0 var(--sh)}
+.lv.lock.glow small{color:#9a6a00;font-weight:800}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.lv.lock.glow{animation:none}}
+.letter{background:#fffaf0;border-style:dashed;position:relative}
+.letter p{margin:0 0 10px;font-size:16px;line-height:1.75;font-weight:600}
+.letter span{display:block;text-align:right;font-family:Jua,sans-serif;color:var(--sub);font-size:15px}
+.twin{margin:12px 0 0;padding:12px 14px;border:2.5px dashed var(--line);border-radius:16px;background:var(--hero);font-weight:700;font-size:15px}
+.lv em{font-style:normal;font-size:12px;font-weight:800;border:2px solid var(--line);border-radius:999px;padding:1px 8px}
+.gapl{font-size:12px;color:var(--sub);font-weight:700;padding:3px 0 3px 30px;border-left:2.5px dotted var(--line);margin-left:24px}
+.hd{font-family:Jua,sans-serif;font-size:24px;line-height:1.3;margin:22px 0 12px}
+.hd b{font-weight:400;color:var(--tom)}
+.unl{display:grid;gap:8px;margin-top:12px}
+.av{display:block;width:150px;height:150px;image-rendering:pixelated;margin:0 auto 4px;filter:drop-shadow(3px 3px 0 #1b183055)}
+.badge{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;border:2.5px solid #1b1830;background:#fff;color:#1b1830;font-family:Jua,sans-serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.facts div{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:700;font-size:14px}
+.facts b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:26px;line-height:1.1}
+.tmi{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.tmi li{font-weight:700;font-size:15px}
+.tmi li::before{content:"TMI";font-family:Jua,sans-serif;font-size:12px;background:var(--tom);color:#fff;border-radius:6px;padding:1px 6px;margin-right:8px}
+
+/* (예전 허브 스타일) */
+.hdr{display:flex;align-items:center;gap:8px;padding:14px 0}
+.hdr .btn{min-height:44px;padding:0 12px;font-size:14px}
+.hdr h2{font-size:24px}
+.biglock{display:block;width:86px;height:86px;margin:6px auto 10px}
+.codein{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.codein .in{text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+.num{font-family:Jua,sans-serif;font-size:58px;line-height:1;color:var(--tom);text-align:center}
+.prog{height:14px;border:2px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--tom);transition:width .4s}
+.my{display:inline-block;font-weight:900;letter-spacing:.14em;background:var(--hero);border:2px solid var(--line);padding:2px 10px;border-radius:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:2.5px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--card)}
+.tabs button{border:0;background:transparent;min-height:48px;font-family:Jua,sans-serif;font-size:18px;color:var(--sub);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.dots{display:flex;gap:6px;margin:0 0 12px}
+.dots span{flex:1;height:8px;border-radius:4px;border:2px solid var(--line);background:var(--card)}
+.dots span.on{background:var(--tom)}
+.choices{display:grid;gap:8px;margin-top:14px}
+.choices .btn{justify-content:flex-start;text-align:left;font-weight:700;line-height:1.4;padding:10px 14px;min-height:52px}
+.choices .btn.pick{background:var(--tom);color:#fff}
+.choices .btn:disabled:not(.pick){opacity:.4;box-shadow:none}
+.out{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft);border:2px solid var(--line)}
+.next{margin-top:14px;padding:16px;border-radius:18px;border:2.5px dashed var(--line);text-align:center;color:var(--sub)}
+.next strong{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:var(--ink)}
+#map{display:block;width:100%;height:380px}
+.rels{display:grid;gap:8px;margin-top:12px}
+details{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:12px 14px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary small{font-weight:800;color:#fff;border-radius:999px;padding:1px 8px;white-space:nowrap;border:2px solid var(--line)}
+details p{margin:8px 0 0;font-size:15px}
+.who{font-size:13px;color:var(--sub);font-weight:600}
+.dexg h4{font-family:Jua,sans-serif;font-weight:400;font-size:19px;margin:14px 0 6px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;max-height:420px;overflow:auto;padding-right:2px}
+.dex div{border:2px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;font-size:12px;line-height:1.25;min-height:64px;background:var(--card);color:var(--sub);font-weight:700}
+.dex div b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px;color:var(--ink)}
+.dex div.got{color:#fff}
+.dex div.got b{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1830;color:#fff4d6;border:2px solid #fff4d6;padding:12px 16px;border-radius:14px;font-weight:700;font-size:15px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.toast.show{opacity:1}
+footer{padding:30px 16px 44px;text-align:center;font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 첫 화면 -->
+<section class="view" id="v-test">
+  <header class="hero">
+    <div class="wrap">
+      <div class="top"><div class="logo"><i></i>전생도감</div></div>
+      <h1>내 전생은<br><b>무엇</b>이었을까?</h1>
+      <p>이름과 생일로 찾아보는 나의 여러 전생. 같은 사람은 언제 해도 같은 전생이 나와요.</p>
+      <div class="pxrow" id="heroPx" aria-hidden="true"></div>
+    </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="seg" role="radiogroup" aria-label="모드">
+      <input type="radio" name="mode" id="m-solo" value="solo" checked><label for="m-solo">내 전생</label>
+      <input type="radio" name="mode" id="m-couple" value="couple"><label for="m-couple">둘의 인연</label>
+      <input type="radio" name="mode" id="m-group" value="group"><label for="m-group">단톡방</label>
+    </div>
+    <form id="f" class="box" novalidate>
+      <fieldset>
+        <legend>나</legend>
+        <div class="row">
+          <label class="lab">이름<input class="in" type="text" id="n1" maxlength="12" autocomplete="off" placeholder="예: 이몽룡"></label>
+          <div class="lab">생일<div class="bd"><select class="in sel" id="y1" aria-label="태어난 해"></select><select class="in sel" id="m1" aria-label="태어난 달"></select><select class="in sel" id="d1" aria-label="태어난 날"></select></div></div>
+        </div>
+      </fieldset>
+      <fieldset id="p2" hidden>
+        <legend id="lg2">상대</legend>
+        <div class="row">
+          <label class="lab">이름<input class="in" type="text" id="n2" maxlength="12" autocomplete="off" placeholder="예: 성춘향"></label>
+          <div class="lab">생일<div class="bd"><select class="in sel" id="y2" aria-label="태어난 해"></select><select class="in sel" id="m2" aria-label="태어난 달"></select><select class="in sel" id="d2" aria-label="태어난 날"></select></div></div>
+        </div>
+      </fieldset>
+      <fieldset id="p3" class="gx" hidden>
+        <legend>친구 2</legend>
+        <div class="row">
+          <label class="lab">이름<input class="in" type="text" id="n3" maxlength="12" autocomplete="off" placeholder="예: 홍길동"></label>
+          <div class="lab">생일<div class="bd"><select class="in sel" id="y3" aria-label="태어난 해"></select><select class="in sel" id="m3" aria-label="태어난 달"></select><select class="in sel" id="d3" aria-label="태어난 날"></select></div></div>
+        </div>
+      </fieldset>
+      <fieldset id="p4" class="gx" hidden>
+        <legend>친구 3</legend>
+        <div class="row">
+          <label class="lab">이름<input class="in" type="text" id="n4" maxlength="12" autocomplete="off" placeholder="예: 심청"></label>
+          <div class="lab">생일<div class="bd"><select class="in sel" id="y4" aria-label="태어난 해"></select><select class="in sel" id="m4" aria-label="태어난 달"></select><select class="in sel" id="d4" aria-label="태어난 날"></select></div></div>
+        </div>
+      </fieldset>
+      <fieldset id="p5" class="gx" hidden>
+        <legend>친구 4</legend>
+        <div class="row">
+          <label class="lab">이름<input class="in" type="text" id="n5" maxlength="12" autocomplete="off" placeholder="예: 흥부"></label>
+          <div class="lab">생일<div class="bd"><select class="in sel" id="y5" aria-label="태어난 해"></select><select class="in sel" id="m5" aria-label="태어난 달"></select><select class="in sel" id="d5" aria-label="태어난 날"></select></div></div>
+        </div>
+      </fieldset>
+      <div class="gadd" id="gadd" hidden><button type="button" class="btn" id="addf">+ 친구 추가</button><button type="button" class="btn" id="delf">− 한 명 빼기</button></div>
+      <button class="btn main" type="submit" id="go">내 전생 보기</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="note" id="modehint"></p>
+    </form>
+
+    <section id="result" class="res" hidden aria-live="polite"></section>
+  </main>
+</section>
+
+
+
+<footer>재미로 보는 테스트예요. 입력한 이름과 생일은 이 화면 안에서만 쓰이고 어디에도 보내지 않아요.</footer>
+
+<div id="reveal" hidden aria-live="assertive">
+  <div class="flip"><div class="in3"><div class="b"></div><div class="f" id="rvf"><img class="px" id="rvimg" alt="" style="width:128px;height:128px"><span id="rvn" style="font-size:20px;margin-top:6px"></span></div></div></div>
+  <p id="rvt">전생을 찾는 중…</p>
+  <span class="note" style="color:#bdb4d6">화면을 누르면 바로 볼 수 있어요</span>
+</div>
+<div id="sheet" hidden><div class="pan">
+  <img class="cardimg" id="card" alt="">
+  <div class="acts"><button class="btn main w" type="button" id="save">이미지 저장</button><button class="btn w" type="button" id="closesheet">닫기</button></div>
+  <p class="note" style="text-align:center">저장이 안 되면 카드를 길게 눌러 사진에 저장하세요.</p>
+</div></div>
+
+<div id="sharesheet" class="sheet" hidden><div class="pan">
+  <h3 id="shtitle" style="font-size:24px;margin:0 0 4px;text-align:center">친구를 불러 볼까요?</h3>
+  <p class="note" id="shnote" style="text-align:center;margin:0 0 14px">초대 링크를 보내고 돌아오면 나머지 전생이 열려요.<br>친구는 링크로 들어와 자기 전생을 바로 볼 수 있어요.</p>
+  <div class="shgrid">
+    <button type="button" class="sht" id="sh-kakao"><i style="background:#fee500;color:#191600">K</i>카카오톡</button>
+    <button type="button" class="sht" id="sh-insta"><i style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff">IG</i>인스타 스토리</button>
+    <button type="button" class="sht" id="sh-copy"><i style="background:var(--card)">🔗</i>링크 복사</button>
+    <button type="button" class="sht" id="sh-more"><i style="background:var(--card)">···</i>더보기</button>
+  </div>
+  <button class="btn w" type="button" id="sh-close" style="width:100%;margin-top:14px">닫기</button>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* 전생도감 결과 엔진: 같은 이름과 생일이면 언제나 같은 결과 */
+var JS = (function () {
+  // g 등급, e 시대, s 도장 글자, y 연도, z 지역, k 종류(p 사람, ani 동물, plant 식물),
+  // t 전생, p 장소, i 남긴 물건, f 음식이라 오래 못 감, a "…던" 장면, sk 특기, pk 최고 능력치,
+  // sc 그 시절 장면, q 전생 명대사, tr 현생에 남은 흔적
+  function R(g, e, s, y, z, k, t, p, i, f, a, sk, pk, sc, q, tr) { return { g: g, e: e, s: s, y: y, z: z, k: k, t: t, p: p, i: i, f: f, a: a, sk: sk, pk: pk, sc: sc, q: q, tr: tr }; }
+  var ROLES = [
+    // ── S 전설급 ──
+    R('S', '고려', '고려', 1100, 'kr', 'p', '벽란도 해상 무역왕', '벽란도 항구', '바다 건너온 유리구슬', 0, '배 서른 척을 거느리던', '협상', '지혜',
+      '{n}님은 고려 벽란도 항구를 주름잡던 해상 무역왕이었어요. 아라비아 상인들도 {n}님과 거래하려고 줄을 섰고, 한 번 한 약속은 반드시 지켜서 벽란도의 큰손이라 불렸죠.', '바다는 넓어도 약속은 하나다.', '기회 냄새를 남들보다 먼저 맡아요'),
+    R('S', '조선', '조선', 1440, 'kr', 'p', '집현전 수석 학자', '집현전', '밤새 쓴 연구 노트', 0, '촛불 아래 책장을 넘기던', '공부', '지혜',
+      '{n}님은 조선 집현전의 수석 학자였어요. 밤새 책을 읽다 새벽에야 촛불을 껐고, 어려운 질문이 나오면 모두가 {n}님 쪽을 쳐다봤죠.', '모르는 건 부끄러운 게 아니라 재밌는 거다.', '궁금한 건 끝까지 찾아봐야 잠이 와요'),
+    R('S', '신라', '신라', 600, 'kr', 'p', '서라벌 최고 인기 화랑', '서라벌 수련터', '은장식 허리띠', 0, '낭도들과 산을 오르던', '리더십', '매력',
+      '{n}님은 신라 서라벌에서 가장 인기 많던 화랑이었어요. {n}님이 지나가면 장터 사람들이 일손을 멈추고 구경했고, 따르는 낭도만 수백 명이었대요.', '함께 가면 길이 된다.', '어딜 가도 자연스럽게 무리의 중심이 돼요'),
+    R('S', '르네상스', '밀라노', 1490, 'eu', 'p', '밀라노 천재 발명가', '밀라노 작업실', '날개 달린 기계 설계도', 0, '하늘 나는 기계를 그리던', '발명', '지혜',
+      '{n}님은 르네상스 밀라노의 천재 발명가였어요. 하늘을 나는 기계부터 물 위를 걷는 신발까지 아이디어가 끝이 없어서, 귀족들이 작업실 앞에 줄을 섰대요.', '안 될 이유보다 될 방법을 찾자.', '샤워할 때 아이디어가 쏟아져요'),
+    R('S', '고대 이집트', '이집트', -2500, 'eg', 'p', '피라미드 수석 설계자', '기자 피라미드 공사장', '황금 설계 자', 0, '돌 하나하나를 재던', '설계', '손재주',
+      '{n}님은 고대 이집트에서 피라미드를 설계한 수석 건축가였어요. 돌 하나 어긋나는 것도 그냥 넘기지 않는 완벽주의로 파라오에게 황금 목걸이를 받았죠.', '기초가 반듯해야 끝이 높다.', '정리정돈이 안 되면 마음이 불편해요'),
+    R('S', '발해', '발해', 820, 'kr', 'p', '해동성국 외교 대사', '상경성 궁궐', '황금 인장', 0, '웃으며 큰 약속을 맺던', '말솜씨', '매력',
+      '{n}님은 발해가 해동성국이라 불리던 시절의 외교 대사였어요. 말 몇 마디로 이웃 나라와 큰 약속을 맺어내서, 사람들은 {n}님을 말의 장군이라 불렀죠.', '웃으며 하는 말이 칼보다 세다.', '말로 하는 건 누구한테도 안 져요'),
+    R('S', '송나라', '송', 1100, 'as', 'p', '황실 수석 요리사', '송나라 황실 주방', '비밀 양념 수첩', 0, '황제의 밥상을 차리던', '요리', '손재주',
+      '{n}님은 송나라 황실의 수석 요리사였어요. {n}님이 만든 동파육 한 접시에 황제도 체면을 잊고 두 그릇을 비웠대요.', '맛은 정성에서 나온다.', '대충 만든 음식도 {n}님 손을 거치면 맛있어져요'),
+    R('S', '조선', '조선', 1790, 'kr', 'p', '조선 최고의 명창', '궁궐 연회장', '황금빛 부채', 0, '임금님 앞에서 소리를 뽑던', '노래', '매력',
+      '{n}님은 임금님 앞에서도 소리를 한 조선 최고의 명창이었어요. 한 대목 뽑으면 울던 아이도 웃고, 날아가던 새도 앉았다는 소문이 돌았죠.', '목소리는 마음을 싣는 배다.', '노래방에서 다들 {n}님 순서를 기다려요'),
+    // ── A 영웅급 ──
+    R('A', '고려', '고려', 1150, 'kr', 'p', '청자 빚던 도공', '강진 가마터', '비색 청자 찻잔', 0, '밤새 가마 불을 지키던', '도자기', '손재주',
+      '{n}님은 강진 가마터에서 청자를 빚던 도공이었어요. 하늘빛 비색이 나올 때까지 백 번이고 다시 굽던 고집쟁이였죠.', '마음에 들 때까지가 완성이다.', '한번 꽂히면 끝을 봐야 직성이 풀려요'),
+    R('A', '신라', '신라', 650, 'kr', 'p', '첨성대 별지기', '서라벌 첨성대', '별자리 기록 한 권', 0, '밤마다 별을 세던', '별 읽기', '지혜',
+      '{n}님은 서라벌 첨성대에서 밤하늘을 기록하던 별지기였어요. 별 뜨는 시각을 누구보다 정확히 맞혀서 궁에서도 날씨를 물으러 왔죠.', '밤이 깊을수록 별은 밝다.', '새벽 감성에 유독 약해요'),
+    R('A', '조선', '조선', 1760, 'kr', 'p', '도화서 화원', '도화서 화실', '붓으로 그린 초상화', 0, '먹을 갈아 초상화를 그리던', '그림', '손재주',
+      '{n}님은 도화서에서 그림을 그리던 화원이었어요. 한 번 본 얼굴은 잊지 않고 그려내서 눈이 사진기라는 소리를 들었죠.', '보이는 대로가 아니라 느낀 대로 그린다.', '사진 구도는 절대 대충 못 넘겨요'),
+    R('A', '백제', '백제', 600, 'kr', 'p', '금동 향로 장인', '사비성 공방', '금빛 향로', 0, '향로에 봉황을 새기던', '세공', '손재주',
+      '{n}님은 사비성 공방에서 금동 향로를 만들던 장인이었어요. 손톱만 한 봉황 깃털 하나까지 새기느라 밤을 새우곤 했죠.', '작은 것에 신이 깃든다.', '남들은 못 보는 디테일이 먼저 보여요'),
+    R('A', '조선', '조선', 1600, 'kr', 'p', '궁궐 수라간 숙수', '궁궐 수라간', '정성껏 끓인 신선로', 1, '신선로를 끓이던', '간 맞추기', '손재주',
+      '{n}님은 궁궐 수라간의 숙수였어요. 간을 한 번에 맞히는 혀 덕분에 임금님 밥상이 늘 깨끗하게 비워졌죠.', '밥이 보약이다.', '한 입만 먹어도 재료를 맞혀요'),
+    R('A', '조선', '조선', 1700, 'kr', 'p', '내의원 어의', '궁궐 내의원', '은침 상자', 0, '맥을 짚던', '살피기', '지혜',
+      '{n}님은 궁궐 내의원의 어의였어요. 맥만 짚어도 오늘 기분까지 맞혀서, 궁 사람들이 아프지 않아도 {n}님을 찾아왔대요.', '잘 자고 잘 웃는 게 첫째 약이다.', '친구 컨디션이 달라지면 제일 먼저 알아채요'),
+    R('A', '고구려', '고구려', 450, 'kr', 'p', '국경 성곽 수비대장', '요동 성곽', '닳은 쇠뿔 나팔', 0, '눈보라 속에서 성벽을 지키던', '지키기', '체력',
+      '{n}님은 고구려 국경 성곽을 지키던 수비대장이었어요. 눈보라가 몰아쳐도 성벽 위 자리를 지켰고, 부하들 밥부터 챙기는 대장으로 유명했죠.', '내 사람은 내가 지킨다.', '내 사람은 끝까지 챙겨요'),
+    R('A', '가야', '가야', 550, 'kr', 'p', '가야금 만들던 장인', '대가야 공방', '열두 줄 가야금', 0, '오동나무를 다듬던', '소리 듣기', '손재주',
+      '{n}님은 대가야에서 가야금을 만들던 장인이었어요. 줄 하나 소리가 마음에 안 들면 처음부터 다시 깎았죠.', '좋은 소리는 기다림에서 나온다.', '좋은 물건은 한눈에 알아봐요'),
+    R('A', '베네치아', '베네치아', 1700, 'eu', 'p', '축제 가면 장인', '운하 옆 가면 공방', '금박 가면', 0, '가면에 금박을 입히던', '꾸미기', '매력',
+      '{n}님은 베네치아 운하 옆에서 축제 가면을 만들던 장인이었어요. {n}님 가면을 쓰면 누구든 그날의 주인공이 됐죠.', '오늘 밤의 주인공은 너야.', '곁에 있는 사람을 빛나게 해줘요'),
+    R('A', '실크로드', '비단길', 750, 'me', 'p', '대상 행렬의 길잡이', '사막의 오아시스', '낡은 별자리 지도', 0, '모래바람 속에서 길을 찾던', '길 찾기', '체력',
+      '{n}님은 실크로드를 오가던 대상 행렬의 길잡이였어요. 모래바람 속에서도 별 하나만 보고 오아시스를 찾아냈죠.', '길은 발밑이 아니라 하늘에 있다.', '처음 가는 길도 잘 안 헤매요'),
+    R('A', '빈', '빈', 1785, 'eu', 'p', '궁정 악단 바이올리니스트', '빈 궁정 연주회장', '손때 묻은 바이올린', 0, '바이올린을 켜던', '연주', '낭만',
+      '{n}님은 빈 궁정 악단의 바이올린 연주자였어요. 연주가 끝나면 앙코르가 세 번은 나왔다고 하죠.', '박수는 한 번 더를 부른다.', '좋아하는 노래는 한 번 듣고 따라 불러요'),
+    R('A', '북유럽', '북유럽', 950, 'eu', 'p', '오로라 아래 항해사', '피오르 항구', '바다 냄새 밴 나침반', 0, '별을 보고 배를 몰던', '항해', '체력',
+      '{n}님은 북쪽 바다를 누비던 항해사였어요. 오로라가 뜨는 밤이면 갑판에서 노래를 불러 선원들을 웃게 했죠.', '바람이 불면 돛을 올려라.', '여행은 생각나면 바로 떠나요'),
+    R('A', '마야', '마야', 700, 'am', 'p', '달력 만든 천문학자', '밀림 속 신전', '돌에 새긴 달력', 0, '해와 달의 길을 계산하던', '계산', '지혜',
+      '{n}님은 마야의 천문학자였어요. 해와 달의 길을 계산해 아주 정확한 달력을 만들었죠.', '날짜를 아는 자가 내일을 안다.', '기념일은 절대 안 잊어요'),
+    R('A', '피렌체', '피렌체', 1500, 'eu', 'p', '궁정 초상화가', '피렌체 화가 공방', '하늘색 물감 한 병', 0, '물감을 개던', '색 섞기', '낭만',
+      '{n}님은 르네상스 피렌체의 궁정 초상화가였어요. 스승보다 색을 잘 섞는다는 소문에 공방이 늘 북적였죠.', '색은 마음의 온도다.', '옷 색 조합 감각이 남달라요'),
+    R('A', '고구려', '고구려', 420, 'kr', 'p', '벽화 속 춤꾼', '국내성 잔치 마당', '소매 긴 춤옷', 0, '긴 소매를 휘날리며 춤추던', '춤', '매력',
+      '{n}님은 국내성 잔치 마당의 춤꾼이었어요. 춤추는 모습이 얼마나 멋졌는지 화가가 벽화에 그려 넣었다는 소문이 있죠.', '음악이 나오면 일단 일어나라.', '음악이 나오면 어깨가 먼저 움직여요'),
+    R('A', '조선', '조선', 1780, 'kr', 'p', '궁궐 후원 정원사', '궁궐 후원', '백 년 된 매화 가지', 0, '꽃밭에 물을 주던', '가꾸기', '낭만',
+      '{n}님은 궁궐 후원을 가꾸던 정원사였어요. {n}님 손이 닿은 꽃은 남들보다 열흘 먼저 피었대요.', '꽃은 재촉하지 않아도 핀다.', '식물을 잘 키워요'),
+    // ── B 장인급 ──
+    R('B', '조선', '조선', 1700, 'kr', 'p', '한양 떡집 사장', '운종가 떡집', '갓 찐 쑥떡', 1, '새벽마다 떡시루를 열던', '장사', '행운',
+      '{n}님은 한양 운종가에서 떡집을 했어요. 새벽마다 시루 뚜껑을 열면 골목 끝까지 줄이 섰고, 손님 얼굴만 보고 그날 기분에 맞는 떡을 골라줬죠.', '배가 불러야 마음도 부르다.', '처음 간 동네에서도 맛집을 귀신같이 찾아요'),
+    R('B', '조선', '조선', 1800, 'kr', 'p', '팔도 유랑 소리꾼', '장터 소리판', '손때 묻은 부채', 0, '장터에서 판소리를 뽑던', '노래', '낭만',
+      '{n}님은 팔도 장터를 돌며 판소리를 하던 소리꾼이었어요. 한 대목 뽑으면 장꾼들이 짐을 내려놓고 모여들었죠.', '얼씨구, 오늘도 좋다.', '흥이 오르면 아무도 못 말려요'),
+    R('B', '조선', '조선', 1780, 'kr', 'p', '종로 세책방 주인', '종로 세책방', '손때 묻은 소설책', 0, '손님에게 소설책을 골라주던', '추천', '지혜',
+      '{n}님은 종로에서 소설책을 빌려주는 세책방을 했어요. 손님 취향을 기가 막히게 맞혀서 다음 권 언제 나오냐는 말을 제일 많이 들었죠.', '이 책은 너를 위해 있었다.', '추천하는 건 다 성공해요'),
+    R('B', '조선', '조선', 1720, 'kr', 'p', '전국구 보부상', '팔도 장길', '봇짐 속 비단 한 필', 0, '봇짐을 지고 고개를 넘던', '소식 나르기', '체력',
+      '{n}님은 팔도를 누비던 보부상이었어요. 물건보다 소식을 더 빨리 날라서 보부상이 오면 뉴스가 온다고들 했죠.', '고개 하나 넘으면 새 세상이다.', '단톡방 소식을 제일 먼저 알아요'),
+    R('B', '고대 이집트', '이집트', -1300, 'eg', 'p', '고양이 신전 관리인', '나일강 신전', '고양이 모양 부적', 0, '신전 고양이들을 돌보던', '돌보기', '행운',
+      '{n}님은 나일강가 신전에서 고양이들을 돌보던 관리인이었어요. 신전 고양이들이 {n}님 무릎에서만 낮잠을 잤대요.', '고양이가 고른 사람은 좋은 사람이다.', '동물들이 이상하게 잘 따라요'),
+    R('B', '에도 시대', '에도', 1750, 'as', 'p', '화과자 장인', '에도 골목 과자점', '벚꽃 모양 화과자', 1, '계절 화과자를 빚던', '계절 읽기', '손재주',
+      '{n}님은 에도 골목에서 화과자를 빚던 장인이었어요. 계절마다 모양을 바꿔서 손님들이 과자를 보고 계절을 알았대요.', '오늘의 계절을 한 입에.', '계절 바뀌는 걸 제일 먼저 느껴요'),
+    R('B', '송나라', '송', 1100, 'as', 'p', '개봉 찻집 주인', '개봉 찻집', '향 좋은 찻잎 한 봉지', 1, '찻물을 끓이던', '들어주기', '낭만',
+      '{n}님은 송나라 개봉에서 찻집을 하던 주인이었어요. 손님 고민을 들어주며 딱 맞는 차를 내주는 걸로 유명했죠.', '차가 식기 전에 마음부터 데워라.', '고민 상담은 늘 {n}님 차지예요'),
+    R('B', '파리', '파리', 1890, 'eu', 'p', '몽마르트르 제빵사', '몽마르트르 빵집', '갓 구운 바게트', 1, '새벽 반죽을 치던', '굽기', '체력',
+      '{n}님은 몽마르트르 언덕 빵집의 제빵사였어요. 새벽 4시에 굽는 바게트 냄새가 동네 알람시계였죠.', '좋은 하루는 갓 구운 빵에서 시작된다.', '빵집 앞은 그냥 못 지나가요'),
+    R('B', '잉카', '잉카', 1450, 'am', 'p', '안데스 알파카 목동', '안데스 고원', '알파카 털로 짠 숄', 0, '알파카 떼를 몰던', '돌보기', '낭만',
+      '{n}님은 안데스 고원에서 알파카를 키우던 목동이었어요. 알파카 이름을 하나하나 다 불러줄 만큼 다정했죠.', '포근한 게 최고다.', '포근한 니트를 보면 지갑이 열려요'),
+    R('B', '런던', '런던', 1860, 'eu', 'p', '골목 시계 수리공', '런던 골목 시계방', '태엽 감은 회중시계', 0, '회중시계 태엽을 감던', '고치기', '손재주',
+      '{n}님은 런던 골목에서 시계를 고치던 수리공이었어요. 멈춘 시계도 {n}님 손만 닿으면 다시 째깍거렸죠.', '멈춘 건 고치면 다시 간다.', '고장 난 건 일단 고쳐보고 싶어요'),
+    R('B', '조선', '조선', 1750, 'kr', 'p', '마을 서당 훈장', '마을 서당', '먹물 묻은 천자문', 0, '아이들에게 글을 가르치던', '설명', '지혜',
+      '{n}님은 마을 서당의 훈장님이었어요. 말썽꾸러기들도 {n}님 수업만큼은 졸지 않았대요. 이야기를 재밌게 들려주는 재주가 있었거든요.', '재밌어야 머리에 남는다.', '설명을 쉽게 해서 친구들이 자주 물어봐요'),
+    R('B', '조선', '조선', 1700, 'kr', 'p', '장터 대장장이', '장터 대장간', '반짝이는 호미', 0, '쇠를 두드리던', '두드리기', '체력',
+      '{n}님은 장터 대장간의 대장장이였어요. {n}님이 만든 호미는 십 년을 써도 날이 안 무뎌진다고 농부들이 줄을 섰죠.', '뜨거울 때 두드려라.', '몸 쓰는 일엔 지치지 않아요'),
+    R('B', '고려', '고려', 1200, 'kr', 'p', '나전칠기 장인', '개경 공방', '자개 박힌 보석함', 0, '자개를 한 조각씩 붙이던', '세공', '손재주',
+      '{n}님은 고려 개경의 나전칠기 장인이었어요. 조개껍데기 조각으로 무지개를 박아 넣는 솜씨에 귀족들이 감탄했죠.', '반짝임은 인내에서 나온다.', '반짝이는 걸 보면 눈이 가요'),
+    R('B', '조선', '조선', 1650, 'kr', 'p', '전주 한지 장인', '전주 한지 공방', '천 년 가는 한지 한 장', 0, '닥나무 껍질을 고르던', '정성', '손재주',
+      '{n}님은 전주의 한지 장인이었어요. {n}님이 뜬 한지는 천 년이 가도 누렇게 바래지 않는다는 소문이 났죠.', '얇아도 질긴 게 진짜다.', '좋은 종이랑 문구류에 약해요'),
+    R('B', '조선', '조선', 1770, 'kr', 'p', '장터 주막 주인', '장터 주막', '주막 나무 간판', 0, '나그네에게 국밥을 말아주던', '사람 모으기', '매력',
+      '{n}님은 장터 주막의 주인이었어요. 지친 나그네들이 {n}님 국밥 한 그릇에 하루 피로를 풀었고, 온갖 소문과 이야기가 모이는 곳도 늘 {n}님 주막이었죠.', '일단 한 그릇 먹고 얘기하자.', '모임 장소는 늘 {n}님이 정해요'),
+    R('B', '조선', '조선', 1750, 'kr', 'p', '한강 나루 뱃사공', '한강 나루터', '노 한 자루', 0, '노를 저어 손님을 건네주던', '노 젓기', '체력',
+      '{n}님은 한강 나루터의 뱃사공이었어요. 강을 건너는 동안 들려주는 이야기가 재밌어서 일부러 두 번 타는 손님도 있었대요.', '건너편에도 좋은 날이 있다.', '이동하는 시간도 즐겁게 만들어요'),
+    R('B', '신라', '신라', 700, 'kr', 'p', '금실 비단 직조공', '서라벌 직물 공방', '금실 비단 한 필', 0, '베틀에 앉아 비단을 짜던', '옷감 보기', '손재주',
+      '{n}님은 서라벌 직물 공방의 직조공이었어요. 금실을 섞어 짠 비단이 어찌나 고운지 당나라 상인들이 비싼 값을 불렀죠.', '좋은 옷감은 만져보면 안다.', '옷감 만져보면 좋은 건지 바로 알아요'),
+    R('B', '조선', '조선', 1680, 'kr', 'p', '옹기 굽던 장인', '산골 옹기 가마', '숨 쉬는 항아리', 0, '항아리를 빚던', '빚기', '체력',
+      '{n}님은 산골 옹기 가마의 장인이었어요. {n}님 항아리에 담근 장은 유난히 맛있다고 집집마다 하나씩 들여놨대요.', '천천히 익는 게 맛있다.', '집밥과 엄마 반찬을 좋아해요'),
+    R('B', '조선', '조선', 1800, 'kr', 'p', '북촌 한옥 목수', '북촌 한옥 공사장', '손에 익은 대패', 0, '대패질로 기둥을 다듬던', '짓기', '손재주',
+      '{n}님은 북촌에서 한옥을 짓던 목수였어요. 못 하나 안 쓰고 나무끼리 꼭 맞물리게 하는 솜씨에 다들 혀를 내둘렀죠.', '맞물려야 오래 간다.', '가구 조립은 설명서 없이도 해요'),
+    R('B', '조선', '조선', 1760, 'kr', 'p', '꽃신 만들던 장인', '종로 꽃신 가게', '수놓은 꽃신 한 켤레', 0, '꽃신에 수를 놓던', '맵시', '매력',
+      '{n}님은 종로에서 꽃신을 짓던 장인이었어요. {n}님 꽃신을 신으면 발걸음까지 예뻐진다고 혼례 날마다 주문이 밀려들었죠.', '좋은 신발이 좋은 곳으로 데려간다.', '신발 보는 눈이 남달라요'),
+    R('B', '바그다드', '바그다드', 830, 'me', 'p', '지혜의 집 필사가', '바그다드 도서관', '금박 장식 필사본', 0, '책을 한 자 한 자 옮겨 적던', '기록', '지혜',
+      '{n}님은 바그다드 지혜의 집에서 책을 옮겨 적던 필사가였어요. {n}님이 쓴 글씨는 그림처럼 아름다워서 책 주인들이 앞다퉈 맡겼죠.', '기록은 시간을 이긴다.', '메모장에 뭐든 적어둬요'),
+    R('B', '몽골 초원', '몽골', 1250, 'as', 'p', '초원의 말 목동', '몽골 초원', '말총으로 엮은 팔찌', 0, '말을 타고 초원을 달리던', '말 타기', '체력',
+      '{n}님은 끝없는 몽골 초원에서 말을 돌보던 목동이었어요. 휘파람 한 번이면 흩어진 말들이 {n}님 곁으로 모여들었죠.', '넓은 곳에서 숨을 크게 쉬어라.', '답답하면 무조건 밖으로 나가요'),
+    R('B', '캘리컷', '인도', 1500, 'in', 'p', '향신료 상인', '캘리컷 항구 시장', '향신료 주머니', 0, '향신료 냄새를 맡아 고르던', '냄새 맡기', '행운',
+      '{n}님은 인도 캘리컷 항구의 향신료 상인이었어요. 냄새만 맡아도 어느 밭에서 왔는지 맞혀서 먼 나라 배들이 {n}님 가게부터 찾았죠.', '향기는 기억보다 오래 간다.', '향수와 향에 예민해요'),
+    R('B', '암스테르담', '네덜란드', 1630, 'eu', 'p', '튤립 농부', '암스테르담 튤립밭', '줄무늬 튤립 구근', 0, '튤립 꽃밭을 가꾸던', '가꾸기', '행운',
+      '{n}님은 암스테르담의 튤립 농부였어요. {n}님 밭에서만 피는 줄무늬 튤립이 귀해서 구근 하나가 집 한 채 값이었대요.', '봄은 기다린 사람에게 온다.', '꽃 선물을 잘 골라요'),
+    R('B', '파리', '파리', 1900, 'eu', 'p', '파리 모자 장인', '파리 모자 가게', '깃털 달린 모자', 0, '모자에 깃털을 다는', '스타일링', '매력',
+      '{n}님은 파리 골목의 모자 장인이었어요. {n}님 모자 하나면 평범한 옷차림도 단숨에 파리의 유행이 됐죠.', '포인트 하나면 충분하다.', '아이템 하나로 코디를 완성해요'),
+    R('B', '남태평양', '폴리네시아', 1000, 'pa', 'p', '카누 항해사', '남태평양 섬', '조개껍데기 별지도', 0, '카누를 타고 섬과 섬을 잇던', '항해', '행운',
+      '{n}님은 남태평양 섬과 섬을 잇던 카누 항해사였어요. 파도 모양과 새가 나는 방향만 보고도 다음 섬을 찾아냈죠.', '파도는 길을 알려준다.', '바다만 보면 기분이 좋아져요'),
+    R('B', '조선', '조선', 1790, 'kr', 'p', '방패연 만드는 장인', '정월 연날리기 언덕', '하늘 높이 난 방패연', 0, '연살을 깎던', '만들기', '낭만',
+      '{n}님은 정월마다 연을 만들던 장인이었어요. {n}님 연은 바람이 없어도 하늘 높이 올라간다고 아이들이 졸졸 따라다녔죠.', '높이 날려면 실을 놓지 마라.', '하늘 사진을 자주 찍어요'),
+    // ── C 소확행급 ──
+    R('C', '조선', '조선', 1650, 'kr', 'ani', '궁궐 지붕 고양이', '궁궐 기와지붕', '발도장 찍힌 기와 한 장', 0, '기와 위에서 낮잠을 자던', '낮잠', '행운',
+      '{n}님은 전생에 사람이 아니었어요. 궁궐 기와지붕을 제 집처럼 오가던 고양이였죠. 궁녀들이 몰래 생선을 챙겨줄 만큼 사랑받았어요.', '햇볕 좋은 자리가 최고의 자리다.', '햇볕 좋은 날엔 낮잠이 쏟아져요'),
+    R('C', '고려', '고려', 1300, 'kr', 'plant', '산사 앞 은행나무', '산사 앞마당', '노란 은행잎 한 장', 0, '산사 앞에서 그늘을 내주던', '그늘 주기', '낭만',
+      '{n}님은 전생에 산사 앞마당의 커다란 은행나무였어요. 지나가는 나그네마다 {n}님 그늘에서 쉬어 갔죠.', '쉬었다 가라.', '곁에 있으면 편하다는 말을 자주 들어요'),
+    R('C', '조선', '조선', 1750, 'kr', 'ani', '국밥집 앞 누렁이', '장터 국밥집 앞', '반짝이는 방울', 0, '국밥집 앞에서 손님을 반기던', '반기기', '매력',
+      '{n}님은 장터 국밥집 앞을 지키던 누렁이였어요. 단골이 오면 앞장서서 자리까지 안내해서, 사장님이 제일 아끼는 직원이었대요.', '반가우면 일단 꼬리부터.', '반가운 사람을 보면 티가 확 나요'),
+    R('C', '조선', '조선', 1700, 'kr', 'ani', '궁궐 연못 개구리', '궁궐 연못', '연잎 한 장', 0, '연잎 위에서 노래하던', '노래', '행운',
+      '{n}님은 궁궐 연못의 개구리였어요. 여름밤마다 연잎 위에서 부르는 노래가 어찌나 우렁찬지 임금님도 창문을 열고 들었대요.', '개굴, 오늘도 좋은 밤.', '여름밤 산책을 좋아해요'),
+    R('C', '조선', '조선', 1720, 'kr', 'p', '꾸벅꾸벅 성문 문지기', '한양 성문 앞', '성문 열쇠 꾸러미', 0, '성문 앞에서 꾸벅 졸던', '얼굴 외우기', '행운',
+      '{n}님은 한양 성문을 지키던 문지기였어요. 따뜻한 오후면 꾸벅꾸벅 졸았지만, 지나간 사람 얼굴은 한 명도 안 잊어버렸대요.', '조는 것도 실력이다.', '점심 먹고 나면 졸음이 쏟아져요'),
+    R('C', '조선', '조선', 1780, 'kr', 'ani', '새벽 깨우던 마을 수탉', '마을 닭장', '황금빛 꽁지깃', 0, '새벽마다 목청을 뽐내던', '아침 깨우기', '체력',
+      '{n}님은 온 마을의 새벽을 깨우던 수탉이었어요. 해보다 먼저 일어나 울어서 마을 사람들은 {n}님을 살아 있는 시계라고 불렀죠.', '꼬끼오, 일어나 세상아.', '알람 없이도 일찍 깨요'),
+    R('C', '조선', '조선', 1680, 'kr', 'ani', '절 돌담 다람쥐', '절 돌담', '숨겨 둔 도토리', 1, '도토리를 숨기던', '숨기기', '행운',
+      '{n}님은 절 돌담을 오르내리던 다람쥐였어요. 도토리를 여기저기 숨겨 두고 절반은 잊어버린 덕에, 절 뒷산이 참나무 숲이 됐대요.', '잊어버린 것도 언젠가 자란다.', '간식을 여기저기 숨겨둬요'),
+    R('C', '조선', '조선', 1760, 'kr', 'p', '서당 맨 뒷자리 학동', '마을 서당 뒷자리', '낙서 가득한 공책', 0, '훈장님 몰래 그림을 그리던', '낙서', '낭만',
+      '{n}님은 서당 맨 뒷자리에서 그림만 그리던 학동이었어요. 훈장님 몰래 그린 낙서가 마을에서 제일 인기였죠.', '공부는 내일부터.', '회의 시간에 자꾸 낙서를 해요'),
+    R('C', '조선', '조선', 1740, 'kr', 'p', '빨래터 소문 대장', '개울가 빨래터', '빨래 방망이', 0, '빨래터에서 이야기꽃을 피우던', '수다', '매력',
+      '{n}님은 개울가 빨래터의 소문 담당이었어요. {n}님이 모르는 마을 소식은 없었고, 빨래보다 수다가 늘 늦게 끝났대요.', '그래서 그다음은?', '통화하면 한 시간은 기본이에요'),
+    R('C', '조선', '조선', 1700, 'kr', 'ani', '맑은 강 수달', '맑은 강가', '반들반들한 조약돌', 0, '강물에서 헤엄치던', '헤엄', '체력',
+      '{n}님은 맑은 강가에 살던 수달이었어요. 반들반들한 조약돌을 모으는 게 취미라, 강가 바위마다 {n}님 보물이 숨어 있었대요.', '물만 있으면 행복하다.', '물놀이만 가면 신나요'),
+    R('C', '조선', '조선', 1770, 'kr', 'p', '콧노래 나무꾼', '마을 뒷산', '손때 묻은 지게', 0, '지게를 지고 산을 오르던', '산 타기', '체력',
+      '{n}님은 매일 뒷산에 오르던 나무꾼이었어요. 나무 한 짐을 지고 내려오면서도 콧노래를 멈추지 않았대요.', '무거울수록 노래를 불러라.', '등산하면 체력이 남아돌아요'),
+    R('C', '조선', '조선', 1800, 'kr', 'p', '인심 좋은 엿장수', '장터 골목', '찰랑이는 엿가위', 0, '엿가위를 찰랑이던', '퍼주기', '행운',
+      '{n}님은 가위 소리 하나로 온 동네 아이들을 불러 모으던 엿장수였어요. 엿을 덤으로 얹어주는 바람에 늘 본전이었지만 제일 행복한 장사꾼이었죠.', '하나 더 가져가.', '친구한테 퍼주는 걸 좋아해요'),
+    R('C', '알프스', '알프스', 1700, 'eu', 'p', '알프스 양치기', '알프스 초원', '나무 피리', 0, '피리를 불며 양을 몰던', '피리', '낭만',
+      '{n}님은 알프스 초원의 양치기였어요. 구름 보는 게 일이었고, 피리 한 곡이면 양들이 줄지어 따라왔대요.', '구름은 서두르지 않는다.', '하늘 보며 멍때리는 걸 좋아해요'),
+    R('C', '파리', '파리', 1880, 'eu', 'p', '다락방 무명 시인', '파리 다락방', '시가 적힌 냅킨', 0, '다락방 창가에서 시를 쓰던', '글쓰기', '낭만',
+      '{n}님은 파리 다락방에 살던 무명 시인이었어요. 시는 하나도 안 팔렸지만 동네 고양이들이 매일 낭송을 들으러 왔대요.', '오늘의 슬픔도 한 줄이면 아름답다.', '감성 글귀를 메모장에 모아둬요'),
+    R('C', '남극', '남극', 1500, 'an', 'ani', '남극 황제펭귄', '남극 빙판', '반짝이는 얼음 조각', 0, '빙판 위를 뒤뚱뒤뚱 걷던', '버티기', '체력',
+      '{n}님은 남극의 황제펭귄이었어요. 눈보라가 치면 친구들과 꼭 붙어 서서 서로의 바람막이가 돼 줬대요.', '추울수록 붙어 있자.', '추위를 많이 타요'),
+    R('C', '쓰촨', '쓰촨', 1600, 'as', 'ani', '대나무숲 판다', '쓰촨 대나무숲', '대나무 잎', 1, '대나무를 오물오물 먹던', '먹기', '행운',
+      '{n}님은 쓰촨 대나무숲의 판다였어요. 하루의 절반은 먹고 절반은 자면서도 숲에서 제일 인기가 많았죠.', '먹고 자는 게 남는 거다.', '먹고 자는 게 제일 좋아요'),
+    R('C', '조선', '조선', 1760, 'kr', 'plant', '시골집 마당 감나무', '시골집 마당', '잘 익은 홍시', 1, '마당에서 홍시를 매달던', '나누기', '행운',
+      '{n}님은 시골집 마당의 감나무였어요. 가을마다 홍시를 주렁주렁 매달아 동네 아이들 간식을 책임졌죠.', '익을 때까지 기다리면 달다.', '가을만 되면 기분이 좋아져요'),
+    R('C', '외딴섬', '등대', 1880, 'eu', 'p', '외딴섬 등대지기', '외딴섬 등대', '등불 유리', 0, '밤마다 등대 불을 밝히던', '기다리기', '낭만',
+      '{n}님은 외딴섬 등대를 지키던 등대지기였어요. 찾아오는 건 갈매기뿐이었지만, 매일 밤 불을 밝혀 배들을 무사히 돌려보냈죠.', '누군가는 불을 켜야 한다.', '혼자 있는 시간도 잘 즐겨요'),
+    R('C', '영국 시골', '영국', 1880, 'eu', 'p', '시골 우편배달부', '시골 우체국', '빨간 우편 가방', 0, '자전거로 편지를 나르던', '전하기', '체력',
+      '{n}님은 영국 시골 마을의 우편배달부였어요. 반가운 편지를 전할 땐 일부러 자전거 벨을 두 번 울렸대요.', '좋은 소식은 빨리 전하자.', '답장은 늘 빨리 해요'),
+    R('C', '조선', '조선', 1790, 'kr', 'p', '장터 꽃장수', '장터 꽃수레', '들꽃 한 다발', 1, '꽃수레를 끌던', '골라주기', '매력',
+      '{n}님은 장터에서 꽃수레를 끌던 꽃장수였어요. 사는 사람 표정만 보고 딱 맞는 꽃을 골라줘서 고백하러 가는 사람들이 꼭 들렀대요.', '오늘 마음엔 이 꽃이다.', '선물 고르는 센스가 좋아요')
+  ];
+
+  // ── 직업 × 시대 × 지역으로 전생을 늘려요 ──
+  // [직업, 분류, 등급, 일터, 남긴 물건, 음식, "…던" 장면, 특기, 최고 능력치, 장면 둘째 문장, 명대사, 현생 흔적, 지역, 최소 연도, 모자, 손에 든 것, 옷 색]
+  var ARCH = [
+    ['대장장이', 'craft', 'B', '대장간', '반짝이는 호미', 0, '쇠를 두드리던', '쇠 다루기', '체력', '{n}님이 만든 연장은 십 년을 써도 날이 안 무뎌진다고 농부들이 줄을 섰죠.', '뜨거울 때 두드려라.', '몸 쓰는 일엔 지치지 않아요', '*', -9999, 'band', 'hammer', '#6b5a4a'],
+    ['도자기 장인', 'craft', 'A', '가마터', '유약 바른 찻잔', 0, '밤새 가마 불을 지키던', '빚기', '손재주', '마음에 드는 빛깔이 나올 때까지 백 번이고 다시 굽던 고집쟁이였죠.', '마음에 들 때까지가 완성이다.', '한번 꽂히면 끝을 봐야 직성이 풀려요', 'kr as me eu am', -9999, 'band', 'cup', '#c9b79c'],
+    ['목수', 'craft', 'B', '목공소', '손에 익은 대패', 0, '대패질로 나무를 다듬던', '짓기', '손재주', '못 하나 안 쓰고 나무끼리 꼭 맞물리게 하는 솜씨에 다들 혀를 내둘렀죠.', '맞물려야 오래 간다.', '가구 조립은 설명서 없이도 해요', '*', -9999, 'band', 'hammer', '#c9b79c'],
+    ['비단 짜는 장인', 'craft', 'B', '직물 공방', '금실 비단 한 필', 0, '베틀에 앉아 비단을 짜던', '옷감 보기', '손재주', '{n}님이 짠 비단이 어찌나 고운지 먼 나라 상인들이 비싼 값을 불렀죠.', '좋은 옷감은 만져보면 안다.', '옷감 만져보면 좋은 건지 바로 알아요', 'kr as me', -9999, 'flower', 'scroll', '#ffcf3f'],
+    ['염색 장인', 'craft', 'B', '염색 공방', '쪽빛 천 한 필', 0, '천을 물들이던', '물들이기', '낭만', '하늘색, 노을색, 바다색까지 {n}님 손에서 안 나오는 색이 없었대요.', '색은 기다린 만큼 깊어진다.', '색깔 이름을 남들보다 많이 알아요', '*', -9999, 'band', 'scroll', '#3d5afe'],
+    ['금속 세공사', 'craft', 'A', '세공 공방', '은으로 만든 브로치', 0, '금실을 꼬던', '세공', '손재주', '손톱만 한 장식 하나에 꽃잎 열두 장을 새겨 넣는 솜씨였죠.', '작은 것에 마음이 깃든다.', '액세서리 하나로 분위기를 바꿔요', '*', -9999, 'band', 'gem', '#b0702c'],
+    ['유리 장인', 'craft', 'A', '유리 공방', '무지갯빛 유리병', 0, '유리를 불던', '불기', '낭만', '{n}님이 분 유리병에 햇빛이 들면 방 안에 무지개가 떴대요.', '투명해야 빛이 들어온다.', '반짝이는 걸 보면 눈이 가요', 'eu me', -9999, 'none', 'gem', '#6fd0c8'],
+    ['종이 장인', 'craft', 'B', '종이 공방', '천 년 가는 종이 한 장', 0, '종이를 뜨던', '종이 뜨기', '손재주', '{n}님이 뜬 종이는 천 년이 가도 누렇게 바래지 않는다는 소문이 났죠.', '얇아도 질긴 게 진짜다.', '좋은 종이와 문구류에 약해요', 'kr as me', -9999, 'band', 'letter', '#e9e3d0'],
+    ['신발 장인', 'craft', 'B', '신발 가게', '가죽 신 한 켤레', 0, '신발 밑창을 꿰매던', '신발 짓기', '매력', '{n}님 신을 신으면 발걸음까지 가벼워진다고 먼 길 가는 사람마다 들렀대요.', '좋은 신발이 좋은 곳으로 데려간다.', '신발 보는 눈이 남달라요', '*', -9999, 'none', 'none', '#a77b5a'],
+    ['재봉사', 'craft', 'B', '옷 짓는 가게', '한 땀 한 땀 지은 옷 한 벌', 0, '바늘에 실을 꿰던', '옷 짓기', '손재주', '치수를 한 번만 재도 꼭 맞는 옷을 지어서, 잔칫날마다 주문이 밀려들었죠.', '옷은 사람을 닮아야 한다.', '옷 핏을 한눈에 봐요', '*', -9999, 'band', 'none', '#ff9db0'],
+    ['악기 장인', 'craft', 'A', '악기 공방', '손때 묻은 현악기', 0, '악기 줄을 고르던', '소리 듣기', '손재주', '줄 하나 소리가 마음에 안 들면 처음부터 다시 깎았죠.', '좋은 소리는 기다림에서 나온다.', '좋은 소리는 한 번에 알아들어요', '*', -9999, 'none', 'violin', '#8b5a3c'],
+    ['시계 장인', 'craft', 'A', '시계방', '태엽 감은 회중시계', 0, '태엽을 감던', '고치기', '손재주', '멈춘 시계도 {n}님 손만 닿으면 다시 째깍거렸죠.', '멈춘 건 고치면 다시 간다.', '고장 난 건 일단 고쳐보고 싶어요', 'eu', 1600, 'cap', 'key', '#8b5a3c'],
+    ['가구 장인', 'craft', 'B', '가구 공방', '서랍 많은 나무 장', 0, '나무에 무늬를 새기던', '짜맞추기', '손재주', '{n}님이 짠 장은 서랍을 열 때마다 은은한 나무 향이 났대요.', '오래 쓸 물건은 천천히 만든다.', '정리 수납 아이템을 좋아해요', '*', -9999, 'band', 'hammer', '#b0702c'],
+    ['과자 장인', 'food', 'B', '과자 가게', '계절 과자 한 상자', 1, '반죽을 빚던', '계절 읽기', '손재주', '계절마다 모양을 바꿔서 손님들이 과자를 보고 계절을 알았대요.', '오늘의 계절을 한 입에.', '계절 바뀌는 걸 제일 먼저 느껴요', '*', -9999, 'band', 'bowl', '#ff9db0'],
+    ['빵 굽는 사람', 'food', 'B', '빵집', '갓 구운 빵', 1, '새벽 반죽을 치던', '굽기', '체력', '새벽마다 굽는 빵 냄새가 동네 알람시계였죠.', '좋은 하루는 갓 구운 빵에서 시작된다.', '빵집 앞은 그냥 못 지나가요', 'eu me am eg', -9999, 'chef', 'bread', '#ffffff'],
+    ['국숫집 주인', 'food', 'B', '국숫집', '손으로 뽑은 국수', 1, '국수 반죽을 치대던', '손맛', '손재주', '면발 하나는 {n}님을 따라올 사람이 없어서 점심마다 줄이 골목을 돌았대요.', '배가 불러야 마음도 부르다.', '면 요리라면 어디든 찾아가요', 'kr as me', -9999, 'band', 'bowl', '#ffffff'],
+    ['찻집 주인', 'food', 'B', '찻집', '향 좋은 찻잎 한 봉지', 1, '찻물을 끓이던', '들어주기', '낭만', '손님 고민을 들어주며 딱 맞는 차를 내주는 걸로 유명했죠.', '차가 식기 전에 마음부터 데워라.', '고민 상담은 늘 {n}님 차지예요', 'kr as me eu', -9999, 'none', 'cup', '#2f9e8f'],
+    ['여관 주인', 'food', 'B', '길가 여관', '여관 나무 간판', 0, '나그네에게 따뜻한 밥을 차려주던', '사람 모으기', '매력', '지친 나그네들이 {n}님 밥 한 그릇에 피로를 풀었고, 온갖 소문이 모이는 곳도 늘 {n}님 여관이었죠.', '일단 한 그릇 먹고 얘기하자.', '모임 장소는 늘 {n}님이 정해요', '*', -9999, 'band', 'bowl', '#c9a06a'],
+    ['궁중 요리사', 'food', 'A', '궁궐 주방', '비밀 양념 수첩', 0, '높으신 분의 밥상을 차리던', '간 맞추기', '손재주', '간을 한 번에 맞히는 혀 덕분에 궁궐 밥상이 늘 깨끗하게 비워졌죠.', '맛은 정성에서 나온다.', '한 입만 먹어도 재료를 맞혀요', 'kr as me eu', -9999, 'chef', 'bowl', '#ffffff'],
+    ['양봉가', 'farm', 'B', '꿀벌 농장', '황금빛 꿀단지', 0, '벌통을 돌보던', '기다리기', '행운', '벌들이 {n}님만 보면 얌전해져서, 이웃들은 {n}님을 벌들의 친구라 불렀대요.', '달콤한 건 부지런함에서 나온다.', '단 걸 보면 기분이 좋아져요', '*', -9999, 'straw', 'none', '#ffcf3f'],
+    ['비단 상인', 'trade', 'B', '비단 가게', '고운 비단 한 필', 0, '비단을 펼쳐 보이던', '흥정', '지혜', '손님 얼굴만 보고 어울리는 색을 골라줘서 {n}님 가게엔 단골이 넘쳤죠.', '좋은 물건은 사람을 고른다.', '남의 옷 색을 잘 골라줘요', 'kr as me eu', -9999, 'none', 'scroll', '#ff5fa2'],
+    ['떠돌이 행상', 'trade', 'B', '장터 길', '봇짐 속 작은 거울', 0, '봇짐을 지고 고개를 넘던', '소식 나르기', '체력', '물건보다 소식을 더 빨리 날라서, {n}님이 오면 새 소식이 온다고들 했죠.', '고개 하나 넘으면 새 세상이다.', '단톡방 소식을 제일 먼저 알아요', '*', -9999, 'straw', 'letter', '#d8c8a8'],
+    ['책방 주인', 'trade', 'B', '책방', '손때 묻은 이야기책', 0, '손님에게 책을 골라주던', '추천', '지혜', '손님 취향을 기가 막히게 맞혀서 다음 권은 언제 오냐는 말을 제일 많이 들었죠.', '이 책은 너를 위해 있었다.', '추천하는 건 다 성공해요', '*', -9999, 'none', 'book', '#a77b5a'],
+    ['꽃 장수', 'trade', 'C', '꽃수레', '들꽃 한 다발', 1, '꽃수레를 끌던', '골라주기', '매력', '사는 사람 표정만 보고 딱 맞는 꽃을 골라줘서 고백하러 가는 사람들이 꼭 들렀대요.', '오늘 마음엔 이 꽃이다.', '선물 고르는 센스가 좋아요', '*', -9999, 'band', 'flower', '#ffcf3f'],
+    ['과일 장수', 'trade', 'C', '시장 과일 좌판', '가장 잘 익은 과일', 1, '과일을 반짝반짝 닦던', '고르기', '행운', '{n}님 좌판 과일은 늘 제일 달아서, 시장에서 {n}님을 모르는 사람이 없었대요.', '제일 좋은 건 손님 몫.', '과일 고르는 눈이 좋아요', '*', -9999, 'straw', 'none', '#ff7a3d'],
+    ['무역상', 'trade', 'A', '항구 창고', '바다 건너온 유리구슬', 0, '배를 띄워 먼 나라와 거래하던', '협상', '지혜', '먼 나라 상인들도 {n}님과 거래하려고 줄을 섰고, 한 번 한 약속은 반드시 지켰대요.', '바다는 넓어도 약속은 하나다.', '기회 냄새를 먼저 맡아요', '*', -9999, 'band', 'gem', '#3d5afe'],
+    ['향신료 상인', 'trade', 'B', '향신료 가게', '향신료 주머니', 0, '냄새를 맡아 향신료를 고르던', '냄새 맡기', '행운', '냄새만 맡아도 어느 밭에서 왔는지 맞혀서 먼 나라 배들이 {n}님 가게부터 찾았죠.', '향기는 기억보다 오래 간다.', '향에 예민해요', 'me in as eu af', -9999, 'band', 'gem', '#ff7a3d'],
+    ['궁정 화가', 'art', 'A', '궁정 화실', '초상화 한 점', 0, '붓으로 초상화를 그리던', '그림', '손재주', '한 번 본 얼굴은 잊지 않고 그려내서 눈이 사진기라는 소리를 들었죠.', '보이는 대로가 아니라 느낀 대로 그린다.', '사진 구도는 대충 못 넘겨요', '*', -9999, 'beret', 'brush', '#8a5cf6'],
+    ['거리 화가', 'art', 'C', '광장 한구석', '물감 묻은 스케치북', 0, '광장에서 사람들을 그리던', '그림', '낭만', '돈은 많이 못 벌었지만 그려준 그림을 받은 사람들이 모두 웃으며 돌아갔대요.', '오늘 웃는 얼굴을 남겨 둘게요.', '예쁜 풍경 보면 사진부터 찍어요', '*', -9999, 'beret', 'brush', '#ff7a3d'],
+    ['소리꾼', 'art', 'B', '장터 무대', '손때 묻은 부채', 0, '장터에서 노래를 뽑던', '노래', '낭만', '한 소절 뽑으면 장꾼들이 짐을 내려놓고 모여들었죠.', '얼씨구, 오늘도 좋다.', '흥이 오르면 아무도 못 말려요', '*', -9999, 'none', 'fan', '#ffffff'],
+    ['악사', 'art', 'B', '잔치 마당', '낡은 피리', 0, '잔치마다 피리를 불던', '연주', '낭만', '{n}님이 피리를 불면 굳어 있던 잔치도 금세 춤판이 됐대요.', '음악이 있으면 슬픔도 반이다.', '좋아하는 노래는 한 번 듣고 따라 불러요', '*', -9999, 'none', 'flute', '#2f9e8f'],
+    ['춤꾼', 'art', 'B', '잔치 마당', '소매 긴 춤옷', 0, '긴 소매를 휘날리며 춤추던', '춤', '매력', '춤추는 모습이 얼마나 멋졌는지 화가들이 앞다퉈 그림으로 남겼대요.', '음악이 나오면 일단 일어나라.', '음악 나오면 어깨가 먼저 움직여요', '*', -9999, 'flower', 'fan', '#ff7a3d'],
+    ['시인', 'art', 'C', '다락방', '시가 적힌 쪽지', 0, '창가에서 시를 쓰던', '글쓰기', '낭만', '시는 많이 안 팔렸지만 {n}님 시를 외우고 다니는 사람이 동네마다 꼭 한 명씩 있었대요.', '오늘의 슬픔도 한 줄이면 아름답다.', '감성 글귀를 메모장에 모아둬요', '*', -9999, 'beret', 'letter', '#8a5cf6'],
+    ['이야기꾼', 'art', 'C', '장터 한복판', '낡은 이야기책', 0, '사람들 앞에서 이야기를 들려주던', '이야기', '매력', '가장 재밌는 대목에서 딱 멈추는 바람에 사람들이 다음 날 또 모여들었대요.', '다음 이야기는 내일!', '이야기를 재밌게 풀어요', '*', -9999, 'none', 'book', '#ff5a3c'],
+    ['곡예사', 'art', 'C', '유랑 천막', '반짝이는 공 세 개', 0, '줄 위를 걷던', '균형 잡기', '체력', '{n}님이 줄 위를 걸으면 온 마을 사람이 숨을 죽였다가 함성을 질렀대요.', '떨어질 것 같을 땐 앞만 봐.', '균형 감각이 좋아요', '*', -9999, 'feather', 'gem', '#ff5fa2'],
+    ['학자', 'scholar', 'A', '서고', '밤새 쓴 연구 노트', 0, '촛불 아래 책장을 넘기던', '글짓기', '지혜', '어려운 질문이 나오면 모두가 {n}님 쪽을 쳐다볼 만큼 아는 게 많았죠.', '모르는 건 부끄러운 게 아니라 재밌는 거다.', '궁금한 건 끝까지 찾아봐요', '*', -9999, 'gat', 'book', '#6c8cff'],
+    ['선생님', 'scholar', 'B', '작은 학당', '먹물 묻은 교본', 0, '아이들에게 글을 가르치던', '설명', '지혜', '말썽꾸러기들도 {n}님 수업만큼은 졸지 않았대요. 이야기로 가르치는 재주가 있었거든요.', '재밌어야 머리에 남는다.', '설명을 쉽게 해서 자주 질문받아요', '*', -9999, 'gat', 'book', '#ffffff'],
+    ['필사가', 'scholar', 'B', '도서관', '금박 장식 필사본', 0, '책을 한 자 한 자 옮겨 적던', '기록', '지혜', '{n}님이 쓴 글씨는 그림처럼 아름다워서 책 주인들이 앞다퉈 맡겼죠.', '기록은 시간을 이긴다.', '메모장에 뭐든 적어둬요', '*', -9999, 'none', 'brush', '#2f9e8f'],
+    ['천문학자', 'scholar', 'A', '별 관측대', '별자리 기록 한 권', 0, '밤마다 별을 세던', '별 읽기', '지혜', '별 뜨는 시각을 누구보다 정확히 맞혀서 높은 분들도 날씨를 물으러 왔죠.', '밤이 깊을수록 별은 밝다.', '새벽 감성에 약해요', '*', -9999, 'none', 'star', '#3d5afe'],
+    ['약초꾼', 'scholar', 'B', '약초 가게', '말린 약초 꾸러미', 0, '산에서 약초를 캐던', '살피기', '지혜', '얼굴빛만 봐도 어디가 피곤한지 알아채서, 동네 사람들이 아프지 않아도 {n}님을 찾아왔대요.', '잘 자고 잘 웃는 게 첫째 약이다.', '친구 컨디션 변화를 먼저 알아채요', '*', -9999, 'band', 'flower', '#c8e6a0'],
+    ['지도 그리는 사람', 'scholar', 'A', '지도 공방', '손으로 그린 지도', 0, '먼 길을 걸으며 지도를 그리던', '지도 그리기', '체력', '{n}님 지도만 있으면 처음 가는 길도 헤매지 않는다고 여행자들이 앞다퉈 구했죠.', '길은 걸어 본 사람이 안다.', '처음 가는 길도 잘 안 헤매요', '*', -9999, 'straw', 'scroll', '#d8c8a8'],
+    ['발명가', 'scholar', 'S', '작업실', '날개 달린 기계 설계도', 0, '신기한 기계를 그리던', '발명', '지혜', '머릿속 아이디어가 끝이 없어서, 높은 분들이 {n}님 작업실 앞에 줄을 섰대요.', '안 될 이유보다 될 방법을 찾자.', '샤워할 때 아이디어가 쏟아져요', '*', 1000, 'beret', 'scroll', '#8b5a3c'],
+    ['파발꾼', 'service', 'B', '역참', '빨간 소식 가방', 0, '말을 달려 소식을 전하던', '전하기', '체력', '반가운 소식을 전할 땐 일부러 더 빨리 달렸대요.', '좋은 소식은 빨리 전하자.', '답장은 늘 빨리 해요', '*', -9999, 'cap', 'letter', '#ff5a3c'],
+    ['등대지기', 'service', 'C', '바닷가 등대', '등불 유리', 0, '밤마다 등대 불을 밝히던', '기다리기', '낭만', '찾아오는 건 갈매기뿐이었지만 매일 밤 불을 밝혀 배들을 무사히 돌려보냈죠.', '누군가는 불을 켜야 한다.', '혼자 있는 시간도 잘 즐겨요', '*', -9999, 'cap', 'lamp', '#ffcf3f'],
+    ['정원사', 'service', 'B', '큰 정원', '백 년 된 꽃나무 가지', 0, '꽃밭에 물을 주던', '가꾸기', '낭만', '{n}님 손이 닿은 꽃은 남들보다 열흘 먼저 피었대요.', '꽃은 재촉하지 않아도 핀다.', '식물을 잘 키워요', '*', -9999, 'straw', 'flower', '#c8e6a0'],
+    ['뱃사공', 'service', 'B', '나루터', '노 한 자루', 0, '노를 저어 손님을 건네주던', '노 젓기', '체력', '강을 건너는 동안 들려주는 이야기가 재밌어서 일부러 두 번 타는 손님도 있었대요.', '건너편에도 좋은 날이 있다.', '이동 시간도 즐겁게 만들어요', '*', -9999, 'straw', 'oar', '#8fa8c8'],
+    ['문지기', 'service', 'C', '성문 앞', '성문 열쇠 꾸러미', 0, '성문 앞에서 꾸벅 졸던', '얼굴 외우기', '행운', '따뜻한 오후면 꾸벅꾸벅 졸았지만, 지나간 사람 얼굴은 한 명도 안 잊어버렸대요.', '조는 것도 실력이다.', '점심 먹고 나면 졸음이 쏟아져요', '*', -9999, 'helmet', 'key', '#d0463a'],
+    ['장부 쓰는 서기', 'service', 'B', '관청', '꼼꼼한 장부', 0, '장부를 꼼꼼히 적던', '기록', '지혜', '{n}님 장부엔 쌀 한 톨 틀린 적이 없어서 다툼이 나면 모두 {n}님 장부부터 펼쳤대요.', '숫자는 거짓말을 안 한다.', '가계부를 꼼꼼히 써요', '*', -9999, 'gat', 'scroll', '#8fa8c8'],
+    ['농부', 'farm', 'C', '들판', '손때 묻은 호미', 0, '밭을 일구던', '기르기', '체력', '{n}님 밭 작물은 늘 동네에서 제일 크고 달아서 비결을 묻는 사람이 많았죠.', '땅은 정직하다.', '화분 키우기를 좋아해요', '*', -9999, 'straw', 'none', '#8fa8c8'],
+    ['목동', 'farm', 'C', '초원', '나무 피리', 0, '피리를 불며 양을 몰던', '피리 불기', '낭만', '구름 보는 게 일이었고, 피리 한 곡이면 양들이 줄지어 따라왔대요.', '구름은 서두르지 않는다.', '하늘 보며 멍때리는 걸 좋아해요', '*', -9999, 'straw', 'flute', '#2f9e8f'],
+    ['어부', 'farm', 'C', '바닷가 마을', '손으로 엮은 그물', 0, '새벽 바다에 그물을 던지던', '물때 읽기', '행운', '{n}님 배가 들어오면 갈매기들이 먼저 알고 몰려들었대요.', '바다는 기다리는 사람에게 준다.', '바다만 보면 기분이 좋아져요', '*', -9999, 'straw', 'oar', '#3a6ea5'],
+    ['차 농부', 'farm', 'B', '차밭', '첫물 찻잎', 1, '이른 봄 찻잎을 따던', '가꾸기', '낭만', '{n}님 차밭의 첫물차는 향이 좋아 먼 곳에서도 사러 왔대요.', '첫 잎이 가장 향기롭다.', '따뜻한 음료를 좋아해요', 'kr as in', -9999, 'straw', 'cup', '#c8e6a0'],
+    ['나무꾼', 'farm', 'C', '뒷산', '손때 묻은 지게', 0, '지게를 지고 산을 오르던', '산 타기', '체력', '나무 한 짐을 지고 내려오면서도 콧노래를 멈추지 않았대요.', '무거울수록 노래를 불러라.', '등산하면 체력이 남아돌아요', '*', -9999, 'none', 'hammer', '#8b6a4a'],
+    ['항해사', 'travel', 'A', '항구', '바다 냄새 밴 나침반', 0, '별을 보고 배를 몰던', '항해', '체력', '폭풍이 와도 {n}님 배는 늘 무사히 돌아와서 선원들이 {n}님 배만 타려 했대요.', '바람이 불면 돛을 올려라.', '여행은 생각나면 바로 떠나요', '*', -9999, 'cap', 'none', '#3a6ea5'],
+    ['길잡이', 'travel', 'B', '고갯길 주막', '낡은 별자리 지도', 0, '산길에서 길을 찾던', '길 찾기', '체력', '별 하나만 보고도 길을 찾아내서 여행자들이 {n}님만 믿고 따랐죠.', '길은 발밑이 아니라 하늘에 있다.', '길치 친구들의 내비게이션이에요', '*', -9999, 'band', 'scroll', '#e0a54a'],
+    ['탐험가', 'travel', 'A', '탐험대 숙소', '손때 묻은 탐험 일지', 0, '아무도 안 가 본 길을 걷던', '모험', '행운', '{n}님이 다녀온 곳마다 지도에 새 이름이 생겼대요.', '가 보기 전엔 모른다.', '처음 가 보는 곳에 끌려요', '*', -9999, 'straw', 'scroll', '#e0a54a'],
+    ['마부', 'travel', 'C', '마구간', '반짝이는 말방울', 0, '말을 몰던', '말 다루기', '체력', '사나운 말도 {n}님이 쓰다듬으면 순해져서 다들 신기해했대요.', '서두르면 말도 지친다.', '동물이 잘 따라요', '*', -9999, 'cap', 'none', '#8b5a3c']
+,
+    // ── 전설처럼 남은 생 ──
+    ['왕실 천문대장', 'scholar', 'S', '왕실 관측대', '손으로 그린 별자리 지도', 0, '밤새 별의 길을 계산하던', '별 읽기', '지혜', '{n}님이 일식 날짜를 정확히 맞히자 온 나라가 놀라서 하루 동안 잔치를 벌였대요.', '하늘은 계산하는 사람에게 답을 준다.', '한번 빠지면 밤새는 줄 몰라요', '*', -9999, 'crown', 'star', '#3d5afe'],
+    ['대상단의 단주', 'trade', 'S', '대상단 숙영지', '금으로 된 낙타 방울', 0, '낙타 백 마리를 이끌고 사막을 건너던', '길 열기', '지혜', '{n}님 대상단이 지나간 길엔 우물이 생기고 시장이 열렸대요. 사람들은 그 길을 {n}님 길이라 불렀죠.', '길이 없으면 만들면 된다.', '여럿을 이끄는 자리가 자연스러워요', 'me af in eg', -9999, 'turban', 'gem', '#ffcf3f'],
+    ['왕의 책사', 'elite', 'S', '왕궁 집무실', '붉은 인장이 찍힌 두루마리', 0, '왕 곁에서 나랏일을 꾀하던', '꾀', '지혜', '세 나라가 다툴 뻔한 일을 {n}님이 말 몇 마디로 잔치로 바꿔놓았대요.', '싸우지 않고 이기는 게 최고다.', '친구들 다툼은 늘 {n}님이 풀어줘요', '*', -9999, 'gat', 'scroll', '#8a5cf6'],
+    ['대장군', 'elite', 'S', '성채', '용 무늬 투구', 0, '깃발 아래 군사를 이끌던', '지휘', '체력', '{n}님이 깃발을 들면 병사들이 한마음이 됐고, 싸우지 않고 상대가 물러간 적이 더 많았대요.', '진짜 강함은 지키는 데 있다.', '모임에서 자연스럽게 리더가 돼요', '*', -9999, 'helmet', 'staff', '#d0463a'],
+    ['전설의 명궁', 'elite', 'S', '활터', '바람을 읽는 활', 0, '백 걸음 밖 과녁을 맞히던', '활쏘기', '체력', '{n}님이 쏜 화살은 바람도 비켜 간다고 해서, 활 좀 쏜다는 사람은 다 {n}님을 찾아왔대요.', '숨을 고르면 과녁이 다가온다.', '집중하면 주변 소리가 안 들려요', 'kr cn mn en', -9999, 'band', 'staff', '#2f9e8f'],
+    ['숨겨진 왕족', 'elite', 'S', '별궁', '왕가 문장이 새겨진 반지', 0, '신분을 숨기고 장터를 거닐던', '변장', '매력', '평민 옷을 입고 장터를 돌며 사람들 이야기를 들었는데, 훗날 그 이야기들이 나라를 바꿨대요.', '높은 곳에선 낮은 소리가 잘 안 들린다.', '어딘가 기품 있다는 말을 들어요', '*', -9999, 'crown', 'gem', '#ff5fa2'],
+    ['황실 건축가', 'craft', 'S', '궁궐 공사장', '금박 설계도', 0, '궁궐의 지붕선을 그리던', '설계', '손재주', '{n}님이 설계한 궁궐은 큰 지진에도 기와 한 장 안 떨어졌대요.', '아름다움은 튼튼함 위에 선다.', '공간 배치 감각이 좋아요', '*', -9999, 'beret', 'scroll', '#ffcf3f'],
+    ['궁정 최고의 요리사', 'food', 'S', '궁정 주방', '왕이 아끼던 은수저', 0, '왕의 생일상을 차리던', '맛 내기', '손재주', '{n}님 요리를 맛본 사신들이 고향에 돌아가서도 그 맛을 잊지 못해 다시 찾아왔대요.', '맛있는 건 국경이 없다.', '맛집 목록이 머릿속에 다 있어요', '*', -9999, 'chef', 'bowl', '#ffffff'],
+    ['일곱 바다의 선장', 'travel', 'S', '큰 범선', '금빛 나침반', 0, '폭풍 한가운데서 키를 잡던', '항해', '행운', '{n}님 배는 일곱 바다를 다 건너고도 선원 한 명 잃지 않았대요.', '폭풍 뒤엔 반드시 맑은 하늘이 온다.', '위기에 오히려 침착해져요', 'kr as me eu in af', -9999, 'cap', 'none', '#3a6ea5'],
+    ['궁중 최고 화원', 'art', 'S', '도화서', '왕이 직접 내린 붓', 0, '왕의 초상을 그리던', '그림', '손재주', '{n}님이 그린 매화는 향기가 날 것 같다고 해서 왕이 침전에 걸어두고 매일 봤대요.', '붓끝에 마음이 실린다.', '사진 보정 감각이 남달라요', 'kr cn jp', -9999, 'gat', 'brush', '#ffffff'],
+    ['나라 최고의 소리꾼', 'art', 'S', '궁중 연회장', '금박 부채', 0, '왕 앞에서 소리를 하던', '소리', '낭만', '{n}님이 한 소절 뽑자 연회장 전체가 숨을 멈췄고, 왕이 그 자리에서 상을 내렸대요.', '마음이 깊으면 소리도 깊다.', '노래방에서 한 곡은 꼭 터뜨려요', 'kr', 1600, 'gat', 'fan', '#ffffff'],
+    ['왕실 조향사', 'craft', 'S', '황실 향 공방', '황금 향수병', 0, '세상에 없던 향을 만들던', '조향', '낭만', '{n}님이 만든 향 한 방울이면 연회장 전체가 고개를 돌렸대요.', '향기는 말보다 먼저 닿는다.', '향수 고르는 데 진심이에요', 'me eu in eg', -9999, 'turban', 'cup', '#ff7eb6'],
+    ['바다의 무역왕', 'trade', 'S', '큰 항구 창고', '바다 건너온 유리구슬', 0, '배 서른 척을 거느리던', '협상', '지혜', '먼 나라 상인들도 {n}님과 거래하려고 줄을 섰고, 한 번 한 약속은 반드시 지켜서 바다의 큰손이라 불렸대요.', '바다는 넓어도 약속은 하나다.', '기회 냄새를 남들보다 먼저 맡아요', 'kr as me eu in', -9999, 'band', 'gem', '#3d5afe'],
+    ['위대한 탐험가', 'travel', 'S', '탐험대 본부', '세상 끝까지 그린 지도', 0, '아무도 가 보지 못한 땅에 첫발을 딛던', '모험', '행운', '{n}님이 돌아오자 왕궁에서 사흘 동안 이야기를 들었대요. 그 이야기가 그대로 새 지도가 됐죠.', '지도 끝은 끝이 아니다.', '여행 계획 세우는 걸 제일 좋아해요', '*', -9999, 'straw', 'scroll', '#e0a54a'],
+    ['사신단 대표', 'elite', 'S', '사신단 숙소', '두 나라 도장이 함께 찍힌 문서', 0, '먼 나라 왕과 마주 앉던', '협상', '매력', '{n}님이 다녀간 뒤로 두 나라는 백 년 동안 사이좋게 지냈대요.', '마음이 통하면 말은 반만 통해도 된다.', '처음 보는 사람과도 금방 친해져요', '*', -9999, 'feather', 'letter', '#2f9e8f'],
+    ['황실 보석 세공사', 'craft', 'S', '황실 보석 공방', '왕관에 박힌 보석 한 알', 0, '왕관을 다듬던', '세공', '손재주', '{n}님이 다듬은 보석은 촛불 하나에도 방 전체를 반짝이게 했대요.', '빛은 깎은 만큼 난다.', '반짝이는 디테일을 못 지나쳐요', 'eu me in as', -9999, 'band', 'gem', '#8a5cf6'],
+    ['대극장의 주연 배우', 'art', 'S', '대극장', '주연 배우의 가면', 0, '무대 한가운데 서던', '연기', '매력', '{n}님이 무대에 서면 표가 하루 만에 다 팔렸고, 극장 앞에 꽃다발이 산처럼 쌓였대요.', '무대 위에선 누구든 될 수 있다.', '사진 찍힐 때 각도를 잘 알아요', 'eu am gr', -500, 'feather', 'flower', '#ff5fa2'],
+    ['왕립 악단 지휘자', 'art', 'S', '왕립 연주회장', '은빛 지휘봉', 0, '백 명의 연주자를 이끌던', '지휘', '낭만', '{n}님이 지휘봉을 들면 악단 전체가 한 사람처럼 숨을 쉬었대요.', '모두의 소리가 하나가 될 때.', '분위기 띄우는 데 타고났어요', 'eu', 1650, 'none', 'staff', '#1b1830'],
+    ['황실 정원 설계가', 'service', 'S', '황실 정원', '천 년 된 분재', 0, '궁궐 정원에 사계절을 담던', '정원 설계', '낭만', '{n}님 정원에선 일 년 내내 꽃이 졌다 피었다 해서 왕이 매일 산책을 나왔대요.', '자연은 서두르지 않지만 다 이룬다.', '식물 키우는 손이 금손이에요', 'as me eu kr', -9999, 'straw', 'flower', '#5aa84f'],
+    ['전설의 도공', 'craft', 'S', '왕실 가마', '비 갠 하늘빛 청자', 0, '천 번을 구워 단 하나를 고르던', '빚기', '손재주', '{n}님이 구운 그릇은 비 갠 하늘빛이라 먼 나라 왕들도 한 점 얻으려고 줄을 섰대요.', '깨뜨릴 줄 알아야 명품이 나온다.', '마음에 안 들면 처음부터 다시 해요', 'kr cn jp', 900, 'band', 'cup', '#6fd0c8'],
+    ['열기구 비행사', 'travel', 'S', '열기구 발사장', '구름을 그린 비행 일지', 0, '열기구를 타고 구름 위를 날던', '비행', '행운', '{n}님 열기구가 마을 위를 지나가면 온 동네 사람들이 지붕 위로 올라가 손을 흔들었대요.', '바람이 부는 쪽으로 날아라.', '높은 곳 전망대를 좋아해요', 'eu am', 1783, 'cap', 'none', '#ff5a3c'],
+    ['무성영화 스타', 'art', 'S', '영화 촬영소', '사인이 담긴 흑백 사진', 0, '말 한마디 없이 표정으로 관객을 울리고 웃기던', '표정 연기', '매력', '{n}님 영화가 걸리면 극장 앞 줄이 세 블록이나 이어졌대요. 대사가 없어도 다들 {n}님 마음을 알았죠.', '눈빛이면 충분하다.', '표정만으로 다 티가 나요', 'am eu', 1905, 'none', 'star', '#1b1830', 1935],
+    ['오아시스의 주인', 'trade', 'S', '사막 오아시스', '대추야자 한 바구니', 1, '지친 대상들을 맞이하던', '쉬어 가게 하기', '행운', '사막을 건너는 사람들은 {n}님 오아시스를 보물처럼 여겼고, 그곳에서 나눈 이야기가 온 세상으로 퍼졌대요.', '쉬어 가는 것도 길이다.', '집에 놀러 오는 친구가 많아요', 'me af eg', -9999, 'turban', 'cup', '#2f9e8f'],
+    ['왕실 도서관장', 'scholar', 'S', '왕실 도서관', '금박 표지의 책 목록', 0, '수만 권 책의 자리를 외우던', '찾기', '지혜', '책 제목만 말하면 {n}님은 눈 감고도 그 책이 있는 칸을 짚었대요.', '모든 답은 어딘가의 책에 있다.', '물건 둔 자리를 다 기억해요', '*', -9999, 'gat', 'book', '#a77b5a'],
+    // ── 멋진 생 ──
+    ['기사', 'elite', 'A', '성 훈련장', '은빛 방패', 0, '마상 시합에 나서던', '말타기', '체력', '{n}님은 마상 시합에서 일곱 번 연속 우승했는데, 상금은 늘 마을 아이들 간식값으로 썼대요.', '강한 사람은 친절하다.', '약속은 꼭 지켜요', 'eu', 800, 'helmet', 'staff', '#b8c0d4', 1550],
+    ['검술 사범', 'elite', 'A', '도장', '손때 묻은 목검', 0, '새벽마다 목검을 휘두르던', '검술', '체력', '{n}님 도장에선 예의 없는 제자는 하루도 못 버텼지만, 남은 제자들은 평생 {n}님을 따랐대요.', '칼보다 마음을 먼저 닦아라.', '아침 루틴은 꼭 지켜요', 'kr cn jp es', -9999, 'topknot', 'staff', '#ffffff'],
+    ['비단길 통역사', 'trade', 'A', '대상 숙소', '여섯 나라 말로 쓴 수첩', 0, '여섯 나라 말을 오가던', '통역', '지혜', '말이 안 통해 다투던 상인들도 {n}님이 끼면 웃으며 악수했대요.', '말이 통하면 반은 친구다.', '외국어 배우는 게 재밌어요', 'me as', -9999, 'turban', 'letter', '#8a5cf6'],
+    ['궁중 악단 수석 연주자', 'art', 'A', '궁중 악단', '가야금 줄 한 벌', 0, '궁중 잔치에서 가야금을 뜯던', '연주', '낭만', '{n}님 연주가 시작되면 시끄럽던 연회장이 순식간에 조용해졌대요.', '한 줄 한 줄에 마음을 싣는다.', '음악 취향이 확실해요', 'kr cn jp', -9999, 'gat', 'violin', '#ffffff'],
+    ['왕실 마구간 대장', 'service', 'A', '왕실 마구간', '은 장식 말굴레', 0, '왕의 말을 돌보던', '말 돌보기', '체력', '사납기로 유명한 왕의 말도 {n}님 앞에선 순한 양이 됐대요.', '진심은 말도 알아본다.', '동물들이 유난히 잘 따라요', '*', -9999, 'cap', 'none', '#8b5a3c'],
+    ['상군 해녀', 'farm', 'A', '제주 바다', '빛나는 전복 껍데기', 0, '숨 한 번에 깊은 바다로 들어가던', '물질', '체력', '{n}님은 숨 한 번에 누구보다 오래 바다에 머물렀고, 건져 올린 건 늘 나이 든 해녀들과 나눴대요.', '바다는 욕심 없는 사람에게 열린다.', '물에 들어가면 나올 생각을 안 해요', '제주', -9999, 'band', 'none', '#3a6ea5'],
+    ['궁중 무용수', 'art', 'A', '궁중 연회장', '오색 한삼', 0, '오색 소매를 날리며 춤추던', '춤', '매력', '{n}님 춤이 끝나면 왕이 직접 일어나 박수를 쳤대요. 궁에서 처음 있는 일이었죠.', '발끝까지 마음을 담아라.', '음악만 나오면 몸이 먼저 반응해요', '*', -9999, 'flower', 'fan', '#ff7eb6'],
+    ['큰 객주 주인', 'trade', 'A', '큰 객주', '두툼한 거래 장부', 0, '전국의 물건을 쥐락펴락하던', '장사', '행운', '{n}님 객주에 소금이 들어오면 온 나라 소금값이 내려갔대요.', '이문은 남기되 사람은 잃지 마라.', '가성비 계산이 빨라요', 'kr cn jp', -9999, 'gat', 'scroll', '#a77b5a'],
+    ['매 조련사', 'service', 'A', '매 방', '가죽 매 장갑', 0, '매를 하늘로 날리던', '매 부리기', '체력', '{n}님이 휘파람을 불면 하늘 높이 날던 매가 화살처럼 어깨로 내려앉았대요.', '믿으면 돌아온다.', '반려동물과 마음이 잘 통해요', 'mn kr me en', -9999, 'fur', 'none', '#8b5a3c'],
+    ['서커스 단장', 'art', 'A', '서커스 천막', '빨간 단장 모자', 0, '천막 한가운데서 쇼를 열던', '쇼 만들기', '매력', '{n}님 서커스가 마을에 오면 학교가 하루 쉬었대요. 아이들이 아무도 안 왔거든요.', '자, 이제 진짜 쇼가 시작됩니다!', '모임 기획을 잘해요', 'eu am', 1770, 'cap', 'staff', '#ff5a3c'],
+    ['사진사', 'art', 'A', '사진관', '유리판 사진 한 장', 0, '커다란 사진기 뒤에서 하나 둘 셋을 외치던', '사진', '손재주', '{n}님 사진관에서 찍으면 누구든 제일 잘 나온다고 소문나서 결혼식 사진 예약이 일 년 치 밀렸대요.', '웃어요, 하나 둘 셋!', '사진 찍는 걸 좋아해요', 'eu am', 1845, 'beret', 'none', '#1b1830'],
+    ['비행기 조종사', 'travel', 'A', '작은 비행장', '가죽 비행 모자', 0, '작은 비행기로 하늘을 날던', '비행', '체력', '{n}님이 마을 위를 낮게 날며 날개를 흔들면 아이들이 다 같이 손을 흔들었대요.', '하늘엔 길이 없어서 좋다.', '창가 자리를 좋아해요', 'eu am', 1905, 'fur', 'none', '#8b5a3c'],
+    ['재즈 밴드 리더', 'art', 'A', '재즈 클럽', '닳은 트럼펫', 0, '한밤중 클럽에서 트럼펫을 불던', '즉흥 연주', '낭만', '{n}님이 트럼펫을 불면 손님들이 의자에서 일어나 춤을 췄대요. 악보는 없었어요. 매일 밤 새로 만들었거든요.', '틀려도 멋있게 틀리면 된다.', '즉흥으로 하는 일에 강해요', 'am eu', 1915, 'cap', 'flute', '#8a5cf6'],
+    ['증기기관차 기관사', 'travel', 'A', '기차역', '반짝이는 기적 손잡이', 0, '증기기관차를 몰던', '기차 몰기', '체력', '{n}님 기차는 한 번도 늦은 적이 없어서 사람들이 {n}님 기차 소리로 시계를 맞췄대요.', '칙칙폭폭, 제시간에.', '약속 시간보다 일찍 도착해요', 'eu am in', 1830, 'cap', 'none', '#3d5afe'],
+    ['금속활자 장인', 'craft', 'A', '활자 공방', '반짝이는 쇠 활자 한 벌', 0, '작은 쇠 글자를 빚던', '활자 만들기', '손재주', '{n}님이 만든 글자 덕분에 책 한 권 만드는 시간이 한 달에서 하루로 줄었대요.', '글자 하나가 세상을 넓힌다.', '글씨체 보는 눈이 까다로워요', 'kr cn', 1200, 'band', 'book', '#6b5a4a'],
+    ['인쇄소 주인', 'craft', 'A', '인쇄소', '갓 찍은 책 한 권', 0, '인쇄기를 돌리던', '찍어내기', '지혜', '{n}님 인쇄소에서 찍은 이야기책이 동네마다 퍼져서, 글을 배우려는 사람이 부쩍 늘었대요.', '이야기는 퍼져야 산다.', '좋은 글은 꼭 공유해요', 'eu', 1450, 'cap', 'book', '#6b5a4a'],
+    ['스테인드글라스 장인', 'craft', 'A', '대성당 작업장', '빛나는 색유리 조각', 0, '색유리 조각을 이어 붙이던', '색 맞추기', '낭만', '해 뜰 무렵 {n}님 유리창에 빛이 들면 바닥에 무지개 정원이 펼쳐졌대요.', '빛이 지나가야 색이 산다.', '창가에 앉는 걸 좋아해요', 'eu', 1100, 'band', 'gem', '#ff5fa2'],
+    ['마술사', 'art', 'A', '거리 무대', '비둘기가 나오는 모자', 0, '모자에서 비둘기를 꺼내던', '마술', '매력', '{n}님 마술을 보고 간 아이들이 일주일 내내 모자만 뒤집어 봤대요.', '신기한 건 늘 가까이 있다.', '깜짝 선물을 좋아해요', 'eu as me am', 1500, 'cap', 'star', '#1b1830'],
+    ['바둑 고수', 'scholar', 'A', '바둑 기원', '흑백 바둑알 한 통', 0, '바둑판 앞에 앉아 하루를 보내던', '수 읽기', '지혜', '{n}님과 바둑을 두려고 먼 나라 고수들까지 찾아왔는데, 이긴 사람은 아무도 없었대요.', '서두르는 쪽이 진다.', '보드게임 하면 승부욕이 불타요', 'kr cn jp', -9999, 'gat', 'none', '#ffffff'],
+    ['체스 명인', 'scholar', 'A', '체스 클럽', '상아로 깎은 체스 말', 0, '체스판 앞에서 몇 시간씩 생각하던', '수 읽기', '지혜', '{n}님은 눈을 가리고도 세 판을 동시에 이겼대요. 상대들은 지고도 웃으며 한 판 더를 외쳤죠.', '다음 수가 아니라 세 수 뒤를 봐라.', '보드게임 하면 승부욕이 불타요', 'eu me in', 600, 'beret', 'none', '#1b1830'],
+    ['연금술사', 'scholar', 'A', '연금술 작업실', '무지갯빛 유리병', 0, '신기한 재료를 섞던', '실험', '지혜', '금은 끝내 못 만들었지만, 실험하다 우연히 만든 물감이 크게 유행했대요.', '실패도 기록하면 발견이다.', '새로운 조합 시도하는 걸 좋아해요', 'eu me', 800, 'beret', 'cup', '#8a5cf6', 1750],
+    ['상형문자 서기관', 'scholar', 'A', '신전 서고', '파피루스 두루마리', 0, '파피루스에 글을 새기던', '상형문자', '지혜', '{n}님 글씨는 새와 눈과 물결이 춤추는 것 같아서, 높으신 분들이 일부러 {n}님에게만 기록을 맡겼대요.', '기록하지 않으면 바람처럼 사라진다.', '메모하는 습관이 있어요', 'eg', -9999, 'band', 'scroll', '#ffffff'],
+    ['신문 기자', 'scholar', 'A', '신문사', '손때 묻은 취재 수첩', 0, '골목골목 소식을 캐던', '취재', '지혜', '{n}님 기사가 실리는 날엔 신문이 오전에 다 팔렸대요.', '궁금하면 직접 가 본다.', '정보 찾는 속도가 빨라요', 'eu am', 1700, 'cap', 'letter', '#8fa8c8'],
+    ['백화점 수석 디자이너', 'art', 'A', '백화점 의상실', '첫 시즌 옷 도안', 0, '다음 계절 유행을 그리던', '옷 디자인', '손재주', '{n}님이 그린 옷이 진열창에 걸리면 그 주 안에 온 도시 사람들이 비슷한 옷을 입고 다녔대요.', '유행은 따라가는 게 아니라 만드는 거다.', '옷 고르는 감각이 남달라요', 'eu am', 1860, 'beret', 'brush', '#ff5fa2'],
+    ['궁정 광대', 'art', 'B', '왕궁 연회장', '방울 달린 모자', 0, '왕 앞에서 재주를 넘던', '웃기기', '매력', '{n}님은 왕에게도 거침없이 농담을 했는데, 왕은 {n}님 앞에서만 소리 내 웃었대요.', '웃음은 왕도 못 막는다.', '분위기 메이커 소리를 들어요', 'eu', 1000, 'feather', 'none', '#ff5a3c', 1800],
+    // ── 손에 익은 생 ──
+    ['방앗간 주인', 'food', 'B', '방앗간', '고소한 참기름 한 병', 1, '맷돌을 돌리던', '빻기', '체력', '명절 전날이면 {n}님 방앗간 앞에 떡 하러 온 사람들 줄이 마을 끝까지 이어졌대요.', '고소한 냄새는 사람을 모은다.', '고소한 냄새에 약해요', 'kr cn jp', -9999, 'band', 'none', '#c9b79c'],
+    ['치즈 장인', 'food', 'B', '치즈 저장고', '잘 익은 치즈 한 덩이', 1, '치즈를 뒤집어 가며 익히던', '숙성', '손재주', '{n}님 치즈는 익을수록 맛이 깊어져서 손님들이 일 년 뒤 것까지 미리 예약했대요.', '좋은 건 기다림이 만든다.', '숙성된 맛을 좋아해요', 'eu', -9999, 'chef', 'none', '#ffcf3f'],
+    ['초콜릿 장인', 'food', 'B', '초콜릿 가게', '금박 초콜릿 한 상자', 1, '진한 초콜릿을 녹이던', '굳히기', '손재주', '{n}님 가게 앞을 지나면 달콤한 냄새에 다들 발걸음이 저절로 멈췄대요.', '달콤함은 나눌수록 커진다.', '단 걸 보면 참기 힘들어요', 'eu am', 1650, 'chef', 'bread', '#8b5a3c'],
+    ['커피하우스 주인', 'food', 'B', '커피하우스', '구리 커피 주전자', 0, '진한 커피를 내리던', '커피 내리기', '매력', '{n}님 커피하우스는 도시의 모든 소식이 모이는 곳이라 신문보다 빨랐대요.', '커피 한 잔이면 이야기가 시작된다.', '카페 투어를 좋아해요', 'me eu', 1550, 'none', 'cup', '#8b5a3c'],
+    ['두부 장수', 'food', 'C', '두부 가게', '따끈한 두부 한 모', 1, '새벽마다 콩물을 끓이던', '콩물 끓이기', '체력', '새벽 종소리처럼 {n}님 두부 사라는 외침이 골목에 울리면 집집마다 그릇을 들고 나왔대요.', '따끈할 때 드세요!', '아침밥은 꼭 챙겨 먹어요', 'kr cn jp', 900, 'band', 'bowl', '#ffffff'],
+    ['떡메꾼', 'food', 'C', '떡집 마당', '쫀득한 인절미', 1, '떡메를 내리치던', '떡메 치기', '체력', '{n}님이 떡메를 치면 박자가 어찌나 정확한지 동네 아이들이 그 소리에 맞춰 춤을 췄대요.', '쿵덕쿵덕, 쫀득하게.', '리듬감이 좋아요', 'kr jp', -9999, 'band', 'hammer', '#ffffff'],
+    ['군고구마 장수', 'food', 'C', '골목 화덕', '노릇한 군고구마', 1, '겨울 골목에서 고구마를 굽던', '굽기', '행운', '추운 날 {n}님 화덕 앞엔 손 녹이러 온 사람들로 늘 작은 모임이 열렸대요.', '추울 땐 따끈한 거 하나.', '겨울 간식을 좋아해요', 'kr jp cn', 1770, 'fur', 'none', '#a77b5a'],
+    ['아이스크림 장수', 'food', 'C', '공원 수레', '바닐라 아이스크림', 1, '여름 공원에서 종을 흔들던', '종 흔들기', '행운', '{n}님 종소리가 들리면 아이들이 공원 끝에서부터 달려왔대요.', '녹기 전에 드세요!', '여름을 좋아해요', 'eu am', 1880, 'cap', 'none', '#ffffff'],
+    ['연 만드는 장인', 'craft', 'B', '연 공방', '하늘 높이 나는 방패연', 0, '대나무를 깎아 연을 만들던', '연 만들기', '손재주', '정월이면 {n}님이 만든 연이 하늘을 덮어서 동네 하늘이 알록달록했대요.', '바람을 거슬러야 높이 난다.', '바람 부는 날 기분이 좋아져요', 'kr cn jp', -9999, 'band', 'kite', '#ff5a3c'],
+    ['갓 만드는 장인', 'craft', 'B', '갓 공방', '대나무 실로 엮은 갓', 0, '가느다란 대나무 실을 엮던', '엮기', '손재주', '{n}님 갓은 바람이 불어도 흔들리지 않고 비가 와도 모양이 그대로라 선비들이 앞다퉈 찾았대요.', '가늘어도 엮으면 단단하다.', '모자가 잘 어울려요', 'kr', 1300, 'gat', 'none', '#1b1830'],
+    ['붓 만드는 장인', 'craft', 'B', '붓 공방', '족제비털 붓 한 자루', 0, '붓털을 한 올 한 올 고르던', '털 고르기', '손재주', '{n}님 붓으로 쓰면 글씨가 저절로 예뻐진다는 소문에 과거 시험철마다 가게가 북적였대요.', '끝이 살아야 글이 산다.', '필기구에 은근히 진심이에요', 'kr cn jp', -9999, 'band', 'brush', '#a77b5a'],
+    ['부채 장인', 'craft', 'B', '부채 공방', '그림 그린 부채 하나', 0, '부채에 그림을 그려 넣던', '부채 만들기', '손재주', '여름이면 {n}님 부채를 든 사람이 거리에 가득해서 마치 꽃밭 같았대요.', '바람도 멋있게.', '더위를 많이 타요', 'kr cn jp', -9999, 'band', 'fan', '#ff7eb6'],
+    ['모자 장인', 'craft', 'B', '모자 가게', '깃털 단 모자', 0, '모자에 깃털을 꽂던', '모자 만들기', '매력', '{n}님 모자를 쓰고 무도회에 가면 그날 밤 주인공이 된다는 말이 돌았대요.', '모자 하나로 하루가 바뀐다.', '모자가 잘 어울려요', 'eu am', 1500, 'feather', 'none', '#ff5fa2'],
+    ['가발 장인', 'craft', 'B', '가발 가게', '돌돌 만 흰 가발', 0, '높다란 가발을 돌돌 말던', '머리 말기', '손재주', '{n}님 가발은 높이가 높을수록 비쌌는데, 어떤 손님은 문을 지나갈 때 허리를 숙여야 했대요.', '높을수록 멋있다.', '헤어스타일 바꾸는 걸 좋아해요', 'eu', 1650, 'none', 'none', '#ffffff', 1800],
+    ['가죽 장인', 'craft', 'B', '가죽 공방', '손바느질 가죽 가방', 0, '가죽에 한 땀씩 바느질하던', '가죽 다루기', '손재주', '{n}님 가방은 쓸수록 색이 깊어져서 할머니가 손주에게 물려줄 정도였대요.', '쓸수록 멋이 든다.', '물건을 오래 써요', '*', -9999, 'band', 'none', '#a77b5a'],
+    ['비누 장인', 'craft', 'B', '비누 공방', '올리브 향 비누', 0, '향긋한 비누를 굳히던', '향 섞기', '낭만', '{n}님 비누로 씻으면 하루 종일 꽃밭에 있는 것 같다고 해서 신부들이 꼭 찾았대요.', '깨끗하면 마음도 맑다.', '향 좋은 핸드크림을 챙겨요', 'eu me', 800, 'band', 'none', '#c8e6a0'],
+    ['양초 장인', 'craft', 'B', '양초 공방', '꿀 향 밀랍초', 0, '밀랍을 녹여 초를 빚던', '초 빚기', '낭만', '{n}님 양초는 천천히 타고 은은한 꿀 향이 나서 밤새 책 읽는 사람들의 단짝이었대요.', '작은 불도 방 하나는 밝힌다.', '무드등을 좋아해요', 'eu me', -9999, 'none', 'lamp', '#ffcf3f'],
+    ['마차 장인', 'craft', 'B', '마차 공방', '금박 마차 바퀴', 0, '마차 바퀴를 깎던', '바퀴 만들기', '손재주', '{n}님이 만든 마차는 울퉁불퉁한 길에서도 찻잔이 안 넘칠 만큼 부드럽게 달렸대요.', '둥글어야 멀리 간다.', '이동할 때 승차감을 따져요', 'eu', 1400, 'cap', 'hammer', '#8b5a3c'],
+    ['서예가', 'art', 'B', '서예 학원', '먹 향 밴 글씨 한 폭', 0, '먹을 갈며 글씨를 쓰던', '붓글씨', '손재주', '{n}님 글씨를 가게 간판으로 걸면 장사가 잘된다는 소문에 간판 부탁이 끊이질 않았대요.', '획 하나에 마음 하나.', '손글씨가 예뻐요', 'kr cn jp', -9999, 'gat', 'brush', '#ffffff'],
+    ['인형극 배우', 'art', 'B', '인형극 무대', '실로 움직이는 인형', 0, '인형 줄을 놀리던', '인형 놀리기', '매력', '{n}님 인형이 무대에서 넘어지면 아이들이 다 같이 일어나라고 소리쳤대요.', '작은 손끝이 큰 이야기를 만든다.', '성대모사를 잘해요', 'eu as', -9999, 'beret', 'none', '#ff7a3d'],
+    ['탈춤꾼', 'art', 'B', '탈춤 마당', '활짝 웃는 탈', 0, '탈을 쓰고 마당에서 춤추던', '탈춤', '매력', '{n}님이 탈을 쓰고 높으신 분 흉내를 내면 구경꾼들이 배를 잡고 웃었대요.', '탈을 쓰면 하고 싶은 말을 한다.', '흉내를 기가 막히게 내요', 'kr', 1100, 'band', 'fan', '#ff5a3c'],
+    ['성당 종지기', 'service', 'B', '종탑', '반짝이는 종 줄', 0, '종탑에서 종을 치던', '종 치기', '체력', '{n}님 종소리는 유난히 맑아서, 마을 사람들은 종소리만 듣고도 오늘 날씨를 맞혔대요.', '딩동, 정오입니다.', '시간 약속을 잘 지켜요', 'eu', 600, 'none', 'none', '#6b5a4a'],
+    ['도서관 사서', 'scholar', 'B', '도서관', '반납 도장', 0, '책장 사이를 오가던', '책 찾기', '지혜', '{n}님은 손님 표정만 보고 오늘 필요한 책을 골라줬는데, 한 번도 틀린 적이 없었대요.', '쉿, 여기선 책이 말한다.', '조용한 곳을 좋아해요', 'eu me eg as', -300, 'none', 'book', '#a77b5a'],
+    ['이발사', 'service', 'B', '이발소', '반짝이는 가위', 0, '손님 머리를 다듬던', '가위질', '손재주', '{n}님 의자에 앉으면 머리도 다듬고 고민도 다듬고 나왔대요.', '머리가 가벼우면 마음도 가볍다.', '헤어스타일 변화를 바로 알아채요', 'eu me am', 1300, 'none', 'none', '#ffffff'],
+    ['편지 대신 써주는 사람', 'service', 'B', '대서방', '먹물 묻은 편지지', 0, '글 모르는 사람 대신 편지를 써주던', '편지 쓰기', '낭만', '{n}님이 대신 써준 연애편지로 이어진 부부가 마을에만 열 쌍이었대요.', '마음은 받아 적으면 된다.', '감동적인 문장을 잘 써요', 'kr cn jp me', -9999, 'gat', 'letter', '#ffffff'],
+    ['전화 교환원', 'service', 'B', '전화국', '커다란 헤드셋', 0, '전화선을 이어주던', '연결', '매력', '{n}님 목소리가 너무 다정해서, 연결만 해 달라고 일부러 전화하는 사람도 있었대요.', '잠시만요, 연결해 드릴게요.', '연락 담당은 늘 {n}님이에요', 'eu am', 1880, 'band', 'none', '#3d5afe'],
+    ['극장 영사기사', 'service', 'B', '극장 영사실', '필름 한 롤', 0, '어두운 영사실에서 필름을 돌리던', '필름 돌리기', '낭만', '{n}님은 매일 같은 영화를 봤는데도 마지막 장면에선 늘 관객보다 먼저 울었대요.', '불 끄고, 이제 시작합니다.', '영화관 맨 뒷자리를 좋아해요', 'eu am', 1900, 'cap', 'none', '#1b1830'],
+    ['기차 차장', 'travel', 'B', '기차 객실', '구멍 뚫는 표 집게', 0, '객실을 오가며 표를 확인하던', '안내', '매력', '{n}님은 승객 얼굴과 내릴 역을 다 외워서, 조는 손님도 제때 깨워줬대요.', '다음 역은 행복역입니다.', '대중교통 노선을 잘 알아요', 'eu am in', 1840, 'cap', 'key', '#3d5afe'],
+    ['곤돌라 사공', 'travel', 'B', '운하', '줄무늬 사공 모자', 0, '노래하며 곤돌라를 젓던', '노 젓기', '낭만', '{n}님 곤돌라를 타면 노랫소리 덕에 운하가 작은 공연장이 됐대요.', '천천히 가야 다 보인다.', '느긋한 산책을 좋아해요', '베네치아', -9999, 'straw', 'oar', '#ff5a3c'],
+    ['산길 파발꾼', 'travel', 'B', '산길 역참', '매듭 끈 기록', 0, '높은 산길을 달려 소식을 전하던', '달리기', '체력', '{n}님은 하루에 산 두 개를 넘어 달렸는데, 숨이 차도 늘 웃는 얼굴이었대요.', '높은 길일수록 멀리 보인다.', '계단 오르기가 안 힘들어요', 'inca', -9999, 'feather', 'none', '#ff7a3d'],
+    ['포도밭 주인', 'farm', 'B', '포도밭', '잘 익은 포도 한 송이', 1, '포도 넝쿨을 손질하던', '가꾸기', '낭만', '수확 날이면 {n}님 포도밭에 온 마을이 모여 맨발로 포도를 밟으며 노래했대요.', '좋은 열매는 햇살이 만든다.', '과일을 좋아해요', 'eu me', -9999, 'straw', 'none', '#8a5cf6'],
+    ['올리브 농부', 'farm', 'B', '올리브 농장', '올리브 기름 한 병', 0, '올리브를 따던', '가꾸기', '체력', '{n}님 올리브 나무는 할아버지의 할아버지 때부터 있던 나무라, 가지마다 이야기가 하나씩 열렸대요.', '오래된 나무가 깊은 맛을 낸다.', '오래된 물건에 정이 가요', 'eu me gr ro', -9999, 'straw', 'none', '#5aa84f'],
+    ['과수원 주인', 'farm', 'B', '사과 과수원', '빨간 사과 한 바구니', 1, '사과나무 가지를 받쳐 주던', '가꾸기', '행운', '{n}님 과수원 사과는 유난히 빨갛고 달아서, 장날마다 제일 먼저 동났대요.', '빨갛게 익을 때까지 기다려라.', '과일 고르는 눈이 있어요', 'kr eu as am', -9999, 'straw', 'none', '#ff5a3c'],
+    ['소금밭 일꾼', 'farm', 'C', '염전', '하얀 소금 한 자루', 0, '햇볕에 소금을 말리던', '소금 거두기', '체력', '{n}님이 거둔 소금은 유난히 하얗고 반짝여서 장터에선 그 소금을 하얀 보석이라 불렀대요.', '땀 흘린 만큼 짜다.', '짭짤한 간식을 좋아해요', '*', -9999, 'straw', 'none', '#ffffff'],
+    ['누에 치는 사람', 'farm', 'C', '누에 방', '하얀 누에고치', 0, '뽕잎을 따서 누에를 먹이던', '기다리기', '낭만', '{n}님 누에들은 유난히 통통해서, 그 고치로 짠 비단은 결이 달랐대요.', '작은 것이 큰 것을 만든다.', '꼼꼼하게 챙겨주는 편이에요', 'kr cn jp', -9999, 'band', 'none', '#c8e6a0'],
+    ['오리 치는 사람', 'farm', 'C', '오리 연못', '대나무 막대', 0, '오리 떼를 몰던', '오리 몰기', '행운', '{n}님 오리들은 줄을 맞춰 걸어서 오리 떼가 지나가면 장터 사람들이 박수를 쳤대요.', '줄만 잘 서도 반은 간다.', '줄 서는 건 자신 있어요', 'kr cn eu', -9999, 'straw', 'staff', '#ffffff'],
+    ['거위 치는 사람', 'farm', 'C', '마을 개울가', '하얀 거위 깃털', 0, '거위 떼를 몰고 개울로 가던', '거위 몰기', '체력', '사나운 거위들도 {n}님 휘파람 한 번이면 얌전해져서, 동네 사람들이 신기해했대요.', '꽥꽥, 줄 맞춰.', '시끄러운 데서도 집중을 잘해요', 'eu', -9999, 'straw', 'staff', '#ffffff'],
+    ['염소 치는 사람', 'farm', 'C', '바위 언덕', '염소 방울', 0, '염소를 따라 언덕을 오르던', '언덕 오르기', '체력', '{n}님 염소들은 높은 바위만 골라 올라갔는데, {n}님도 염소처럼 그 바위를 뛰어 올라갔대요.', '높은 데서 보면 다 보인다.', '등산이 안 힘들어요', 'me af gr', -9999, 'band', 'staff', '#a77b5a'],
+    // ── 소박하고 웃긴 생 ──
+    ['굴뚝 청소부', 'service', 'C', '굴뚝 많은 골목', '검댕 묻은 솔', 0, '지붕 위 굴뚝을 청소하던', '높은 데 오르기', '행운', '얼굴은 늘 검댕투성이였지만 {n}님과 악수하면 행운이 온다는 소문이 나서 사람들이 일부러 손을 내밀었대요.', '검댕 아래에 웃음이 있다.', '높은 곳을 안 무서워해요', 'eu', 1600, 'cap', 'staff', '#1b1830'],
+    ['새벽 창문 두드리는 사람', 'service', 'C', '새벽 골목', '긴 장대', 0, '긴 장대로 창문을 두드려 사람들을 깨우던', '일찍 일어나기', '체력', '{n}님은 동네 사람들을 다 깨워주는 일을 했는데, 정작 {n}님은 누가 깨워줬는지 아무도 몰랐대요.', '일어나요, 아침이에요!', '알람 없이도 눈이 떠져요', 'en', 1800, 'cap', 'staff', '#8fa8c8', 1930],
+    ['가로등 켜는 사람', 'service', 'C', '가로등 거리', '불 붙이는 장대', 0, '해 질 녘 가로등을 하나씩 켜던', '불 밝히기', '낭만', '{n}님이 지나간 길마다 불이 하나씩 켜져서, 아이들은 {n}님을 별 켜는 사람이라 불렀대요.', '하나씩 켜면 거리 전체가 밝아진다.', '저녁 산책을 좋아해요', 'eu am', 1700, 'cap', 'lamp', '#2b2b55', 1930],
+    ['쥐 쫓는 사람', 'service', 'C', '골목 창고', '쥐 모양 간판', 0, '창고 쥐를 쫓던', '쥐 찾기', '행운', '{n}님은 쥐를 쫓을 때 동네 고양이들과 한 팀이었는데, 그 고양이들이 평생 {n}님을 따라다녔대요.', '쥐보다 한 발 먼저.', '작은 소리도 잘 들어요', 'eu', 1300, 'cap', 'staff', '#6b5a4a', 1900],
+    ['거머리 잡이', 'farm', 'C', '늪지', '거머리 담는 항아리', 0, '맨발로 늪에 들어가던', '참을성', '체력', '{n}님은 다리에 붙은 거머리를 세면서 노래를 불렀대요. 그래서 노래 가사가 전부 숫자였죠.', '참는 것도 실력이다.', '참을성이 남달라요', 'en fr de', 1700, 'straw', 'cup', '#8fa8c8', 1900],
+    ['볼링 핀 세우는 사람', 'service', 'C', '볼링장', '쓰러진 볼링 핀', 0, '쓰러진 핀을 다시 세우던', '재빨리 세우기', '체력', '공이 굴러올 때마다 잽싸게 피하는 솜씨가 동네 최고라, 손님들이 공보다 {n}님을 보러 왔대요.', '쓰러지면 다시 세우면 된다.', '넘어져도 금방 털고 일어나요', 'am', 1880, 'cap', 'none', '#ffffff', 1950],
+    ['얼음 장수', 'trade', 'C', '얼음 창고', '반짝이는 얼음 한 덩이', 0, '여름마다 얼음을 나르던', '얼음 나르기', '체력', '한여름 {n}님 얼음 수레가 지나가면 아이들이 수레 뒤를 졸졸 따라다니며 떨어진 얼음 조각을 주웠대요.', '시원한 건 빨리 녹는다.', '여름엔 얼음물이 필수예요', 'kr eu am', 1500, 'cap', 'none', '#8fd0f0'],
+    ['물장수', 'trade', 'C', '우물가', '물지게', 0, '새벽마다 물지게를 지고 집집마다 물을 붓던', '물 나르기', '체력', '{n}님이 부어 준 물로 밥을 지으면 밥맛이 좋다고 집집마다 {n}님만 찾았대요.', '새벽 물이 제일 맑다.', '물을 많이 마셔요', 'kr', 1700, 'band', 'none', '#8fa8c8'],
+    ['방물장수', 'trade', 'C', '마을 길', '반짝이는 노리개', 0, '방물 보따리를 이고 마을마다 다니던', '수다', '매력', '{n}님이 보따리를 풀면 물건보다 수다가 더 많이 쏟아져서, 사람들은 소식 들으러 모였대요.', '없는 것 빼고 다 있어요!', '수다 떨면 시간 가는 줄 몰라요', 'kr', 1400, 'band', 'gem', '#ff7eb6'],
+    ['거름 모으는 사람', 'farm', 'C', '거름 창고', '튼튼한 거름 지게', 0, '집집마다 거름을 모으던', '거름 만들기', '행운', '냄새 때문에 다들 멀찍이 피했지만, {n}님 거름을 쓴 밭은 수박이 머리통만 하게 열렸대요.', '냄새나는 데서 꽃이 핀다.', '남들 싫어하는 일도 묵묵히 해요', 'kr cn jp', -9999, 'straw', 'none', '#8b6a4a'],
+    ['임금님 요강 닦던 나인', 'service', 'C', '궁궐 뒤뜰', '반짝반짝 닦은 요강', 0, '임금님 요강을 반짝반짝 닦던', '청소', '행운', '아무도 하기 싫어하는 일이었지만 {n}님은 늘 반짝반짝 닦아놔서 임금님이 몰래 상을 내렸대요.', '티 안 나는 일이 제일 중요하다.', '청소하면 마음이 편해져요', '한양', -9999, 'flower', 'cup', '#ff9db0'],
+    ['수라 맛보는 상궁', 'service', 'B', '궁궐 수라간', '은수저 한 벌', 0, '임금님 수라를 먼저 맛보던', '맛보기', '행운', '{n}님 혀는 소금 한 꼬집 차이도 알아채서, 맛없는 반찬은 상에 오르지도 못했대요.', '맛보는 것도 일이다.', '음식 간을 잘 봐요', '한양', -9999, 'flower', 'bowl', '#6c8cff'],
+    ['소금 장수', 'trade', 'C', '소금 수레', '소금 한 자루', 0, '소금 수레를 끌고 고개를 넘던', '흥정', '체력', '{n}님은 짠 소금을 팔았지만 인심은 하나도 안 짰대요. 늘 한 줌씩 더 얹어 줬거든요.', '덤은 마음이다.', '덤 주는 걸 좋아해요', '*', -9999, 'straw', 'none', '#d8c8a8'],
+    ['숯장수', 'trade', 'C', '숯가마', '숯 한 섬', 0, '숯가마에서 숯을 굽던', '불 다루기', '체력', '얼굴은 늘 까맸지만 웃을 때 하얀 이가 반짝여서 별명이 웃는 숯이었대요.', '까매도 따뜻하다.', '불멍을 좋아해요', 'kr cn jp', -9999, 'band', 'none', '#2b2b44'],
+    ['짚신 장수', 'craft', 'C', '짚신 좌판', '튼튼한 짚신 한 켤레', 0, '밤새 짚신을 삼던', '짚 엮기', '손재주', '{n}님 짚신은 한양까지 신고 가도 안 닳는다고 해서 과거 보러 가는 선비들이 꼭 두 켤레씩 샀대요.', '길은 발이 기억한다.', '편한 신발만 신어요', 'kr', -9999, 'straw', 'none', '#d9a066'],
+    ['시장 호객꾼', 'trade', 'C', '시장 입구', '목청 큰 나팔', 0, '시장 입구에서 손님을 부르던', '목청', '매력', '{n}님이 한번 소리치면 시장 끝까지 들려서, 옆 가게 주인들이 {n}님한테 간식을 바쳤대요.', '골라 골라!', '목소리가 커요', '*', -9999, 'band', 'none', '#ff5a3c'],
+    ['인력거꾼', 'travel', 'C', '인력거 정류장', '반들반들한 인력거 손잡이', 0, '인력거를 끌고 골목을 달리던', '달리기', '체력', '{n}님 인력거는 제일 빠르진 않았지만 제일 재밌어서, 손님들이 일부러 먼 길로 가 달라고 했대요.', '천천히 가도 도착은 한다.', '걷는 걸 좋아해요', 'jp cn in', 1870, 'straw', 'none', '#ff5a3c'],
+    ['신문팔이', 'trade', 'C', '길모퉁이', '신문 한 묶음', 0, '호외요를 외치던', '외치기', '체력', '{n}님이 외치는 제목이 하도 재밌어서, 사람들이 신문 내용보다 {n}님 목소리를 더 기다렸대요.', '호외요, 호외!', '뉴스를 제일 먼저 알아요', 'eu am', 1830, 'cap', 'letter', '#8fa8c8', 1950],
+    ['구두닦이', 'service', 'C', '역 앞', '반짝이는 구두약', 0, '역 앞에서 구두를 닦던', '광내기', '손재주', '{n}님이 닦은 구두는 거울처럼 반짝여서 손님들이 구두에 비친 얼굴로 머리를 정리했대요.', '반짝이면 기분이 좋다.', '신발 관리에 진심이에요', 'eu am', 1800, 'cap', 'none', '#6b5a4a'],
+    ['우물 파는 사람', 'farm', 'C', '마을 공터', '흙 묻은 삽', 0, '마을마다 우물을 파던', '물길 찾기', '행운', '{n}님은 땅에 귀를 대고 물소리를 찾았는데, {n}님이 판 우물은 한 번도 마른 적이 없었대요.', '깊이 파면 맑은 물이 나온다.', '숨은 맛집을 잘 찾아요', '*', -9999, 'straw', 'hammer', '#8b6a4a'],
+    ['부잣집 머슴', 'service', 'C', '부잣집 마당', '닳은 싸리비', 0, '부잣집 일을 도맡던', '부지런함', '체력', '{n}님은 일 잘하기로 소문나서 주인이 집안 열쇠까지 맡겼는데, 사실 주인보다 집을 더 잘 알았대요.', '일찍 일어나는 사람이 밥을 짓는다.', '집안일 하는 속도가 빨라요', 'kr cn', -9999, 'band', 'none', '#d8c8a8'],
+    ['대저택 하인', 'service', 'C', '대저택', '은쟁반', 0, '대저택 은식기를 닦던', '은 닦기', '손재주', '{n}님이 닦은 은쟁반은 너무 반짝여서 손님들이 쟁반에 비친 얼굴을 보고 깜짝 놀랐대요.', '반짝이는 건 손이 간 만큼이다.', '설거지를 깨끗하게 해요', 'eu am', 1500, 'none', 'none', '#1b1830'],
+    ['성 부엌 설거지꾼', 'food', 'C', '성 부엌', '반짝이는 구리 냄비', 0, '산더미 같은 그릇을 씻던', '설거지', '체력', '{n}님은 콧노래 박자에 맞춰 그릇을 닦아서, 부엌에서 늘 노랫소리가 났대요.', '쌓이기 전에 씻자.', '설거지는 미루지 않아요', 'eu', 900, 'band', 'none', '#ffffff'],
+    ['만년 과거 수험생', 'scholar', 'C', '과거 시험장', '닳고 닳은 붓', 0, '과거 시험을 보고 또 보던', '버티기', '낭만', '열 번을 떨어지고도 {n}님은 웃으며 다음 시험을 준비했고, 그동안 써둔 답안지가 마을 아이들 교과서가 됐대요.', '떨어지면 또 보면 된다.', '포기를 모르는 편이에요', '한양 개경', -9999, 'gat', 'book', '#ffffff'],
+    ['장터 점쟁이', 'art', 'C', '장터 천막', '대나무 점괘 통', 0, '장터에서 점을 봐주던', '눈치', '매력', '{n}님 점은 잘 맞기로 유명했는데, 사실 비결은 손님 이야기를 끝까지 들어주는 거였대요.', '오늘 운수는 맑음.', '운세 보는 걸 좋아해요', '*', -9999, 'band', 'scroll', '#8a5cf6'],
+    ['양산 드는 시종', 'service', 'C', '왕궁 뜰', '커다란 깃털 양산', 0, '높으신 분 머리 위로 양산을 들던', '버티기', '체력', '{n}님은 하루 종일 양산을 들고 서 있었는데, 그 덕에 팔 힘이 나라에서 제일 셌대요.', '그늘은 누군가 만들어 준다.', '햇빛 가리는 데 진심이에요', 'eg me in', -9999, 'band', 'staff', '#ffffff'],
+    ['풍선 장수', 'trade', 'C', '공원', '알록달록한 풍선', 0, '공원에서 풍선을 팔던', '풍선 묶기', '낭만', '바람 센 날 {n}님이 풍선을 한꺼번에 놓쳐서 온 하늘이 알록달록해진 적이 있는데, 그날 공원 사람들이 다 같이 박수를 쳤대요.', '하나쯤 날아가도 괜찮아.', '알록달록한 걸 좋아해요', 'eu am', 1850, 'cap', 'none', '#ff7eb6'],
+    ['회전목마 돌리는 사람', 'service', 'C', '놀이공원', '반짝이는 회전목마 표', 0, '회전목마를 돌리던', '돌리기', '낭만', '{n}님이 돌리는 회전목마는 노래가 한 곡 더 길어서 아이들이 꼭 {n}님 차례를 기다렸대요.', '한 바퀴만 더!', '놀이공원 가면 신나요', 'eu am', 1870, 'cap', 'none', '#ff5fa2'],
+    ['엘리베이터 안내원', 'service', 'C', '백화점 엘리베이터', '반짝이는 단추 제복', 0, '층마다 문을 열어주던', '안내', '매력', '{n}님은 층마다 짧은 농담을 하나씩 해줘서 손님들이 일부러 꼭대기 층까지 탔대요.', '올라갑니다!', '엘리베이터에선 늘 버튼을 눌러줘요', 'am eu', 1890, 'cap', 'none', '#ff5a3c'],
+    ['목욕탕 때밀이', 'service', 'C', '대중목욕탕', '반질반질한 때수건', 0, '손님 등을 밀어주던', '때 밀기', '체력', '{n}님한테 등을 맡기면 피부가 반짝반짝해져서, 높으신 분들도 이름을 대고 예약했대요.', '시원하시죠?', '목욕탕 가면 탕에 오래 있어요', 'ro tr jp', -9999, 'band', 'none', '#ffffff'],
+    ['거리 청소부', 'service', 'C', '큰길', '대빗자루', 0, '새벽마다 큰길을 쓸던', '쓸기', '체력', '{n}님이 쓸고 간 길은 너무 깨끗해서 아침마다 사람들이 신발을 털고 지나갔대요.', '깨끗한 길이 좋은 하루를 만든다.', '방이 늘 정리돼 있어요', '*', -9999, 'cap', 'staff', '#ff7a3d'],
+    ['생선 장수', 'trade', 'C', '어시장', '반짝이는 생선 한 마리', 1, '어시장에서 생선을 팔던', '흥정', '매력', '{n}님은 생선 이름을 노래로 불러서, 손님들이 노래 들으러 왔다가 생선까지 사 갔대요.', '오늘 잡은 거예요!', '시장 구경을 좋아해요', '*', -9999, 'band', 'none', '#3a6ea5'],
+    ['우산 고치는 사람', 'craft', 'C', '골목 좌판', '대나무 우산살', 0, '부러진 우산살을 고치던', '고치기', '손재주', '비 오는 날이면 {n}님 좌판 앞에 젖은 사람들이 줄을 섰는데, 다들 고친 우산을 쓰고 웃으며 돌아갔대요.', '비는 그치고 우산은 남는다.', '물건 고쳐 쓰는 걸 좋아해요', 'as eu', -9999, 'straw', 'none', '#8fa8c8'],
+    ['낙타 몰이꾼', 'travel', 'C', '사막 대상', '낙타 방울', 0, '낙타를 몰고 모래 언덕을 넘던', '길 찾기', '체력', '{n}님 낙타는 {n}님 노래가 들리면 아무리 지쳐도 다시 일어났대요.', '모래바람도 지나간다.', '더위에 강해요', 'me af eg', -9999, 'turban', 'staff', '#e0a54a'],
+    ['파피루스 만드는 사람', 'craft', 'C', '나일강 가', '파피루스 한 장', 0, '갈대를 두드려 종이를 만들던', '두드리기', '손재주', '{n}님이 만든 파피루스에 쓴 글은 유난히 번지지 않아서 서기관들이 {n}님 것만 찾았대요.', '얇아도 오래 간다.', '종이 질감에 예민해요', 'eg', -9999, 'band', 'scroll', '#d8c8a8'],
+    ['동네 이장', 'service', 'C', '마을 정자', '마을 도장', 0, '마을 일을 챙기던', '챙기기', '매력', '{n}님은 마을 개 이름까지 다 알아서, 무슨 일이 생기면 다들 {n}님 집 문부터 두드렸대요.', '마을 일은 다 내 일이다.', '단톡방 총무는 늘 {n}님이에요', '*', -9999, 'gat', 'none', '#ffffff'],
+    ['바구니 장수', 'craft', 'C', '장터 좌판', '촘촘한 대바구니', 0, '대나무를 엮어 바구니를 만들던', '엮기', '손재주', '{n}님 바구니에 물건을 담으면 장 보는 게 두 배로 즐겁다고 해서 장날마다 다 팔렸대요.', '촘촘해야 새지 않는다.', '장바구니를 꼭 챙겨요', '*', -9999, 'straw', 'none', '#d9a066'],
+    // ── 가까운 옛날 한국 ──
+    ['은막의 스타', 'art', 'S', '영화 촬영장', '사인이 담긴 흑백 사진', 0, '스크린 속에서 웃고 울던', '연기', '매력', '{n}님 영화가 걸리면 극장 앞 줄이 골목 끝까지 이어졌고, 다들 {n}님 머리 모양을 따라 했대요.', '카메라가 돌아가면 나는 다른 사람이 된다.', '사진 찍힐 때 표정이 자연스러워요', '서울', 1950, 'none', 'star', '#1b1830'],
+    ['쇼단 가수', 'art', 'A', '쇼 무대', '반짝이 스팽글 무대 옷', 0, '전국을 돌며 무대에 서던', '노래', '낭만', '{n}님이 무대에 오르면 시골 장터도 콘서트장이 됐대요. 앙코르를 외치는 소리가 다음 마을까지 들렸죠.', '한 곡만 더 부를게요!', '노래방 마이크를 잘 안 놓아요', '서울 부산', 1950, 'flower', 'star', '#ff5fa2'],
+    ['다방 DJ', 'art', 'B', '음악 다방', '손글씨 신청곡 쪽지', 0, '신청곡 쪽지를 읽어 주던', '선곡', '낭만', '{n}님이 쪽지를 읽어 주는 목소리가 너무 다정해서, 손님들이 신청곡보다 사연을 더 길게 썼대요.', '다음 곡은 오늘 이별한 분께 바칩니다.', '플레이리스트 만드는 데 진심이에요', '서울 부산', 1950, 'none', 'none', '#8a5cf6'],
+    ['극장 간판 화가', 'art', 'B', '동네 극장', '물감 묻은 큰 붓', 0, '극장 간판에 배우 얼굴을 그리던', '그림', '손재주', '{n}님이 그린 간판 속 배우가 실물보다 잘생겼다는 소문이 나서, 간판만 보러 오는 사람도 있었대요.', '크게 그려야 마음도 커진다.', '그림 실력을 은근히 숨기고 있어요', '서울 부산', 1950, 'beret', 'brush', '#ff7a3d'],
+    ['양장점 재단사', 'craft', 'B', '양장점', '손때 묻은 재단 가위', 0, '분필로 옷감에 선을 긋던', '재단', '손재주', '{n}님 양장점에서 맞춘 원피스를 입고 맞선을 보면 꼭 잘 된다는 소문이 났대요.', '선 하나가 핏을 바꾼다.', '옷 핏을 한눈에 봐요', '서울 부산', 1950, 'none', 'none', '#ff9db0'],
+    ['전파사 사장', 'craft', 'B', '전파사', '진공관 라디오', 0, '고장 난 라디오를 뜯어 고치던', '고치기', '손재주', '{n}님 전파사 앞엔 저녁마다 텔레비전을 보러 온 동네 사람들이 모여서 작은 극장이 됐대요.', '안 되면 뜯어 보면 된다.', '전자기기 설정을 잘해요', '서울 부산', 1950, 'cap', 'hammer', '#3d5afe'],
+    ['버스 안내원', 'service', 'C', '시내버스', '반짝이는 승차권 집게', 0, '오라이를 외치던', '외치기', '체력', '{n}님이 오라이 하고 외치면 만원 버스도 한 명은 더 탔대요. 비결은 웃는 얼굴이었죠.', '오라이!', '목소리가 시원해요', '서울 부산', 1955, 'cap', 'none', '#3d5afe'],
+    ['연탄 배달부', 'service', 'C', '연탄 가게', '연탄집게', 0, '골목마다 연탄을 나르던', '나르기', '체력', '얼굴은 늘 까맸지만, {n}님이 다녀간 집은 그날 밤 제일 따뜻했대요.', '오늘 밤은 따뜻하게 주무세요.', '추위를 잘 안 타요', '서울 부산', 1955, 'cap', 'none', '#2b2b44'],
+    ['구멍가게 주인', 'trade', 'C', '동네 구멍가게', '알사탕 가득한 유리병', 1, '아이들에게 외상을 달아 주던', '외상 장부', '매력', '{n}님은 아이들 외상을 장부에 적어 두고는 절대 받으러 가지 않았대요. 대신 커서 놀러 오라고만 했죠.', '다음에 줘, 다음에.', '친구들 간식을 잘 사요', '서울 부산', 1950, 'band', 'none', '#ffcf3f'],
+    ['택시 운전사', 'travel', 'C', '택시 정류장', '손때 묻은 운전대 커버', 0, '밤늦게 손님을 태우던', '길 찾기', '체력', '{n}님 택시에 타면 고민 상담까지 해 줘서, 내릴 땐 다들 마음이 가벼워져 있었대요.', '어디로 모실까요?', '지름길을 잘 알아요', '서울 부산', 1955, 'cap', 'none', '#ffcf3f']
+
+  ];
+  // 동물: [이름, 일터, 남긴 것, 장면, 둘째 문장, 명대사, 흔적, 지역, 그림, 수명]
+  var BEAST = [
+    ['고양이', '시장', '반짝이는 조약돌', '햇볕 좋은 자리에서 낮잠을 자던', '상인들이 몰래 간식을 챙겨줄 만큼 사랑받는 시장의 터줏대감이었죠.', '햇볕 좋은 자리가 최고의 자리다.', '햇볕 좋은 날엔 낮잠이 쏟아져요', '*', 'cat', [12, 18]],
+    ['강아지', '골목', '반짝이는 방울', '골목 어귀에서 꼬리를 흔들던', '반가운 사람이 오면 앞장서서 길을 안내해서 골목의 인기 스타였죠.', '반가우면 일단 꼬리부터.', '반가운 사람을 보면 티가 확 나요', '*', 'dog', [11, 16]],
+    ['수탉', '마을 닭장', '황금빛 꽁지깃', '새벽마다 목청을 뽐내던', '해보다 먼저 일어나 울어서 마을 사람들은 {n}님을 살아 있는 시계라 불렀죠.', '꼬끼오, 일어나 세상아.', '알람 없이도 일찍 깨요', '*', 'rooster', [7, 11]],
+    ['개구리', '연못', '연잎 한 장', '연잎 위에서 노래하던', '여름밤마다 부르는 노래가 어찌나 우렁찬지 동네 사람들이 창문을 열고 들었대요.', '개굴, 오늘도 좋은 밤.', '여름밤 산책을 좋아해요', 'kr as eu am', 'frog', [6, 10]],
+    ['다람쥐', '숲 가장자리', '숨겨 둔 도토리', '도토리를 숨기던', '도토리를 여기저기 숨겨 두고 절반은 잊어버린 덕에 뒷산이 숲이 됐대요.', '잊어버린 것도 언젠가 자란다.', '간식을 여기저기 숨겨둬요', 'kr as eu am', 'squirrel', [6, 9]],
+    ['수달', '강가', '반들반들한 조약돌', '강물에서 헤엄치던', '반들반들한 조약돌을 모으는 게 취미라 강가 바위마다 {n}님 보물이 숨어 있었대요.', '물만 있으면 행복하다.', '물놀이만 가면 신나요', 'kr as eu', 'otter', [9, 13]],
+    ['서당 개', '서당 마당', '훈장님이 떨어뜨린 붓', '아이들 글 읽는 소리를 들으며 졸던', '서당 개 삼 년이면 풍월을 읊는다더니, {n}님은 삼 년째 되던 해에 진짜로 하늘 천 따 지에 맞춰 짖었대요.', '멍, 하늘 천 따 지.', '공부하는 사람 옆에 있으면 마음이 편해요', 'kr', 'dog', [11, 16]],
+    ['잉어', '강', '반짝이는 비늘 한 조각', '물살을 거슬러 헤엄치던', '{n}님은 강에서 제일 큰 잉어라 낚시꾼들 사이에서 전설이었어요. 그런데 아무도 못 잡았대요. 미끼만 쏙쏙 빼먹었거든요.', '서두르면 물살에 진다.', '흐르는 대로 사는 게 편해요', 'kr as', 'carp', [25, 45], 'B'],
+    ['학', '논두렁', '하얀 깃털 한 장', '한 다리로 서서 오래 생각하던', '{n}님이 날개를 펴고 날아오르면 마을 사람들은 좋은 일이 생길 징조라며 손을 모았대요.', '서두르지 않아도 멀리 난다.', '자세가 반듯하다는 말을 들어요', 'kr as', 'crane', [30, 50], 'A'],
+    ['호랑이', '깊은 산', '바위에 남긴 발자국', '산마루에서 마을을 내려다보던', '사람들은 {n}님을 산군이라 부르며 무서워했지만, 사실 {n}님은 곶감을 제일 무서워했대요.', '어흥, 이 산은 내가 지킨다.', '겉은 센 척해도 속은 여려요', 'kr as in', 'tiger', [15, 22], 'A'],
+    ['부엉이', '숲속 고목', '동그란 깃털 하나', '밤새 숲을 지켜보던', '{n}님은 밤마다 숲 소식을 다 알고 있어서, 숲속 동물들이 고민이 생기면 다 {n}님을 찾아왔대요.', '밤에만 보이는 것도 있다.', '밤이 되면 정신이 맑아져요', '*', 'owl', [15, 25], 'B'],
+    ['거북이', '바닷가', '세월이 새겨진 등껍질 조각', '느릿느릿 바닷가를 걷던', '{n}님은 백 년 넘게 같은 바닷가를 지켰어요. 마을 할머니의 할머니도 어릴 때 {n}님 등을 쓰다듬었대요.', '천천히 가도 결국 도착한다.', '조급해하지 않는 편이에요', 'kr as pa me', 'turtle', [80, 150], 'A'],
+    ['말', '역참 마구간', '닳은 말굽 편자', '먼 길을 달려 소식을 나르던', '{n}님은 길을 한 번만 가 보면 다 외워서, 주인이 졸아도 알아서 집에 데려다줬대요.', '달리는 게 제일 좋아.', '드라이브를 좋아해요', '*', 'horse', [25, 32], 'B'],
+    ['소나무', '마을 뒷산', '솔방울 하나', '사계절 내내 푸르게 서 있던', '{n}님은 눈이 오나 비가 오나 푸르러서, 마을 사람들은 힘든 날 {n}님을 보며 버텼대요.', '나는 늘 여기 있을게.', '한결같다는 말을 자주 들어요', 'kr as', 'pine', [200, 500], 'B', 'plant'],
+    ['매화나무', '선비 집 마당', '봄 편지 같은 꽃잎', '눈 속에서 제일 먼저 꽃을 피우던', '아직 눈이 녹지도 않았는데 {n}님이 꽃을 피우면, 선비들이 앞다퉈 시를 지으러 왔대요.', '추워도 피는 꽃이 있다.', '남들보다 먼저 시작하는 편이에요', 'kr as', 'plum', [80, 200], 'B', 'plant'],
+    ['은행나무', '절 마당', '노란 은행잎 한 장', '가을마다 마당을 노랗게 물들이던', '가을이면 {n}님 잎이 마당을 노랗게 덮어서, 스님들이 쓸다 말고 한참을 서서 구경했대요. 냄새는 좀 났지만요.', '노랗게 물들면 다 예쁘다.', '가을을 제일 좋아해요', 'kr as', 'ginkgo', [300, 600], 'A', 'plant'],
+    ['사과나무', '수도원 정원', '빨간 사과 한 알', '해마다 열매를 주렁주렁 맺던', '수도원 아이들은 {n}님 그늘에서 글을 배우다 떨어지는 사과에 머리를 맞곤 했대요. 그래서 그 동네 아이들이 다 똑똑해졌다나요.', '익으면 떨어지는 게 순리다.', '사과를 좋아해요', 'eu', 'persimmon', [80, 150], 'B', 'plant']
+  ];
+  // [지역, 시대, 도장 글자, 도시, 시작 연도, 끝 연도, 이름 묶음]
+  var SET = [
+    ['kr', '고구려', '고구려', '국내성', 300, 660, 'kr'], ['kr', '백제', '백제', '사비', 500, 660, 'kr'], ['kr', '신라', '신라', '서라벌', 450, 930, 'kr'], ['kr', '가야', '가야', '김해', 350, 560, 'kr'],
+    ['kr', '발해', '발해', '상경', 700, 926, 'kr'], ['kr', '고려', '고려', '개경', 930, 1390, 'kr'], ['kr', '고려', '고려', '벽란도', 930, 1390, 'kr'], ['kr', '조선', '조선', '한양', 1395, 1895, 'kr'],
+    ['kr', '조선', '조선', '전주', 1395, 1895, 'kr'], ['kr', '조선', '조선', '동래', 1420, 1880, 'kr'], ['kr', '조선', '조선', '제주', 1420, 1890, 'kr'], ['kr', '조선', '조선', '평양', 1395, 1895, 'kr'],
+    ['kr', '대한제국', '대한제국', '한성', 1890, 1910, 'kr'],
+    ['kr', '삼한', '삼한', '마한 마을', -200, 300, 'kr'], ['kr', '고조선', '고조선', '왕검성', -600, -108, 'kr'],
+    ['kr', '근현대', '서울', '서울', 1950, 1995, 'kr'], ['kr', '근현대', '부산', '부산', 1950, 1995, 'kr'], ['kr', '조선', '조선', '개성', 1395, 1895, 'kr'], ['kr', '조선', '조선', '경주', 1395, 1895, 'kr'],
+    ['as', '한나라', '한', '장안', -200, 200, 'cn'], ['as', '당나라', '당', '장안', 620, 905, 'cn'], ['as', '송나라', '송', '항저우', 960, 1275, 'cn'], ['as', '명나라', '명', '베이징', 1400, 1640, 'cn'],
+    ['as', '청나라', '청', '쑤저우', 1650, 1900, 'cn'], ['as', '헤이안 시대', '헤이안', '교토', 800, 1180, 'jp'], ['as', '에도 시대', '에도', '오사카', 1610, 1865, 'jp'], ['as', '메이지 시대', '메이지', '도쿄', 1868, 1912, 'jp'],
+    ['as', '몽골 제국', '몽골', '초원 마을', 1150, 1400, 'mn'],
+    ['me', '아바스 왕조', '바그다드', '바그다드', 760, 1250, 'ar'], ['me', '실크로드', '비단길', '사마르칸트', 600, 1450, 'sg'], ['me', '오스만 제국', '오스만', '이스탄불', 1460, 1910, 'tr'],
+    ['me', '페르시아', '페르시아', '이스파한', 1590, 1730, 'fa'], ['eg', '고대 이집트', '이집트', '테베', -1550, -1070, 'eg'], ['eg', '프톨레마이오스 왕조', '이집트', '알렉산드리아', -305, -30, 'gr'],
+    ['eu', '고대 그리스', '그리스', '아테네', -600, -300, 'gr'], ['eu', '로마 제국', '로마', '로마', -150, 420, 'ro'], ['eu', '중세 프랑스', '프랑스', '파리', 900, 1400, 'fr'], ['eu', '르네상스', '피렌체', '피렌체', 1380, 1600, 'it'],
+    ['eu', '베네치아 공화국', '베네치아', '베네치아', 1200, 1795, 'it'], ['eu', '근대 파리', '파리', '파리', 1700, 1955, 'fr'], ['eu', '영국', '런던', '런던', 1500, 1955, 'en'],
+    ['eu', '합스부르크', '빈', '빈', 1600, 1915, 'de'], ['eu', '황금시대', '네덜란드', '암스테르담', 1580, 1720, 'nl'], ['eu', '바이킹 시대', '북유럽', '피오르 마을', 780, 1100, 'no'],
+    ['eu', '보헤미아', '프라하', '프라하', 1300, 1750, 'cz'], ['eu', '스페인 황금세기', '스페인', '세비야', 1500, 1700, 'es'], ['eu', '영국 시골', '영국', '코츠월드', 1100, 1940, 'en'],
+    ['am', '마야', '마야', '티칼', 400, 900, 'maya'], ['am', '잉카', '잉카', '쿠스코', 1400, 1532, 'inca'], ['am', '아즈텍', '아즈텍', '테노치티틀란', 1350, 1520, 'azt'],
+    ['am', '근대 뉴욕', '뉴욕', '뉴욕', 1850, 1960, 'us'], ['am', '할리우드 초창기', '할리우드', '로스앤젤레스', 1905, 1960, 'us'], ['am', '뉴올리언스', '재즈', '뉴올리언스', 1800, 1960, 'us'],
+    ['in', '인도', '인도', '캘리컷', 1300, 1600, 'in'], ['in', '무굴 제국', '무굴', '아그라', 1550, 1760, 'in'], ['af', '말리 왕국', '말리', '팀북투', 1250, 1600, 'ml'],
+    ['pa', '폴리네시아', '폴리네시아', '남태평양 섬', 800, 1400, 'pa']
+  ];
+  // 전생 이름: 지역마다 그 시대 느낌으로
+  var NAMES = {
+    kr: ['돌쇠', '덕배', '막동', '개똥', '바우', '칠복', '삼돌', '만석', '복동', '귀동', '춘삼', '봉구', '언년', '끝순', '막례', '점순', '분이', '옥분', '순덕', '금순', '말순', '꽃분', '복순', '길례'],
+    krh: ['윤서', '정연', '문혁', '서진', '지운', '해온', '도겸', '희재', '연우', '수현', '태윤', '하연', '청아', '무진'],
+    cn: ['장웨이', '리메이', '류칭', '천샤오', '자오윈', '왕푸', '쑨링', '저우밍', '린화', '마오얼'],
+    jp: ['하나코', '타로', '기쿠', '겐지', '오유키', '마사키치', '오하루', '헤이스케', '우메', '소스케'],
+    mn: ['테무르', '바타르', '소롱고', '에르덴', '아리온', '보르테', '사인', '돌곤'],
+    ar: ['하산', '라일라', '유수프', '파티마', '오마르', '자이납', '카림', '누르'],
+    sg: ['바흐람', '나나이', '아르슬란', '굴나라', '다리우스', '셰린'],
+    tr: ['메흐메트', '아이셰', '무스타파', '엘리프', '셀림', '제이넵', '오르한', '귈'],
+    fa: ['다리우스', '쉬린', '카베', '파리사', '로스탐', '나힌'],
+    eg: ['네페르', '아멘', '메리트', '세티', '이시', '카이', '타위', '호루'],
+    gr: ['니코스', '알렉시아', '테온', '다프네', '레안드로스', '피비', '키몬', '이레네'],
+    ro: ['루키우스', '율리아', '마르쿠스', '클라우디아', '티투스', '리비아', '가이우스', '코르넬리아'],
+    it: ['조반니', '루치아', '로렌초', '베아트리체', '마테오', '키아라', '니콜로', '지네브라'],
+    fr: ['장', '마리', '피에르', '클레르', '앙투안', '엘로디', '뤼크', '쥘리'],
+    en: ['윌리엄', '메리', '토머스', '엘리너', '조지', '앨리스', '헨리', '마틸다'],
+    de: ['프란츠', '안나', '요한', '클라라', '루트비히', '엘자', '카를', '마리아'],
+    nl: ['얀', '마르흐릿', '피터르', '안나', '요하네스', '헤이르트라위'],
+    no: ['에릭', '잉리드', '올라프', '시그리드', '하랄', '아스트리드', '비요른', '프레야'],
+    cz: ['야로슬라프', '루드밀라', '바츨라프', '보제나', '토마시', '아네슈카'],
+    es: ['디에고', '카르멘', '미겔', '이사벨', '후안', '루시아', '페드로', '엘레나'],
+    maya: ['이찜', '칙찬', '칸', '익스첼', '발람', '사크닉테'],
+    inca: ['아타우', '코야', '우만', '오클로', '쿠시', '수마크'],
+    azt: ['이츠틀리', '소치틀', '틀라카엘', '시틀랄리', '메츠틀리', '아틀'],
+    us: ['잭', '루시', '프랭크', '도로시', '해리', '에블린', '레오', '메이'],
+    in: ['아르준', '프리야', '라비', '미라', '비크람', '산디야', '데브', '라다'],
+    ml: ['무사', '파투마타', '아마두', '아이사', '수마', '바카리'],
+    pa: ['타네', '레이아', '카이', '말리아', '마나', '히나'],
+    ani: ['나비', '복실이', '점박이', '까망이', '콩이', '보리', '누룽지', '호떡', '두부', '감자', '찹쌀이', '꼬미'],
+    plant: ['큰나무', '할배나무', '쉼터나무', '약속나무']
+  };
+  var HAIR = { eu: ['#e8c070', '#8b5a3c', '#1b1830', '#c0703a'], other: ['#1b1830'] };
+  function hatFor(h0, z) {
+    if (h0 === 'crown' || h0 === 'chef' || h0 === 'helmet' || h0 === 'cap' || h0 === 'straw' || h0 === 'flower' || h0 === 'fur') return h0;
+    if (z === 'me' || z === 'in') return 'turban';
+    if (z === 'am' || z === 'pa') return h0 === 'gat' || h0 === 'beret' ? 'feather' : h0;
+    if (z === 'eg') return h0 === 'gat' || h0 === 'beret' ? 'band' : h0;
+    if (z === 'eu') return h0 === 'gat' || h0 === 'topknot' ? 'beret' : h0 === 'band' ? 'none' : h0;
+    if (z === 'as') return h0 === 'beret' ? 'band' : h0;
+    return h0 === 'beret' ? 'gat' : h0;
+  }
+  function fits(tok, st) {
+    if (tok === '*') return true;
+    return tok.split(' ').some(function (t) { return t === st[0] || t === st[6] || t === st[3]; });
+  }
+  var JOBS = [];
+  ARCH.forEach(function (a) { JOBS.push({ job: a[0], g: a[2], cat: a[1] }); });
+  BEAST.forEach(function (b) { JOBS.push({ job: b[0], g: b[10] || 'C', cat: b[11] || 'ani' }); });
+  SET.forEach(function (st, si) {
+    var z = st[0], e = st[1], s = st[2], city = st[3], y0 = st[4], y1 = st[5];
+    var where = e.indexOf(city) >= 0 ? e : e + ' ' + city;
+    ARCH.forEach(function (a, ai) {
+      if (!fits(a[12], st)) return;
+      var lo = Math.max(y0, a[13]), hi = Math.min(y1, a[17] != null ? a[17] : 99999);
+      if (hi - lo < 15) return;
+      var hair = z === 'eu' || st[6] === 'us' ? HAIR.eu[(si + ai) % 4] : HAIR.other[0];
+      var r = R(a[2], e, s, Math.round((lo + hi) / 2), z, 'p', city + ' ' + a[0], city + ' ' + a[3], a[4], a[5], a[6], a[7], a[8],
+        '{n}님은 ' + where + '의 ' + j(a[0], '였') + '. ' + a[9], a[10], a[11]);
+      r.y0 = lo; r.y1 = hi; r.job = a[0]; r.cat = a[1]; r.nk = st[6]; r.city = city;
+      r.px = [hatFor(a[14], z), a[15], a[16], hair, ['#ffcf3f', '#ff5a3c', '#3d5afe', '#ff7eb6', '#2f9e8f'][(si * 7 + ai) % 5]];
+      ROLES.push(r);
+    });
+    BEAST.forEach(function (b) {
+      if (!fits(b[7], st)) return;
+      var bk = b[11] || 'ani';
+      var r = R(b[10] || 'C', e, s, Math.round((y0 + y1) / 2), z, bk, city + ' ' + b[1] + ' ' + b[0], city + ' ' + b[1], b[2], 0, b[3], bk === 'plant' ? '버티기' : '낮잠', bk === 'plant' ? '낭만' : '행운',
+        '{n}님은 전생에 사람이 아니라 ' + where + ' ' + b[1] + '의 ' + j(b[0], '였') + '. ' + b[4], b[5], b[6]);
+      r.y0 = y0; r.y1 = y1; r.job = b[0]; r.cat = bk; r.px = b[8]; r.spn = b[9]; r.city = city;
+      ROLES.push(r);
+    });
+  });
+  // 직접 쓴 전생에도 직업 분류를 붙여요
+  function catOf(t) {
+    var M = [['elite', '외교|화랑|수비대장|공주|장군|왕'], ['food', '떡집|숙수|요리|제빵|화과자|찻집|주막|엿장수'], ['trade', '상인|무역|보부상|꽃장수|세책방'],
+      ['art', '화원|화가|명창|소리꾼|춤꾼|바이올리니스트|시인|가면|배우'], ['scholar', '학자|별지기|천문|훈장|학동|필사|발명|설계'],
+      ['service', '정원사|뱃사공|문지기|등대|우편|빨래'], ['farm', '목동|농부|나무꾼|양치기|해녀'], ['travel', '항해사|길잡이']];
+    for (var x of M) if (new RegExp(x[1]).test(t)) return x[0];
+    return 'craft';
+  }
+  var S2NK = { '밀라노': 'it', '피렌체': 'it', '베네치아': 'it', '이집트': 'eg', '송': 'cn', '쓰촨': 'cn', '에도': 'jp', '빈': 'de', '알프스': 'de', '북유럽': 'no', '마야': 'maya', '파리': 'fr', '잉카': 'inca', '런던': 'en', '영국': 'en', '바그다드': 'ar', '비단길': 'sg', '몽골': 'mn', '인도': 'in', '네덜란드': 'nl', '폴리네시아': 'pa' };
+  var NK = { kr: 'kr', as: 'cn', me: 'ar', eg: 'eg', eu: 'en', am: 'us', in: 'in', af: 'ml', pa: 'pa', an: 'ani' };
+  ROLES.forEach(function (r) {
+    if (!r.cat) r.cat = r.k === 'p' ? catOf(r.t) : r.k;
+    if (!r.job) { r.job = r.t; JOBS.push({ job: r.t, g: r.g, cat: r.cat }); }
+    if (r.y0 == null) { r.y0 = r.y - 15; r.y1 = r.y + 15; }
+    if (!r.nk) r.nk = S2NK[r.s] || NK[r.z] || 'en';
+    if (!r.city) r.city = r.p;
+    r.rg = r.z === 'kr' ? 'kr' : r.nk;
+  });
+
+  var GRADE = {
+    S: { name: '전설급', w: 6, lo: 74, hi: 96 },
+    A: { name: '영웅급', w: 22, lo: 62, hi: 90 },
+    B: { name: '장인급', w: 44, lo: 50, hi: 84 },
+    C: { name: '소확행급', w: 28, lo: 34, hi: 76 }
+  };
+  var STATS = ['매력', '지혜', '손재주', '체력', '행운', '낭만'];
+
+  // 생애 조각들. {n} 이름 {p} 장소 {i} 물건 {e} 시대 {sk} 특기, 뒤에 을/이/은/과/로 붙이면 조사를 맞춰요
+  var BIRTH = {
+    p: [
+      '{e}의 어느 봄날, {p} 근처 작은 집에서 태어났어요. 첫 울음소리가 어찌나 우렁찼는지 이웃들이 큰 인물 나겠다며 떡을 돌렸대요.',
+      '어릴 적 {n}님은 동네에서 소문난 호기심 대장이었어요. 처음 보는 물건은 꼭 분해해 봐야 직성이 풀렸고, 덕분에 부모님 한숨도 같이 자랐죠.',
+      '눈이 펑펑 오던 겨울밤에 태어났어요. 그해 겨울은 유난히 따뜻해서 마을 어른들이 두고두고 {n}님 덕이라고 했대요.',
+      '어린 {n}님은 말보다 노래를 먼저 배웠어요. 등에 업혀 흥얼거리던 가락을 동네 사람들이 다 따라 불렀대요.',
+      '어릴 때부터 손재주가 남달랐어요. 나뭇가지 하나로 장난감을 뚝딱 만들어서 동네 아이들이 줄을 섰죠.',
+      '어린 시절엔 겁 많은 울보였어요. 그런데 누가 억울한 일을 당하면 그 울보가 제일 먼저 나서서 따졌대요.',
+      '책 읽는 걸 너무 좋아해서, 밥 먹으라고 부르면 늘 한 쪽만 더를 외치던 아이였어요.',
+      '동네 골목을 뛰어다니며 자랐어요. 골목마다 친구가 있어서 저녁마다 {n}님을 찾으러 다니는 게 가족의 일과였죠.',
+      '어릴 적 꿈은 세상에서 제일 맛있는 걸 먹어보는 거였어요. 그 꿈은 평생에 걸쳐 조금씩 이뤄졌대요.',
+      '별이 유난히 많던 밤에 태어났어요. 그래서인지 어릴 때부터 밤하늘만 보면 한참을 서 있곤 했죠.',
+      '어린 {n}님은 동네 고양이와 강아지를 전부 이름으로 불렀어요. 동물들도 {n}님만 보면 졸졸 따라다녔대요.',
+      '어릴 적부터 장사 수완이 있었어요. 주운 솔방울을 예쁘게 칠해서 장터에 내놨는데 하루 만에 다 팔렸대요.',
+      '막내로 태어나 온 집안의 귀여움을 독차지했어요. 그래도 버릇없다는 소리는 한 번도 안 들은 다정한 막내였죠.',
+      '형제 많은 집 첫째로 태어나 어릴 때부터 동생들을 챙겼어요. 동생들 싸움을 말리다 보니 말솜씨가 쑥쑥 늘었대요.',
+      '어릴 땐 낮잠을 너무 좋아해서 별명이 잠꾸러기였어요. 그런데 꿈에서 본 걸 그림으로 그리면 다들 깜짝 놀랐대요.',
+      '비 오는 날을 유난히 좋아하던 아이였어요. 처마 밑에 앉아 빗소리를 듣다 보면 이야기가 줄줄 떠올랐대요.'
+    ],
+    ani: [
+      '{p} 근처에서 형제들 중 제일 작게 태어났어요. 그런데 밥 먹을 때만큼은 늘 제일 먼저 달려왔대요.',
+      '태어날 때부터 겁이 없었어요. 처음 보는 사람에게도 먼저 다가가서 다들 깜짝 놀랐죠.',
+      '햇볕 좋은 봄날 태어났어요. 그래서인지 평생 따뜻한 곳을 귀신같이 찾아냈대요.',
+      '어릴 땐 장난꾸러기라 하루도 조용한 날이 없었어요. 그래도 미워하는 이는 아무도 없었죠.',
+      '{p}의 모두가 이름을 지어주려고 다툰 아기였어요. 결국 이름이 다섯 개나 생겼대요.',
+      '태어날 때부터 눈이 유난히 반짝였어요. 지나가는 사람마다 한 번씩 돌아봤죠.'
+    ],
+    plant: [
+      '작은 씨앗 하나가 {p}에 떨어진 게 시작이었어요. 아무도 기대하지 않았지만 해마다 쑥쑥 자랐죠.',
+      '어느 아이가 심어 둔 씨앗에서 시작됐어요. 그 아이가 매일 물을 주며 말을 걸어준 덕에 유난히 튼튼하게 자랐대요.',
+      '바람에 실려 온 씨앗이 {p}에 뿌리를 내렸어요. 처음엔 아무도 몰랐지만 어느새 모두가 아는 나무가 됐죠.'
+    ]
+  };
+  var EVENT = {
+    p: [
+      '어느 날 먼 나라 손님이 {p}에 들렀다가 {n}님의 {i을} 보고 한눈에 반했어요. 금화 백 냥을 준다 해도 {n}님은 팔지 않았죠. 대신 그 손님과 평생 편지를 주고받는 친구가 됐대요.',
+      '큰 가뭄이 든 해, {n}님은 가진 걸 이웃들과 아낌없이 나눴어요. 그해 겨울을 무사히 넘긴 사람들이 {n}님 이름을 붙인 우물을 팠대요.',
+      '한번은 {p}에 불이 날 뻔했는데, 가장 먼저 물동이를 들고 뛰어간 사람이 {n}님이었어요. 그 뒤로 {n}님은 동네의 든든한 해결사가 됐죠.',
+      '-elite|어느 해 봄, 높으신 분의 행차가 {p} 앞을 지나다 {n}님을 보고 멈춰 섰어요. 무슨 말이 오갔는지는 아무도 모르지만, 그분이 크게 웃으며 떠났다는 이야기만 전해져요.',
+      '+craft,food,art,scholar,farm|{n}님은 평생 단 한 번 큰 내기를 했어요. {sk로} 겨뤄서 지면 {i을} 내주기로 했는데, 결과는 {n}님의 압승이었죠.',
+      '폭풍우 치던 밤, 길 잃은 아이가 {p}에 찾아왔어요. {n}님은 아이를 재우고 다음 날 집까지 데려다줬는데, 그 아이가 훗날 큰 인물이 되어 은혜를 갚으러 왔대요.',
+      '어느 날 {i이} 감쪽같이 사라졌어요. 온 동네가 찾아 나섰는데 알고 보니 동네 고양이가 제 집으로 물어 간 거였죠. {n}님은 웃으며 그 고양이까지 식구로 들였대요.',
+      '+craft,food,art,scholar,farm|{n}님의 {sk} 실력이 소문나서 이웃 마을에서 대결을 신청해 왔어요. 사흘 밤낮 겨룬 끝에 둘은 승부 대신 평생 친구가 되기로 했대요.',
+      '+trade,food,craft,art,service|손님이 한 명도 안 오던 힘든 해가 있었어요. 그때 {n}님이 포기하지 않고 버틴 덕분에, 이듬해엔 {p} 앞에 줄이 끝도 없이 늘어섰대요.',
+      '어느 날 꿈에 처음 보는 사람이 나타나 다음 생에 다시 만나자고 말했어요. {n}님은 그 얼굴을 그림으로 남겨 두었는데, 그 그림은 지금도 어딘가에 있대요.',
+      '마을 잔치 날, {n}님이 가져온 {i이} 단연 화제였어요. 그날 이후 잔치가 열릴 때마다 사람들은 {n}님부터 찾았대요.',
+      '먼 길을 떠난 친구를 위해 {n}님은 매일 {p} 앞에 등불을 걸어 두었어요. 일 년 뒤 그 친구는 등불을 보고 무사히 돌아왔대요.',
+      '한겨울 얼어붙은 길에서 수레가 멈춰 서자 {n}님이 제일 먼저 달려가 밀었어요. 그 수레엔 마을 아이들 겨울옷이 가득 실려 있었대요.',
+      '{n}님은 평생 일기를 썼어요. 하루도 빠짐없이 쓴 일기엔 그날 웃었던 일만 적혀 있었대요.',
+      '한번은 유명한 화가가 {p}에 들러 {n}님 초상화를 그려 갔어요. 그 그림은 가장 행복한 얼굴이라는 제목으로 오래 전해졌대요.',
+      '+trade,food,craft,service|길에서 주운 지갑을 주인에게 돌려준 날이 있었어요. 주인은 고맙다며 {n}님의 평생 단골이 됐고, 그 인연으로 좋은 일이 줄줄이 이어졌대요.',
+      '{n}님이 흥얼거리던 노래 한 곡이 {p}에서 유행이 됐어요. 그 노래를 부르면 일이 덜 힘들다며 너도나도 따라 불렀대요.',
+      '-travel|어느 해, {n}님은 처음으로 바다 건너 먼 여행을 떠났어요. 돌아와서 풀어놓은 이야기보따리가 너무 재밌어서 한 달 내내 사람들이 들으러 왔대요.',
+      '{n}님에게는 아무에게도 말하지 않은 비밀 장소가 있었어요. 힘든 날이면 그곳에서 {i을} 꺼내 보며 마음을 다잡았대요.',
+      '실수로 {i이} 반으로 갈라진 날이 있었어요. 그런데 반쪽짜리가 오히려 더 멋져 보여서 그 모양이 유행이 돼버렸대요.',
+      '{p}에 처음 온 이방인에게 {n}님이 길을 알려준 날이 있었어요. 그 이방인은 훗날 여행기에 그 도시에서 가장 친절했던 사람으로 {n}님을 적었대요.',
+      '+craft,food,art,farm,scholar|큰 축제 날 {n}님은 {sk} 솜씨로 일등을 했어요. 상으로 받은 은가락지는 평생 아끼는 보물이 됐죠.',
+      '한번은 아끼던 {i을} 어려운 이웃에게 선뜻 내줬어요. 몇 해 뒤 그 이웃이 두 배로 갚으러 왔대요.',
+      '+craft|어느 날 {p}에 고장 난 물건을 든 사람들이 줄을 섰어요. {n}님이 뭐든 뚝딱 고쳐준다는 소문이 난 거였죠. 그날부터 {n}님 집 앞은 늘 북적였어요.'
+    ],
+    ani: [
+      '어느 날 {p}에서 길 잃은 아이가 울고 있었어요. {n}님은 아이 옆에 꼭 붙어 앉아, 가족이 찾으러 올 때까지 자리를 지켰대요.',
+      '한번은 {i을} 물어 와서 단골 사람에게 선물했어요. 그 사람은 그걸 평생 부적처럼 간직했대요.',
+      '비 오는 날이면 {n}님은 늘 같은 처마 밑으로 피했어요. 그 집 사람들은 아예 {n}님 자리를 따로 만들어 줬대요.',
+      '{n}님이 낮잠 자던 자리에서 반짝이는 돌이 발견됐어요. 알고 보니 아주 귀한 보석이라, 그 마을이 한동안 잔치를 벌였대요.',
+      '{n}님은 매일 같은 시간에 {p}에 나타났어요. 사람들은 시계 대신 {n}님을 보고 점심때를 알았대요.',
+      '한겨울 추위에 떨던 새끼들을 {n}님이 꼭 품어 줬어요. 그 새끼들은 자라서도 늘 {n}님 곁을 맴돌았대요.',
+      '마을 축제 날 {n}님이 무대 위로 뛰어올라 신나게 뛰어다녔어요. 그날 축제의 진짜 주인공은 {n}님이었대요.',
+      '어느 날 {n}님을 그린 그림이 장터에서 팔렸어요. 그 그림을 산 사람은 보기만 해도 기분이 좋아진다고 했대요.'
+    ],
+    plant: [
+      '큰 비가 온 여름, 사람들은 {n}님 아래로 모여 비를 피했어요. 그날 나눈 이야기로 마을에 사이좋은 이웃이 여럿 생겼대요.',
+      '아이들이 {n}님 가지에 그네를 매달았어요. 그 그네는 오랫동안 동네 아이들의 놀이터가 됐대요.',
+      '{n}님 아래에서 한 약속은 꼭 이뤄진다는 소문이 났어요. 그래서 봄마다 {n}님 앞엔 줄이 섰대요.',
+      '모두가 지친 가뭄에도 {n}님만은 푸르렀어요. 사람들은 그 모습을 보며 다시 힘을 냈대요.'
+    ]
+  };
+  // 직업 분류마다 어울리는 운명의 날
+  var EVC = {
+    elite: ['어느 해 나라에 흉년이 들자 {n}님은 곳간 문을 활짝 열었어요. 그해 겨울, 사람들은 아무도 굶지 않았대요.', '한번은 먼 나라 사신이 어려운 수수께끼를 냈는데, {n}님이 단숨에 풀어 버렸어요. 사신은 감탄해서 보물 대신 우정을 맺고 돌아갔대요.', '{n}님은 높은 자리에 있으면서도 매달 한 번은 평범한 옷을 입고 장터에 나갔어요. 그날 들은 이야기를 다음 날 바로 고쳐 놓아서 다들 신기해했대요.'],
+    travel: ['폭풍에 길이 끊긴 날, {n}님은 별을 보고 새 길을 찾아냈어요. 그 길은 훗날 모두가 다니는 큰길이 됐대요.', '먼 땅에서 만난 낯선 아이에게 {n}님은 {i을} 선물로 줬어요. 몇 년 뒤 그 아이가 같은 걸 들고 {n}님을 찾아왔대요.', '{n}님은 가는 곳마다 그 동네 노래를 하나씩 배웠어요. 나중엔 서른 개 마을의 노래를 이어 부를 수 있었대요.'],
+    service: ['모두가 잠든 밤, {n}님이 맡은 일을 끝까지 해낸 덕에 큰 소동을 막았어요. 다음 날 아침 문 앞에 누군가 몰래 떡을 놓고 갔대요.', '{n}님은 매일 같은 시간, 같은 자리에서 일했어요. 어느 날 하루 안 보이자 온 동네가 걱정돼서 찾아 나섰대요. 알고 보니 처음으로 늦잠을 잔 거였죠.', '아무도 고맙다는 말을 안 하는 일이었는데, 어느 날 한 아이가 {n}님에게 그림 편지를 건넸어요. {n}님은 그 편지를 평생 품에 넣고 다녔대요.'],
+    farm: ['그해 여름은 유난히 비가 많았는데도 {n}님 손이 닿은 곳만은 풍년이었어요. 비결을 물으면 {n}님은 그냥 매일 말을 걸었다고만 했대요.', '{n}님이 처음 시도한 방법을 이웃들이 하나둘 따라 했어요. 몇 년 뒤엔 온 마을이 그 방법을 쓰고 있었대요.', '첫 수확을 한 날, {n}님은 제일 좋은 것부터 이웃집에 돌렸어요. 그 뒤로 {n}님 집 앞에는 계절마다 답례가 쌓였대요.'],
+    scholar: ['{n}님은 아무도 풀지 못한 문제를 사흘 밤을 새워 풀었어요. 답을 적은 종이는 지금도 어딘가에 남아 있대요.', '어린아이의 엉뚱한 질문 하나가 {n}님 평생의 연구가 됐어요. {n}님은 그 아이 이름을 책 첫 장에 적었대요.', '{n}님은 틀린 걸 알게 되면 바로 고쳐 적었어요. 그래서 {n}님 노트엔 지운 자국이 가득했는데, 사람들은 그게 제일 믿음직하다고 했대요.'],
+    art: ['{n}님 작품을 보고 울던 손님이 있었어요. 이유를 묻자 잊고 있던 고향이 생각났다고 했대요. {n}님은 그 작품을 손님에게 그냥 줬대요.', '큰 무대에서 실수를 했는데, {n}님이 그걸 즉흥으로 살려내서 오히려 그날 최고의 순간이 됐대요.', '{n}님은 아무도 안 볼 때도 매일 연습했어요. 어느 날 지나가던 아이가 몰래 보다가 박수를 쳤는데, 그 아이가 {n}님의 첫 제자가 됐대요.'],
+    food: ['{n}님이 실수로 재료를 바꿔 넣은 날, 오히려 새로운 맛이 탄생했어요. 그 맛은 금세 {p}의 명물이 됐대요.', '배고픈 아이가 {p} 앞을 서성이자 {n}님은 말없이 한 그릇을 내줬어요. 그 아이는 커서 {n}님의 첫 제자가 됐대요.', '큰 잔치를 하루 앞두고 재료가 몽땅 떨어진 날이 있었어요. {n}님은 남은 재료로 밤새 새 음식을 만들어냈고, 그게 잔치의 주인공이 됐대요.'],
+    trade: ['{n}님은 손해를 보더라도 약속한 값을 지켰어요. 그 소문이 퍼져서 먼 곳의 상인들까지 {n}님하고만 거래하겠다고 했대요.', '한번은 아무도 안 사던 물건을 {n}님이 몽땅 사들였어요. 다들 비웃었는데, 이듬해 그 물건이 크게 유행했대요.', '{n}님은 손님 얼굴과 좋아하는 물건을 다 외웠어요. 오랜만에 온 손님에게 지난번 그거 또 들어왔어요라고 말해서 손님을 감동시켰대요.'],
+    craft: ['어느 날 {p}에 고장 난 물건을 든 사람들이 줄을 섰어요. {n}님이 뭐든 뚝딱 고쳐준다는 소문이 난 거였죠. 그날부터 {n}님 가게 앞은 늘 북적였어요.', '{n}님은 마음에 들지 않는 물건은 아무리 비싸게 쳐준대도 팔지 않았어요. 그렇게 끝까지 남은 단 하나가 훗날 보물이 됐대요.', '{n}님이 처음 만든 물건은 삐뚤빼뚤했어요. {n}님은 그걸 평생 작업대 위에 올려두고 초심을 잃지 않으려 했대요.']
+  };
+  // 웃픈 사건
+  var FUN = {
+    p: ['{n}님은 길치였어요. {p}에서 집까지 매일 다니는 길인데도 한 달에 한 번은 꼭 엉뚱한 동네에 도착했대요.',
+      '{n}님은 자기가 노래를 잘하는 줄 알았어요. 동네 사람들은 차마 말을 못 하고, {n}님이 노래를 시작하면 다 같이 박수를 쳐서 노래를 끊었대요.',
+      '+craft,food,art,farm,service|하루는 {sk} 실력을 뽐내다가 바지가 쭉 찢어졌어요. 그날 이후 {n}님은 늘 바지를 두 벌 껴입고 다녔대요.',
+      '{n}님은 겁이 많아서 밤에 뒷간 갈 때마다 옆집 사람을 깨웠어요. 옆집 사람은 결국 {n}님 집 바로 앞으로 이사를 왔대요.',
+      '먹는 걸 너무 좋아해서 잔칫집 소식은 {n}님이 제일 먼저 알았어요. 초대 안 받은 잔치에도 일단 가서 설거지를 돕고 밥을 얻어먹었대요.',
+      '{n}님은 고양이만 보면 말을 걸었어요. 이상하게 고양이들이 대답하는 것 같아서 동네 사람들은 {n}님을 고양이 통역사라고 불렀대요.',
+      '한번은 {p} 앞에서 낮잠을 자다가, 지나가던 사람들이 조각상인 줄 알고 동전을 던져 줬어요. {n}님은 일어나서 그 돈으로 떡을 사 먹었대요.',
+      '{n}님은 거짓말을 하려고 하면 귀가 빨개졌어요. 그래서 다들 바로 알아챘고, 덕분에 {n}님 칭찬은 모두가 진짜로 믿었대요.',
+      '{n}님은 재채기 소리가 너무 커서 한번 재채기를 하면 마을 닭들이 일제히 울었대요. 아침마다 {n}님 재채기를 알람처럼 기다리는 사람도 있었죠.',
+      '첫 데이트 날 {n}님은 너무 긴장해서 {i을} 내밀고는 그대로 도망쳤어요. 상대는 그 선물을 평생 간직했다니, 결과적으로는 대성공이었죠.',
+      '{n}님 전생 이름은 {nm}. 그런데 너무 자주 넘어져서 동네에선 다들 꽈당이라고 불렀대요. 본인도 나중엔 꽈당이라고 불러야 대답했대요.',
+      '+elite|{n}님은 높은 자리에 있었지만 단 걸 몰래 먹다 걸리는 게 일이었어요. 신하들은 {n}님 소매에서 떨어지는 과자 부스러기를 모르는 척해줬대요.',
+      '+elite,scholar|중요한 회의 날 {n}님은 졸다가 잠꼬대로 정답을 말해버렸어요. 그 뒤로 사람들은 {n}님이 졸면 조용히 받아 적었대요.',
+      '+service,farm|{n}님 일을 부러워하는 사람은 없었지만 {n}님 곁엔 늘 사람이 모였어요. 일하면서 하는 혼잣말이 너무 웃겨서 다들 일부러 옆에서 일했대요.',
+      '+travel|{n}님은 세상 곳곳을 다녔지만 가는 곳마다 그 동네 음식을 먹고 배탈이 났어요. 그래서 {n}님 여행기의 절반은 뒷간 찾는 이야기래요.',
+      '+art|공연 날 {n}님은 너무 몰입해서 다음 순서 사람 무대까지 서 버렸어요. 관객들은 원래 그런 순서인 줄 알고 더 크게 박수를 쳤대요.',
+      '+food|{n}님은 간을 본다며 하루에 한 솥씩 먹어서, 손님보다 {n}님이 먹는 양이 더 많았어요. 그래도 그 덕에 맛은 늘 최고였대요.',
+      '+trade|{n}님은 흥정을 너무 못했어요. 손님이 깎아 달라고 하기도 전에 먼저 깎아줘서, 오히려 손님들이 미안해서 더 사 갔대요.',
+      '+craft|{n}님은 일에 빠지면 밥 먹는 것도 잊었어요. 한번은 작업실에서 나와 오늘이 며칠이냐고 물었는데, 그새 계절이 바뀌어 있었대요.'],
+    ani: ['{n}님은 밥그릇 소리만 들리면 아무리 멀리 있어도 3초 만에 나타났어요. 사람들은 {n}님이 순간이동을 하는 줄 알았대요.',
+      '{n}님은 자기가 사람인 줄 알았어요. 사람들이 밥 먹을 때면 꼭 옆자리에 앉아서 같이 먹는 척을 했대요.',
+      '한번은 {n}님이 자기 꼬리를 쫓다가 너무 오래 돌아서 어지러워 털썩 주저앉았어요. 구경하던 아이들이 박수를 쳤고, {n}님은 그게 칭찬인 줄 알고 매일 했대요.'],
+    plant: ['{n}님 가지에 연이 걸린 날이 있었어요. 아이들이 연을 꺼내러 매일 찾아와서, {n}님은 그 연을 일부러 한 달 동안 안 놓아줬대요.']
+  };
+  var MATE = {
+    p: [
+      '{n}님 곁엔 늘 말없이 웃어주는 단짝이 있었어요. 둘은 같은 날 같은 꿈을 꿀 만큼 마음이 잘 맞았대요.',
+      '{n}님을 남몰래 좋아한 사람이 있었어요. 매일 아침 {p} 앞에 들꽃 한 송이를 두고 갔는데, {n}님은 끝내 누군지 몰랐대요. 이번 생에선 알아챌 수 있을까요?',
+      '티격태격하면서도 하루만 안 봐도 허전한 동료가 있었어요. 남들은 앙숙인 줄 알았지만 사실은 서로를 제일 믿는 사이였죠.',
+      '{n}님에겐 수다 떨 친구가 셋 있었어요. 넷이 모이면 웃음소리에 지나가던 사람들이 걸음을 멈췄대요.',
+      '늘 {n}님을 믿어준 스승이 있었어요. 스승은 너는 언젠가 이름을 남길 거라고 말하곤 했죠.',
+      '{n}님을 졸졸 따르던 어린 제자가 있었어요. 그 제자는 훗날 {n}님 이야기를 책으로 남겼대요.',
+      '평생 편지만 주고받은 친구가 있었어요. 한 번도 직접 만나지 못했지만 글씨체만 봐도 서로의 기분을 알아챘대요.',
+      '{n}님 곁엔 늘 털북숭이 반려동물이 있었어요. 어딜 가든 따라와서 {n}님 그림자라는 별명이 붙었죠.',
+      '다정한 짝꿍과 소박하게 살았어요. 해 질 녘 마루에 나란히 앉아 그날 있었던 일을 나누는 게 하루 중 가장 좋은 시간이었대요.',
+      '{n}님 집엔 늘 사람이 북적였어요. 배고픈 사람이면 누구든 밥 한 끼 먹고 가라는 게 {n}님 집 규칙이었죠.',
+      '어린 시절 소꿉친구와 평생 이웃으로 살았어요. 담장 너머로 반찬을 주고받는 게 둘의 오랜 습관이었대요.',
+      '라이벌이 한 명 있었어요. 서로 지기 싫어서 열심히 하다 보니 둘 다 그 분야 최고가 됐대요.'
+    ],
+    ani: [
+      '{n}님에게는 늘 간식을 챙겨주는 단골 사람이 있었어요. 그 사람 발소리만 들려도 {n}님은 가장 먼저 달려나갔대요.',
+      '{n}님 곁엔 늘 붙어 다니는 단짝 친구가 있었어요. 둘이 나란히 앉아 볕을 쬐는 모습이 {p}의 명물이었죠.',
+      '동네 아이들이 {n}님의 가장 큰 팬이었어요. 아이들은 {n}님을 보러 매일 {p}에 들렀대요.',
+      '{n}님을 그림으로 남긴 화가가 있었어요. 그 화가는 평생 {n}님만 그렸대요.'
+    ],
+    plant: [
+      '매일 아침 {n}님에게 인사하는 할머니가 계셨어요. 할머니는 {n}님 덕분에 하루를 시작할 힘이 난다고 하셨대요.',
+      '{n}님 가지에는 해마다 같은 새 가족이 둥지를 틀었어요. 새들은 {n}님을 집이라고 불렀대요.'
+    ]
+  };
+  var LATER = {
+    p: [
+      '-travel|나이가 들어서도 {n}님은 {p을} 떠나지 않았어요. 머리가 하얗게 센 뒤에도 매일 아침 그곳에 나가 하루를 열었대요.',
+      '노년의 {n}님은 손주들에게 둘러싸여 지냈어요. 밤마다 들려주는 옛날이야기가 너무 재밌어서 손주들이 잠을 안 잤대요.',
+      '훗날 {n}님이 남긴 {i은} 마을의 보물이 되어 대대로 전해졌어요. 지금도 어딘가에서 누군가 그걸 아끼고 있을지 몰라요.',
+      '나이가 들어 {n}님은 작은 학당을 열고 아이들에게 {sk을} 가르쳤어요. 제자들은 평생 {n}님을 우리 선생님이라 불렀대요.',
+      '{n}님은 오래오래 건강하게 살았어요. 비결을 물으면 대답은 늘 같았죠. 잘 먹고 잘 웃으면 된다고요.',
+      '말년의 {n}님은 그동안 모은 이야기를 책으로 엮었어요. 그 책은 마을에서 가장 많이 빌려 간 책이 됐대요.',
+      '노년의 {n}님은 매일 저녁 노을을 보며 차 한 잔을 마셨어요. 오늘도 좋은 하루였다가 입버릇이었대요.',
+      '{n}님은 모은 것을 아낌없이 나누며 홀가분하게 살았어요. 사람들은 {n}님을 마음이 제일 부자인 사람이라 불렀대요.',
+      '훗날 {p} 근처에 {n}님 이름을 딴 골목이 생겼어요. 그 골목을 지나는 사람들은 이유도 모른 채 기분이 좋아진대요.',
+      '나이가 들어서도 {n}님은 새로운 걸 배우는 걸 멈추지 않았어요. 일흔에 시작한 그림이 꽤 인기였대요.'
+    ],
+    ani: [
+      '{n}님은 오래오래 {p}의 마스코트로 사랑받았어요. 사람들은 지금도 그 자리를 {n}님 자리라고 부른대요.',
+      '나이가 들어서도 {n}님은 햇볕 좋은 자리에서 느긋하게 하루를 보냈어요. 세상에서 제일 평화로운 얼굴이었대요.',
+      '{n}님의 이야기는 동화가 되어 아이들에게 전해졌어요. 제목은 {p}의 작은 주인공이었대요.'
+    ],
+    plant: [
+      '{n}님은 지금도 그 자리에 서 있을지 몰라요. 사람들은 {n}님을 마을의 수호나무라고 불러요.',
+      '{n}님의 씨앗이 퍼져 마을 곳곳에 작은 나무들이 자랐어요. 마을 전체가 {n}님의 가족이 됐죠.'
+    ]
+  };
+  var TRACE = ['비 오는 날 이유 없이 마음이 몽글해지는 건, 그 생에서 비 오는 날마다 누군가를 기다렸기 때문이래요', '처음 가 본 곳인데 왠지 익숙한 기분이 드는 건, 전생에 한 번 지나간 길이라서래요', '오래된 물건을 쉽게 못 버리는 건, 그 시절 평생 아끼던 물건이 하나 있었기 때문이래요', '노을을 보면 괜히 울컥하는 건, 하루가 끝날 때마다 노을 아래서 누군가를 떠올렸기 때문이래요', '처음 보는데 오래 안 것 같은 사람이 있다면, 그 사람은 전생의 인연일지도 몰라요', '좋아하는 사람에게 편지를 쓰고 싶어지는 건, 전생에 부치지 못한 편지가 한 통 남아 있어서래요', '어떤 노래를 들으면 이유 없이 그리운 건, 그 생에서 자주 흥얼거리던 가락과 닮아서래요', '작은 친절도 오래 기억하는 건, 전생에 받은 다정함을 아직 품고 있어서래요', '바다나 강을 보면 마음이 편해지는 건, 전생에 물가에서 오래 살았기 때문이래요', '계절이 바뀔 때마다 마음이 흔들리는 건, 그 생에서 계절마다 소중한 약속이 하나씩 있었기 때문이래요', '첫눈 오는 날 누군가에게 연락하고 싶어지는 건, 전생에 첫눈 오는 날 한 약속이 있어서래요', '밤하늘을 오래 보게 되는 건, 그 생에서 별을 보며 빌었던 소원이 아직 남아 있어서래요'];
+  // 전생의 내가 지금의 나에게
+  var LETTER = {
+    p: ['{g아}, 나는 {p}에서 {a} 사람이었어. 대단한 날보다 평범한 날이 훨씬 많았는데, 돌아보니 그 평범한 날들이 제일 따뜻했어. 그러니까 오늘이 별일 없이 지나가도 괜찮아.',
+      '{g아}, 그 생의 나는 하고 싶은 말을 다 하지 못하고 살았어. 그래서 너는 좋아하는 사람에게 좋아한다고, 고마운 사람에게 고맙다고 조금만 더 일찍 말해 줬으면 해.',
+      '{g아}, {i} 기억나? 나는 그걸 평생 아꼈어. 네가 이유 없이 끌리는 물건이 있다면, 아마 그 마음이 조금 남아 있어서일 거야.',
+      '{g아}, 나는 남들보다 조금 느렸어. 그래도 끝까지 갔어. 지금 네가 늦는 것 같아도 괜찮아. 우리는 원래 끝까지 가는 사람이야.',
+      '{g아}, 힘든 날엔 내가 {p}에서 보던 노을을 떠올려 줘. 나는 그 노을 아래서 늘 오늘도 잘 버텼다고 혼잣말을 했어. 너도 오늘 잘 버텼어.',
+      '{g아}, 나는 그때 사랑한다는 말을 끝내 하지 못했어. 이번 생의 너는 아끼지 말고 말해 줘. 마음은 말해야 닿더라.',
+      '{g아}, 그 시절 나는 {sk}만큼은 누구에게도 지지 않았어. 네가 너도 모르게 잘하는 게 있다면, 그건 내가 몰래 넘겨준 선물이야.',
+      '{g아}, 나는 받은 것보다 준 게 많은 생을 살았어. 이번 생엔 너도 받는 연습을 좀 해. 너는 충분히 사랑받아도 되는 사람이야.',
+      '{g아}, 비 오는 날 괜히 마음이 몽글해지지? 그 생의 나는 비 오는 날마다 누군가를 기다렸거든. 이번엔 기다리지 말고 먼저 찾아가 봐.',
+      '{g아}, 몇 번을 다시 태어나도 결국 너는 다정한 사람이 되더라. 그게 우리가 가진 제일 좋은 재주야. 그 다정함을 너 자신에게도 나눠 줘.',
+      '{g아}, 나는 그 생에서 많이 웃었어. 웃음이 많은 건 약한 게 아니라 강한 거야. 네 웃음도 지금 누군가의 하루를 버티게 하고 있을 거야.',
+      '+elite|{g아}, 높은 자리에 있어도 외로운 밤은 있었어. 그럴 때 나를 버티게 한 건 이름 모를 사람들의 작은 친절이었어. 너도 그런 친절을 잊지 말아 줘.',
+      '+travel|{g아}, 나는 평생 먼 길을 다녔지만 제일 그리웠던 건 결국 돌아갈 곳이었어. 지금 네 곁에 돌아갈 사람이 있다면, 오늘은 그 사람에게 연락해 봐.',
+      '+art|{g아}, 나는 사람들 마음을 움직이는 일을 했어. 그런데 제일 움직이기 어려웠던 건 내 마음이었어. 너는 네 마음이 하는 말을 조금 더 들어 줘.',
+      '+craft,food|{g아}, 나는 매일 같은 일을 정성껏 했어. 아무도 몰라줘도 괜찮았어. 정성은 결국 누군가에게 닿더라. 네 정성도 그래.'],
+    ani: ['{g아}, 그때의 나는 말은 못 했지만 누구보다 사랑받았어. 따뜻한 햇볕과 다정한 손길이면 충분했어. 너도 이미 그렇게 소중해.',
+      '{g아}, 나는 좋아하는 사람이 오면 온몸으로 반가워했어. 너도 반가운 마음은 숨기지 말고 보여 줘. 그게 제일 예쁜 모습이야.'],
+    plant: ['{g아}, 나는 한자리에 오래 서 있었어. 수많은 사람이 내 그늘에서 쉬어 갔지. 너도 누군가에게 그런 그늘이야. 가끔은 너도 쉬어 가.']
+  };
+  var MISSION = ['같이 처음 가보는 동네에서 맛집 한 곳 찾기', '서로에게 손편지 한 장씩 써주기', '둘만 아는 별명 하나 만들기', '둘의 노래 한 곡 정하기', '한 달에 한 번 처음 해보는 것 같이 해보기', '서로 제일 좋아하는 음식 바꿔 먹어보기', '다음 계절 여행지 같이 정하기', '하루 동안 서로 칭찬 세 번씩 하기', '날 맑은 밤에 같이 별 보러 가기', '작은 화분 하나 같이 키워보기', '오늘 사진 한 장으로 둘을 기록하기', '전생 직업 체험 데이트 하나 해보기', '서로의 어릴 적 사진 보여주기', '같은 책 한 권 읽고 이야기 나누기'];
+
+  // ── 유틸 ──
+  function norm(s) { return String(s || '').normalize('NFC').replace(/\s+/g, '').toLowerCase(); }
+  function h(s) { var x = 2166136261; for (var c of s) { x ^= c.codePointAt(0); x = Math.imul(x, 16777619); } x ^= x >>> 15; x = Math.imul(x, 2246822507); x ^= x >>> 13; x = Math.imul(x, 3266489909); x ^= x >>> 16; return x >>> 0; }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function pick(a, k) { return a[h(k) % a.length]; }
+  function j(w, t) {
+    w = String(w); var c = w.charCodeAt(w.length - 1), b = false, rieul = false;
+    if (c >= 0xAC00 && c <= 0xD7A3) { var jo = (c - 0xAC00) % 28; b = jo > 0; rieul = jo === 8; }
+    else if (/[0-9]$/.test(w)) b = /[0136781]$/.test(w);
+    var m = { '은': ['은', '는'], '이': ['이', '가'], '을': ['을', '를'], '과': ['과', '와'], '였': ['이었어요', '였어요'], '로': ['으로', '로'], '아': ['아', '야'] }[t];
+    if (t === '로') return w + (b && !rieul ? '으로' : '로');
+    return w + (b ? m[0] : m[1]);
+  }
+  function fill(s, c) {
+    return s.replace(/\{(n|p|i|e|sk|t|g|a|nm|job)(을|이|은|과|였|로|아)?\}/g, function (_, k, js) { var v = c[k]; return js ? j(v, js) : v; });
+  }
+  function pickFor(a, r, k) {
+    var ok = a.filter(function (x) { var m = /^([+-])([a-z,]+)\|/.exec(x); if (!m) return true; var has = m[2].split(',').indexOf(r.cat) >= 0; return m[1] === '+' ? has : !has; });
+    return ok[h(k) % ok.length].replace(/^[+-][a-z,]+\|/, '');
+  }
+  var BY = { S: [], A: [], B: [], C: [] };
+  ROLES.forEach(function (r, i) { r.id = i; BY[r.g].push(r); });
+
+  // ── 여러 번의 전생 ──
+  var SPAN = { '궁궐 지붕 고양이': [13, 19], '국밥집 앞 누렁이': [11, 16], '궁궐 연못 개구리': [6, 10], '새벽 깨우던 마을 수탉': [7, 11], '절 돌담 다람쥐': [6, 9], '맑은 강 수달': [9, 13], '남극 황제펭귄': [15, 21], '대나무숲 판다': [18, 26], '산사 앞 은행나무': [260, 420], '시골집 마당 감나무': [80, 140] };
+  function spanOf(r) { return SPAN[r.t] || r.spn || [38, 87]; }
+  var SURN = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권'];
+  var FAMO = ['어부', '농부', '상인', '목수', '대장장이', '양치기', '빵집', '뱃사람', '방앗간', '재봉사'];
+  var ORD = ['첫째', '둘째', '셋째', '넷째', '막내'];
+  var NICK = ['떡보', '콧노래', '별바라기', '잠꾸러기', '꼼꼼이', '웃음보', '먹보', '재주꾼', '말랑이', '오뚝이', '해바라기', '수다쟁이', '부지런이', '느림보', '새침이', '호기심', '다정이', '장난꾸러기', '똘똘이', '깡다구', '귀염둥이', '멋쟁이', '노래꾼', '꿀벌'];
+  var TMI = {
+    p: ['매운 걸 하나도 못 먹었어요', '잠들기 전에 꼭 별을 셌어요', '왼손잡이였어요', '제일 좋아한 색은 노란색이었어요', '길에서 고양이를 보면 꼭 멈춰 섰어요', '하루 종일 콧노래를 흥얼거렸어요', '아끼는 물건엔 꼭 이름을 새겼어요', '단 걸 몰래 숨겨두고 먹었어요', '해 뜨기 전에 일어나는 새벽형이었어요', '한번 웃음이 터지면 멈추질 못했어요', '꽃 이름을 다 외우고 다녔어요', '물을 조금 무서워했어요', '높은 곳에 올라가 경치 보는 걸 좋아했어요', '편지 쓰는 걸 좋아했어요', '7을 행운의 숫자로 여겼어요', '낮잠은 딱 30분만 잤어요', '예쁜 돌멩이를 모았어요', '주변 사람 생일을 다 기억했어요', '춤은 못 췄지만 늘 췄어요', '첫눈 오는 날엔 꼭 밖에 나갔어요', '새 옷보다 오래 입은 옷을 좋아했어요', '말보다 표정이 먼저 나왔어요', '길을 자주 잃었지만 늘 좋은 곳에 도착했어요', '같은 노래를 백 번 들어도 안 질렸어요', '손이 따뜻하다는 말을 자주 들었어요', '아침밥은 절대 거르지 않았어요'],
+    ani: ['제일 좋아한 자리는 해 드는 창가였어요', '비 오는 날엔 하루 종일 잤어요', '낯선 사람에게도 먼저 다가갔어요', '좋아하는 사람 발소리를 다 구분했어요', '맛있는 냄새가 나면 어디든 나타났어요', '꼭 같은 자리에서만 낮잠을 잤어요'],
+    plant: ['봄마다 동네에서 제일 먼저 싹을 틔웠어요', '가을이면 사람들이 그림을 그리러 왔어요', '새들의 단골 쉼터였어요', '바람이 불면 잎으로 노래를 불렀어요']
+  };
+  // 첫 번째로 열리는 전생과 나머지 전생의 등급 비율 (화면에는 안 보여요)
+  var FIRST = [['S', 10], ['A', 15], ['B', 44], ['C', 31]];
+  var REST = [['S', 3], ['A', 15], ['B', 47], ['C', 35]];
+  var FIRST0 = 10, FIRST1 = 300;
+  var BIGP = 0.25, BIG0 = 200, BIG1 = 900, GAP0 = 20, GAP1 = 200;
+  function roll(tab, k) { var x = h(k) % 100, acc = 0; for (var q of tab) { acc += q[1]; if (x < acc) return q[0]; } return 'C'; }
+
+  function lifeOf(key, r, t, ub) {
+    var k = r.k, lk = key + '|L' + r.id;
+    var c = { n: '', g: '', p: r.p, i: r.i, e: r.e, sk: r.sk, t: r.t, a: r.a, job: r.job, nm: '' };
+    var sn = SURN[h(lk + 'sn') % SURN.length];
+    var pool = k === 'p' ? (r.nk === 'kr' ? (r.g === 'S' || r.g === 'A' ? NAMES.krh : NAMES.kr) : NAMES[r.nk] || NAMES.en) : NAMES[k] || NAMES.ani;
+    var nm = (k === 'p' && r.nk === 'kr' ? sn : '') + pool[h(lk + 'nm') % pool.length];
+    c.nm = nm;
+    var who = k === 'p' ? (r.nk === 'kr' ? sn + '씨' : FAMO[h(lk + 'fo') % FAMO.length]) + ' 집안 ' + ORD[h(lk + 'od') % ORD.length]
+      : k === 'ani' ? '형제 ' + (2 + h(lk + 'sib') % 5) + '마리 중 ' + ORD[h(lk + 'od') % 3] : '씨앗 하나에서 자란 나무';
+    var rnd = rng(h(lk + '|st')), G = GRADE[r.g];
+    var stats = STATS.map(function (l) { return { l: l, v: l === r.pk ? 92 + Math.floor(rnd() * 8) : G.lo + Math.floor(rnd() * (G.hi - G.lo)) }; });
+    var tm = TMI[k], t1 = h(lk + 'tm') % tm.length, t2 = (t1 + 1 + h(lk + 'tm2') % (tm.length - 1)) % tm.length;
+    return {
+      r: r, g: r.g, b: t.b, e: t.e, span: t.e - t.b, nm: nm, who: who, nick: NICK[h(lk + 'nk') % NICK.length], stats: stats,
+      total: Math.round(stats.reduce(function (s, x) { return s + x.v; }, 0) / 6), quote: r.q, tmi: [tm[t1], tm[t2]],
+      letter: function (n) { c.n = n; c.g = given(n); return fill(this.ltpl || LETTER[k][0], c); },
+      lcands: function () {
+        var ok = LETTER[k].filter(function (x) { var m = /^([+-])([a-z,]+)\|/.exec(x); return !m || (m[2].split(',').indexOf(r.cat) >= 0) === (m[1] === '+'); });
+        var tagged = ok.filter(function (x) { return /^[+-]/.test(x); }), plain = ok.filter(function (x) { return !/^[+-]/.test(x); });
+        var st = h(lk + '|lt') % plain.length, rot = plain.slice(st).concat(plain.slice(0, st));
+        return (h(lk + '|lt2') % 2 ? tagged.concat(rot) : rot.concat(tagged)).map(function (x) { return x.replace(/^[+-][a-z,]+\|/, ''); });
+      },
+      life: function (n) {
+        c.n = n; c.g = given(n);
+        var ev = h(lk + '|evc') % 3 && EVC[r.cat] ? EVC[r.cat] : EVENT[k];
+        return [
+          { h: '어린 시절', t: fill(pickFor(BIRTH[k], r, lk + '|b'), c) },
+          { h: '그 시절의 ' + n + '님', t: fill(r.sc, c) },
+          { h: '웃픈 사건', t: fill(pickFor(FUN[k], r, lk + '|fn'), c) },
+          { h: '운명의 날', t: fill(pickFor(ev, r, lk + '|ev'), c) },
+          { h: '곁에 있던 이', t: fill(pickFor(MATE[k], r, lk + '|m'), c) },
+          { h: '훗날', t: fill(pickFor(LATER[k], r, lk + '|l'), c) }
+        ];
+      }
+    };
+  }
+  function given(n) { n = String(n).trim(); return /^[가-힣]{3}$/.test(n) ? n.slice(1) : n; }
+  function yr(y) { return y < 1 ? '기원전 ' + (1 - y) + '년' : y + '년'; }
+
+  function person(name, birth) {
+    var n = String(name).trim(), key = norm(n) + '|' + birth, ub = +String(birth).slice(0, 4) || 2000;
+    var rnd = rng(h(key + '|chain'));
+    var T = 3 + h(key + '|N') % 6, M = h(key + '|M') % T;
+    var gs = [];
+    for (var i = 0; i < T; i++) gs.push(i === M ? roll(FIRST, key + '|gM') : roll(REST, key + '|g' + i));
+    // A급 이상이 하나도 없으면 아직 안 열린 생 하나를 A급으로 올려요
+    if (!gs.some(function (g) { return g === 'S' || g === 'A'; })) {
+      var up = (M + 1 + h(key + '|up') % (T - 1)) % T; gs[up] = 'A';
+    }
+    var used = {}, usedJob = {}, built = [], E = ub - (FIRST0 + Math.floor(rnd() * FIRST1));
+    for (var ix = T - 1; ix >= 0; ix--) {
+      if (ix < T - 1) E -= rnd() < BIGP ? BIG0 + Math.floor(rnd() * BIG1) : GAP0 + Math.floor(rnd() * GAP1);
+      var g = gs[ix], got = null;
+      var wantKr = h(key + '|kr' + ix) % 100 < 70, wantNh = g !== 'S' && h(key + '|nh' + ix) % 100 < 13;
+      for (var tries = 0; tries < 80 && !got; tries++) {
+        for (var lv = 0; lv < 3 && !got; lv++) {
+          var cand = BY[g].filter(function (r) {
+            var sp = spanOf(r);
+            if (used[r.id] || usedJob[r.job] || r.y0 > E - sp[0] || r.y1 < E - sp[1] - 30) return false;
+            if (lv < 1 && (r.k !== 'p') !== wantNh) return false;
+            if (lv < 2 && (r.z === 'kr') !== wantKr) return false;
+            return true;
+          });
+          if (cand.length) got = cand[Math.floor(rnd() * cand.length)];
+        }
+        if (!got) E -= 35;
+        if (E < -2600) break;
+      }
+      if (!got) break;
+      used[got.id] = 1; usedJob[got.job] = 1;
+      var sp = spanOf(got), span = sp[0] + Math.floor(rnd() * (sp[1] - sp[0] + 1)), b = E - span;
+      if (b > got.y1) b = got.y1;
+      if (b < got.y0) b = got.y0;
+      var e = Math.min(E, b + span);
+      built.push({ r: got, b: b, e: e, ix: ix });
+      E = b;
+    }
+    var chain = built.reverse();
+    if (chain.length && !chain.some(function (x) { return x.r.g === 'S' || x.r.g === 'A'; })) {
+      var Mi = Math.min(M, chain.length - 1);
+      for (var ci = chain.length - 1; ci >= 0; ci--) {
+        if (ci === Mi && chain.length > 1) continue;
+        var cx = chain[ci], alt = BY.A.filter(function (r) { return !used[r.id] && !usedJob[r.job] && r.k === cx.r.k && r.y0 <= cx.b && r.y1 >= cx.b - 30; });
+        if (alt.length) { cx.r = alt[h(key + '|alt') % alt.length]; used[cx.r.id] = 1; break; }
+      }
+    }
+    if (chain.length !== T) M = Math.max(0, M - (T - chain.length));
+    var lused = {};
+    var lives = chain.map(function (x, i) {
+      var l = lifeOf(key, x.r, x, ub), cs = l.lcands();
+      l.ltpl = cs.filter(function (t) { return !lused[t]; })[0] || cs[0]; lused[l.ltpl] = 1; return l;
+    });
+    var p = lives[M], main = p.r;
+    var tr2 = TRACE;
+    var traces = [fill(main.tr, { n: n }) + '. ' + (main.k === 'p' ? j(main.job, '로') + ' 살았던' : main.job + '였던') + ' 생에서 남은 버릇이래요', tr2[h(key + '|t1') % tr2.length]];
+    var t3 = tr2.filter(function (x) { return x !== traces[1]; }); traces.push(t3[h(key + '|t2') % t3.length]);
+    var others = ROLES.filter(function (x) { return x.job !== main.job && x.k === 'p'; });
+    var match = others[h(key + '|match') % others.length];
+    var rival = others.filter(function (x) { return x.job !== match.job; })[h(key + '|rival') % (others.length - 1)];
+    var yrs = lives.reduce(function (s, l) { return s + l.span; }, 0);
+    return { n: n, key: key, g: main.g, gname: GRADE[main.g].name, r: main, idx: main.id, lives: lives, M: M, N: lives.length, main: p,
+      life: p.life(n), stats: p.stats, total: p.total, quote: main.q, traces: traces, match: match, rival: rival, years: yrs,
+      animals: lives.filter(function (l) { return l.r.k !== 'p'; }).length,
+      summary: n + '님은 ' + main.e + '의 ' + j(main.t, '였') };
+  }
+  var CG = [
+    { g: 'S', name: '천생연분', w: 15, lo: 95, hi: 100 },
+    { g: 'A', name: '찰떡궁합', w: 35, lo: 85, hi: 95 },
+    { g: 'B', name: '티키타카', w: 35, lo: 73, hi: 85 },
+    { g: 'C', name: '앙숙 같은 단짝', w: 15, lo: 61, hi: 73 }
+  ];
+  var MSG = {
+    S: ['몇 번을 다시 태어나도 결국 서로를 찾아내는 사이예요. 이번 생에선 놓치지 마세요.', '전생에 다 하지 못한 이야기가 아직 한가득이에요. 이번 생은 그 이야기를 마저 쓰는 시간이래요.', '둘이 처음 만났을 때 이상하게 반가웠다면, 그건 기분 탓이 아니었어요. 아주 오래 기다린 만남이거든요.'],
+    A: ['말하지 않아도 통하는 순간이 자주 올 거예요. 전생부터 맞춰 온 마음이거든요.', '서로의 빈칸을 자연스럽게 채워주는 사이예요. 같이 있으면 뭐든 반은 쉬워져요.', '함께 웃는 날이 많은 인연이에요. 웃음 코드부터 전생에 맞춰 놨대요.'],
+    B: ['티격태격하면서도 하루만 안 보면 허전한 사이예요. 그게 바로 둘의 케미예요.', '서로 다른 점이 많아서 오히려 재밌는 조합이에요. 대화가 끊길 일이 없어요.', '가끔 투닥거려도 금방 웃게 되는 사이예요. 전생에도 딱 그랬대요.'],
+    C: ['전생에도 서로 지기 싫어했던 사이예요. 그래서인지 둘이 붙으면 늘 재밌는 일이 생겨요.', '앙숙처럼 보여도 힘들 땐 제일 먼저 달려오는 사이예요. 겉으론 무심해도 속은 따뜻한 인연이에요.', '말싸움은 매번 무승부지만, 끝나면 같이 밥 먹으러 가는 사이예요.']
+  };
+
+  function couple(p1, p2, pick) {
+    var ks = [p1.key, p2.key].sort(), pair = ks.join('&');
+    var A = p1.key === ks[0] ? p1 : p2, B = A === p1 ? p2 : p1;
+    // 두 사람의 모든 전생을 맞대어, 같은 시대 같은 지역에서 진짜 만났던 생을 찾아요
+    var best = null, same = 0, realN = 0, all = [];
+    A.lives.forEach(function (la, i) {
+      B.lives.forEach(function (lb, k) {
+        var ov = Math.min(la.e, lb.e) - Math.max(la.b, lb.b);
+        var aov = Math.min(la.e, lb.e) - Math.max(la.b + (la.r.k === 'p' ? 12 : 0), lb.b + (lb.r.k === 'p' ? 12 : 0));
+        var real = la.r.rg === lb.r.rg && aov >= 8;
+        if (real) realN++;
+        if (ov > 0) same++;
+        var sc = real ? 300000 + (la.r.k === 'p' && lb.r.k === 'p' ? 20000 : 10000) + Math.min(aov, 60) * 10 - (la.r.job === lb.r.job ? 5000 : 0) - (la.r.k === 'p' && lb.r.k === 'p' ? Math.max(0, Math.abs(la.b - lb.b) - 10) * 400 : 0)
+          : ov > 0 ? 100000 + ov : -Math.abs(Math.max(la.b, lb.b) - Math.min(la.e, lb.e));
+        sc = sc * 8 + h(pair + '|' + i + '|' + k) % 8;
+        var cand = { sc: sc, i: i, k: k, ov: ov, real: real, zone: real };
+        all.push(cand);
+        if (!best || sc > best.sc) best = cand;
+      });
+    });
+    all.sort(function (x, y) { return y.sc - x.sc; });
+    var main = best, alts = all.filter(function (x) { return x.real && x !== main; }).map(function (x) { return { i: x.i, k: x.k }; });
+    var alt = false;
+    if (pick && main.real) {
+      var pk = all.filter(function (x) { return x.real && x.i === pick.i && x.k === pick.k; })[0];
+      if (pk && pk !== main) { best = { sc: pk.sc, i: pk.i, k: pk.k, ov: pk.ov, real: true, zone: true }; alt = true; }
+    }
+    if (!best.real && best.ov <= 0) { best.i = A.M; best.k = B.M; }
+    var la = A.lives[best.i], lb = B.lives[best.k];
+    function side(P, L) { return { rg: L.r.rg, n: P.n, t: L.r.t, p: L.r.p, i: L.r.i, ac: L.r.a, k: L.r.k, f: L.r.f, b: L.b, e: L.e, era: L.r.e, job: L.r.job, cat: L.r.cat, city: L.r.city }; }
+    var a = side(A, la), b = side(B, lb), when = '', mode, rel = '', st = [], names = [];
+    var x = h(pair + '|cg') % 100, acc = 0, cg = CG[3];
+    for (var q of CG) { acc += q.w; if (x < acc) { cg = q; break; } }
+    var lk = alt ? '|' + best.i + '.' + best.k : '';
+    var hp = function (k, n) { return h(pair + lk + '|' + k) % n; };
+    var I = function (s) { return j(s, '이'); }, U = function (s) { return j(s, '은'); }, L2 = function (s) { return j(s, '을'); }, G = function (s) { return j(s, '과'); };
+    if (best.real) {
+      var lo = Math.max(a.b + (a.k === 'p' ? 12 : 0), b.b + (b.k === 'p' ? 12 : 0)), hi = Math.min(a.e, b.e), lo2 = Math.max(a.b + (a.k === 'p' ? 18 : 0), b.b + (b.k === 'p' ? 18 : 0));
+      var Y = (lo2 < hi ? lo2 + hp('y', Math.max(1, hi - lo2)) : lo + hp('y', Math.max(1, hi - lo)));
+      var ageA = Y - a.b, ageB = Y - b.b;
+      when = yr(Y);
+      var W = function (s, age) { return (s.k === 'p' ? age + '살 ' : '') + s.job + ' ' + s.n; };
+      var hdr = when + ', ' + G(W(a, ageA)) + ' ' + U(W(b, ageB));
+      var nhA = a.k !== 'p', nhB = b.k !== 'p';
+      if (nhA && nhB && best.zone) {
+        mode = 'pet';
+        if (a.k === 'plant' && b.k === 'plant') {
+          rel = '뿌리가 얽힌 이웃 나무'; names = ['땅속에서 손잡은 나무들'];
+          st = [hdr + ' 같은 언덕에 나란히 선 나무였어요. 처음 몇십 년은 서로 햇빛을 더 받겠다고 가지를 뻗으며 신경전을 벌였대요.',
+            '그런데 큰 가뭄이 든 해, 땅속에서 뿌리가 서로 얽혀 있다는 걸 알게 됐어요. 한쪽이 목마르면 다른 쪽이 물을 나눠 줬죠.',
+            '그렇게 둘은 땅속에서 손을 잡은 사이가 됐어요.',
+            '이번 생에 둘이 붙어 있으면 이상하게 마음이 놓이는 건, 그때 나눈 물 한 모금 때문이래요.'];
+        } else if (a.k === 'plant' || b.k === 'plant') {
+          var Pl = a.k === 'plant' ? a : b, An = Pl === a ? b : a;
+          rel = '그늘을 내준 나무와 단골 낮잠꾼'; names = ['그늘 아래 낮잠 단짝'];
+          st = [hdr + ' 같은 동네에 있었어요. ' + U(An.n) + ' 더운 날마다 ' + Pl.n + '의 그늘을 찾아와 낮잠을 잤어요.',
+            U(Pl.n) + ' ' + I(An.n) + ' 깰까 봐 바람이 불어도 잎을 살살 흔들었대요. 한번은 갑자기 쏟아진 소나기를 가지로 막아 주기도 했죠.',
+            '그렇게 둘은 ' + j(rel, '이') + ' 됐어요.',
+            '이번 생에 ' + I(An.n) + ' ' + Pl.n + ' 옆에서 유난히 잠이 잘 온다면, 그때부터 이어진 버릇이래요.'];
+        } else {
+          rel = '햇볕 자리를 나눈 단짝'; names = ['햇볕 자리 신경전'];
+          st = [hdr + ' 같은 동네에 살았어요. 처음엔 햇볕 제일 좋은 자리를 두고 매일 신경전을 벌였어요.',
+            '그러다 유난히 추운 겨울밤, 둘은 결국 그 자리에 꼭 붙어 앉아 서로를 데웠대요. 그날 이후 신경전은 끝났어요.',
+            '그렇게 둘은 ' + j(rel, '이') + ' 됐어요.',
+            '이번 생에 둘이 붙어 있으면 이상하게 따뜻한 건, 그 겨울밤의 온기 때문이래요.'];
+        }
+      } else if (nhA !== nhB && best.zone) {
+        mode = 'pet';
+        var P = nhA ? a : b, H = P === a ? b : a, hAge = P === a ? ageB : ageA;
+        var planted = P.k === 'plant' && H.b + 15 <= P.b && P.b <= H.b + 45 && P.b <= H.e - 15;
+        var tt = P.k === 'plant' ? (planted && hp('tree', 2) === 0 ? 2 : hp('tree2', 2)) : -1;
+        if (tt === 2) {
+          var pAge = P.b - H.b;
+          rel = '그 나무를 심은 사람'; names = ['손바닥만 한 묘목의 약속', '나무와 함께 늙어 간 사람'];
+          st = [yr(P.b) + ', ' + pAge + '살 ' + H.job + ' ' + U(H.n) + ' ' + P.p + '에 손바닥만 한 ' + P.job + ' 묘목 하나를 심었어요. 그 묘목이 바로 ' + j(P.n, '였') + '.',
+            '가뭄이 든 여름, ' + U(H.n) + ' 자기 마실 물을 아껴서 묘목에 부어 줬어요. 동네 사람들은 웃었지만, 묘목은 그해를 버티고 처음으로 새잎을 틔웠대요.',
+            '그렇게 ' + U(H.n) + ' ' + P.n + '에게 그 나무를 심은 사람, 평생 물을 주고 말을 걸어 준 단 한 사람이 됐어요.',
+            I(H.n) + ' 나이가 들어 걸음이 느려졌을 때, ' + U(P.n) + ' 어느새 그늘을 넉넉히 드리울 만큼 자라 있었대요. 이번 생엔 ' + I(P.n) + ' 사람으로 태어나 그 그늘을 돌려주러 왔대요.'];
+        } else if (tt === 1) {
+          rel = '나무에 소원을 빌던 사람'; names = ['매년 같은 소원', '가지에 묶은 쪽지'];
+          st = [when + ', ' + hAge + '살 ' + H.job + ' ' + U(H.n) + ' ' + P.p + '의 ' + P.job + ' 앞에서 처음 소원을 빌었어요. 그 ' + I(P.job) + ' 바로 ' + j(P.n, '였') + '.',
+            '그 뒤로 ' + U(H.n) + ' 해마다 같은 날 찾아와 가지에 쪽지를 묶었어요. 쪽지 속 소원은 매년 조금씩 바뀌었는데, 이상하게 하나씩 이뤄졌대요.',
+            P.n + '에게 ' + U(H.n) + ' 해마다 찾아와 소원을 빌던 사람이었고, ' + H.n + '에게 ' + U(P.n) + ' 제일 믿는 비밀 친구였어요.',
+            '마지막 해에 묶은 쪽지에는 고마웠다는 한 줄만 적혀 있었대요. 이번 생에 ' + I(H.n) + ' 소원을 말하면 ' + I(P.n) + ' 괜히 들어주고 싶은 건 그때부터래요.'];
+        } else if (P.k === 'plant') {
+          rel = '그 나무 아래서 쉬던 나그네'; names = ['나무에게만 털어놓은 고민', '바람으로 대답한 나무'];
+          st = [when + ', ' + hAge + '살 ' + H.job + ' ' + U(H.n) + ' 힘든 날마다 ' + P.p + '의 ' + P.job + ' 아래에서 쉬어 갔어요. 그 ' + I(P.job) + ' 바로 ' + j(P.n, '였') + '.',
+            U(H.n) + ' 아무에게도 못 한 고민을 그 나무에게만 털어놨어요. 대답은 없었지만 바람이 불 때마다 잎이 흔들려서, 꼭 고개를 끄덕여 주는 것 같았대요.',
+            P.n + '에게 ' + U(H.n) + ' 그 나무 아래서 쉬던 단골 나그네였고, ' + H.n + '에게 ' + U(P.n) + ' 하나뿐인 고민 상담소였어요.',
+            I(H.n) + ' 마지막으로 찾아온 봄, 그해 잎이 유난히 오래 푸르렀대요. 이번 생에 ' + I(P.n) + ' 고민을 잘 들어주는 건 그때부터예요.'];
+        } else if (/잉어|거북이|개구리|수달/.test(P.job)) {
+          rel = '매일 강가에 오던 사람'; names = ['물 위로 올라온 인사', '강가의 단골'];
+          st = [when + ', ' + hAge + '살 ' + H.job + ' ' + U(H.n) + ' ' + P.p + '에 사는 ' + P.job + ' ' + L2(P.n) + ' 처음 만났어요. 강가에 앉아 밥알을 조금 던져 준 게 시작이었죠.',
+            '그날부터 ' + U(P.n) + ' ' + H.n + '의 그림자만 비쳐도 물 위로 올라와 인사를 했어요. ' + U(H.n) + ' 속상한 날이면 강가에 앉아 ' + P.n + '에게 하루 이야기를 털어놨대요.',
+            P.n + '에게 ' + U(H.n) + ' ' + rel + ', ' + H.n + '에게 ' + U(P.n) + ' 말없이 들어주는 친구가 됐어요.',
+            I(H.n) + ' 강가에 못 나온 날이면 ' + I(P.n) + ' 하루 종일 그 자리를 맴돌았대요. 이번 생엔 ' + I(P.n) + ' 사람으로 태어나 그때 못 한 말을 하러 왔대요.'];
+        } else if (/호랑이|학|부엉이|펭귄|판다/.test(P.job)) {
+          rel = '멀리서 서로를 지켜본 사이'; names = ['동시에 뒷걸음질 친 사이', '바위 위의 선물'];
+          var gift = /호랑이/.test(P.job) ? '곶감 하나' : '곡식 한 줌';
+          st = [when + ', ' + hAge + '살 ' + H.job + ' ' + U(H.n) + ' ' + P.p + '에서 ' + P.job + ' ' + G(P.n) + ' 눈이 마주쳤어요. 둘 다 너무 놀라서 동시에 뒷걸음질을 쳤대요.',
+            '그 뒤로 ' + U(H.n) + ' 그 길을 지날 때마다 ' + gift + '를 바위 위에 두고 갔어요. 다음 날이면 늘 사라져 있었죠.',
+            '둘은 끝내 가까이 다가가진 못했지만, 그렇게 ' + j(rel, '이') + ' 됐어요.',
+            I(H.n) + ' 먼 길을 떠나는 날이면 멀리서 ' + I(P.n) + ' 지켜보고 있었대요. 이번 생엔 가까이서 지켜보려고 다시 만났대요.'];
+        } else {
+          rel = '나를 매일 챙겨 준 사람'; names = ['발소리를 기다린 사이', '처마 밑 자리 주인'];
+          st = [when + ', ' + hAge + '살 ' + H.job + ' ' + U(H.n) + ' ' + P.p + '에 사는 ' + P.job + ' ' + L2(P.n) + ' 처음 만났어요. 먹다 남은 걸 조금 나눠 준 게 시작이었죠.',
+            '그날부터 ' + U(P.n) + ' ' + H.n + ' 발소리만 들리면 제일 먼저 달려 나왔어요. ' + U(H.n) + ' 바쁜 날에도 ' + P.n + ' 몫은 꼭 따로 챙겨 뒀대요.',
+            P.n + '에게 ' + U(H.n) + ' 매일 밥을 챙겨 준 사람, ' + H.n + '에게 ' + U(P.n) + ' 하루의 낙이 됐어요.',
+            '비 오는 날이면 ' + U(H.n) + ' 처마 밑에 ' + P.n + '의 자리를 만들어 줬고, ' + U(P.n) + ' 그 자리를 끝까지 지켰대요. 이번 생엔 ' + I(P.n) + ' 사람으로 태어나 그 마음을 갚으러 왔대요.'];
+        }
+      } else if (!nhA && !nhB) {
+        var O = ageA >= ageB ? a : b, Yg = O === a ? b : a, oAge = Math.max(ageA, ageB), yAge = Math.min(ageA, ageB), gap = oAge - yAge;
+        var sameCity = a.city === b.city, host = hp('host', 2) ? a : b, vis = host === a ? b : a;
+        var why = vis.cat === 'travel' ? vis.job + ' 일로' : vis.cat === 'trade' ? '장사를 하러' : '볼일이 있어';
+        var where = sameCity ? ' 같은 동네에 살았어요.' : ' ' + host.n + '의 ' + host.p + '에서 처음 만났어요. ' + I(vis.n) + ' ' + why + ' 그곳에 들른 날이었죠.';
+        if (yAge < 5) {
+          mode = 'kid'; rel = '핏줄 같은 이웃'; names = ['아기 때 안아 준 사이'];
+          st = [when + ', ' + oAge + '살 ' + O.job + ' ' + U(O.n) + ' 이웃집 갓난아기 ' + L2(Yg.n) + ' 처음 안아 줬어요. 누가 달래도 울음을 안 그치던 아기가 ' + O.n + ' 품에서만 거짓말처럼 새근새근 잠들었대요.',
+            '걸음마를 떼자마자 ' + U(Yg.n) + ' ' + L2(O.n) + ' 졸졸 따라다녔어요. ' + U(O.n) + ' 귀찮다면서도 ' + Yg.n + ' 몫의 간식을 늘 품에 넣고 다녔대요.',
+            '그렇게 둘은 피는 안 섞였어도 ' + j(rel, '이') + ' 됐어요.',
+            I(Yg.n) + ' 다 자란 뒤에도 ' + U(O.n) + ' 여전히 아기 대하듯 했대요. 이번 생엔 ' + I(Yg.n) + ' 그 다정함을 돌려줄 차례래요.'];
+        } else if (gap >= 18 || yAge < 14) {
+          mode = yAge < 14 ? 'kid' : 'gap';
+          var t3 = yAge < 30 ? ['스승과 제자', '은인', '나이를 뛰어넘은 친구'][hp('gap', 3)] : ['은인', '나이를 뛰어넘은 친구'][hp('gap', 2)];
+          rel = t3;
+          var who0 = when + ', ' + oAge + '살 ' + O.job + ' ' + G(O.n) + ' ' + yAge + '살 ' + (yAge < 14 ? '꼬마 ' : Yg.job + ' ') + U(Yg.n);
+          if (t3 === '스승과 제자') {
+            names = ['네 번 졸라서 생긴 스승', '쥐여 준 물건 하나로 시작된 사제'];
+            st = [who0 + ' ' + O.p + ' 앞에서 처음 만났어요. ' + U(Yg.n) + ' ' + O.ac + ' ' + O.n + '의 모습에 반해 그 자리에 한참 서 있었대요.',
+              '그날부터 매일 찾아와 가르쳐 달라고 졸랐어요. 세 번을 거절당하고 네 번째 날, ' + I(O.n) + ' 말없이 ' + L2(O.i) + ' 쥐여 줬죠.',
+              '그렇게 둘은 ' + gap + '살 차이 나는 스승과 제자가 됐어요.',
+              U(Yg.n) + ' 훗날 스승과 다른 길을 갔지만, 무슨 일을 하든 스승에게 배운 대로 끝까지 해냈대요. 이번 생에 다시 만난 건 그때 못 한 고맙다는 말을 하려고래요.'];
+          } else if (t3 === '은인') {
+            names = ['비 오는 날의 은인', '밥 한 그릇으로 맺은 인연'];
+            st = [who0 + ' 비 오는 날 처음 만났어요. ' + U(Yg.n) + ' 갈 곳 없이 ' + O.p + ' 처마 밑에서 비를 피하고 있었어요.',
+              U(O.n) + ' 아무것도 묻지 않고 따뜻한 밥 한 그릇과 방 한 칸을 내줬어요. ' + U(Yg.n) + ' 그해 겨울을 ' + O.n + ' 덕분에 났대요.',
+              '그렇게 ' + U(O.n) + ' ' + Yg.n + '의 평생 은인이 됐어요.',
+              U(Yg.n) + ' 평생 그 은혜를 갚으려 했는데, 갚을 만하면 ' + I(O.n) + ' 또 뭔가를 챙겨 줘서 끝내 다 못 갚았대요. 이번 생에 다시 만난 건 그 빚을 마저 갚으려고래요.'];
+          } else {
+            names = ['같은 노래를 부른 친구', '나이를 잊은 친구'];
+            st = [who0 + ' ' + O.p + '에서 처음 만났어요. ' + I(O.n) + ' 흥얼거리던 노래를 ' + I(Yg.n) + ' 따라 부른 게 시작이었죠.',
+              '알고 보니 둘은 좋아하는 노래도, 싫어하는 음식도, 웃음이 터지는 지점까지 똑같았어요. ' + gap + '살 차이가 무색할 만큼요.',
+              '그렇게 둘은 ' + j(rel, '이') + ' 됐어요.',
+              U(Yg.n) + ' ' + O.n + '에게 받은 ' + L2(O.i) + ' 평생 간직했대요. 이번 생엔 먼저 떠나는 일 없이 오래 같이 웃자고 다시 만났대요.'];
+          }
+        } else if (!best.zone) {
+          mode = 'far';
+          var adult = ageA >= 17 && ageB >= 17;
+          rel = adult && (cg.g === 'S' || (cg.g === 'A' && hp('far', 2))) ? '이루지 못한 첫사랑' : '편지로 이어진 평생 친구';
+          var p1 = hdr + ' ' + host.p + '에서 처음 만났어요. ' + I(vis.n) + ' ' + (vis.cat === 'travel' ? vis.job + ' 일로' : vis.cat === 'trade' ? '장사를 하러' : '평생 처음 먼 여행을 떠나') + ' 바다 건너온 날이었죠.';
+          var p2 = '말이 서툴러 헤매던 ' + L2(vis.n) + ' ' + I(host.n) + ' 사흘 동안 데리고 다니며 도와줬어요. 사흘째 밤, 둘은 말이 잘 안 통하는데도 같이 웃고 있었대요.';
+          if (rel === '이루지 못한 첫사랑') {
+            names = ['사흘 동안의 첫사랑', '돌아오지 못한 약속'];
+            st = [p1, p2, '떠나는 날 ' + U(vis.n) + ' 꼭 다시 오겠다고 했지만, 바닷길이 막혀 끝내 돌아오지 못했어요. 둘은 서로에게 ' + j(rel, '이') + ' 됐어요.',
+              U(host.n) + ' 평생 ' + I(vis.n) + ' 떠난 바다 쪽을 보며 저녁을 맞았대요. 이번 생에 처음 눈이 마주쳤을 때 이상하게 반가웠다면, 그 기다림 때문이래요.'];
+          } else {
+            names = ['백 통의 편지', '바다 건너 펜팔'];
+            st = [p1, p2, '떠난 뒤에도 둘은 평생 편지를 주고받았어요. 바다를 건너 오간 편지가 백 통이 넘었대요. 그렇게 둘은 ' + j(rel, '이') + ' 됐어요.',
+              '마지막 편지에는 다음 생엔 가까이 살자고 적혀 있었대요. 그 소원이 이번 생에 이뤄진 거래요.'];
+          }
+        } else {
+          var sameJob = a.job === b.job;
+          mode = sameJob ? 'same' : 'near';
+          var adult2 = ageA >= 17 && ageB >= 17;
+          if (sameJob) rel = cg.g === 'C' ? '앙숙 같은 단짝' : '라이벌에서 평생 친구';
+          else if (cg.g === 'S') rel = adult2 ? '연인' : '평생 친구';
+          else if (cg.g === 'A') rel = adult2 && hp('near', 2) ? '연인' : '평생 친구';
+          else if (cg.g === 'B') rel = hp('near', 2) || !/trade|food|craft|art/.test(a.cat) || !/trade|food|craft|art/.test(b.cat) ? '평생 친구' : '라이벌에서 평생 친구';
+          else rel = '앙숙 같은 단짝';
+          var H2 = host, V2 = vis;
+          if (rel === '연인') {
+            names = ['핑계 대고 찾아온 사이', '놓고 간 물건으로 시작된 사랑'];
+            st = [hdr + where + ' ' + (sameCity ? U(V2.n) + ' ' + H2.p + ' 앞을 지나다 ' : '그날 ' + U(V2.n) + ' ') + H2.ac + ' ' + H2.n + '의 모습에 그만 걸음을 멈췄대요.',
+              '그날 이후 ' + U(V2.n) + ' 별 볼일도 없으면서 매일 ' + H2.p + '에 들렀어요. ' + I(H2.n) + ' 그 핑계를 눈치챈 건 석 달 뒤, ' + I(V2.n) + ' ' + L2(V2.i) + ' 일부러 놓고 간 날이었어요.',
+              I(H2.n) + ' 그걸 돌려주러 찾아간 날, 둘은 처음으로 해가 질 때까지 이야기를 나눴어요. 그렇게 둘은 연인이 됐어요.',
+              ['둘은 오래 함께했지만, ' + U(H2.n) + ' 마지막까지 ' + V2.n + '에게 고맙다는 말을 다 하지 못했대요. 이번 생에 다시 만난 건 그 말을 마저 하려고래요.',
+                '그런데 ' + V2.n + '의 집안이 먼 곳으로 떠나게 되면서, 둘은 다음 생에 꼭 다시 만나자는 약속만 남겼어요. 이번 생의 만남은 그 약속이 지켜진 거래요.'][hp('end', 2)]];
+          } else if (rel === '평생 친구') {
+            names = ['밤새 같이 수습해 준 사이', '평생 저녁을 같이 보낸 친구'];
+            st = [hdr + where + ' 처음엔 오다가다 인사만 하던 사이였어요.',
+              '그러다 ' + I(H2.n) + ' ' + H2.job + ' 일을 크게 망칠 뻔한 날이 있었어요. 그때 밤새 옆에서 같이 수습해 준 사람이 ' + j(V2.n, '였') + '.',
+              '그날부터 둘은 평생 친구가 됐어요. 기쁜 일도 속상한 일도 제일 먼저 알리는 사이였죠.',
+              ['나이가 들어서도 둘은 저녁마다 나란히 앉아 그날 이야기를 나눴대요. 이번 생에 처음 만났는데도 편했던 건 그 저녁들 때문이래요.',
+                '먼저 떠나는 쪽이 남긴 마지막 말은 다음 생에도 친구 하자였대요. 그래서 이번 생에 또 만난 거래요.'][hp('end', 2)]];
+          } else if (rel === '라이벌에서 평생 친구') {
+            names = sameJob ? ['늦잠이 만든 우정', '같은 일 하는 라이벌'] : ['늦잠이 만든 우정', '명당자리 라이벌'];
+            st = [hdr + where + ' ' + (sameJob ? '둘 다 ' + j(a.job, '였') + '. 같은 일을 하다 보니 누가 더 잘하나 늘 신경을 곤두세웠대요.' : '장터 명당자리를 두고 매일 아침 누가 먼저 나오나 겨루면서 알게 됐어요.'),
+              '그런데 중요한 날 ' + I(H2.n) + ' 늦잠을 자서 자리를 비우자, ' + I(V2.n) + ' 투덜거리면서도 ' + H2.n + '의 몫까지 하루 종일 대신 해 줬어요.',
+              '그날 이후 둘은 라이벌이자 서로를 제일 믿는 친구가 됐어요.',
+              '둘은 평생 겨뤘지만 승부는 끝내 무승부였대요. 이번 생에 다시 만난 건 그 승부를 마저 내려고래요.'];
+          } else {
+            names = ['발 밟고 시작된 앙숙', '헛소문에 들킨 진심'];
+            st = [hdr + where + ' 첫 만남은 최악이었어요. 서로의 발을 밟고, 사과하려다 또 밟는 바람에 결국 말다툼으로 끝났거든요.',
+              '그 뒤로도 만나기만 하면 투닥거렸어요. 그런데 ' + I(H2.n) + ' 동네를 떠난다는 헛소문이 돌던 날, 제일 먼저 달려온 사람이 ' + j(V2.n, '였') + '.',
+              '그날 들킨 마음 때문에, 둘은 겉으로는 앙숙이고 속으로는 둘도 없는 단짝이 됐어요.',
+              '마지막까지 투닥거렸지만, ' + H2.n + '의 방에는 ' + I(V2.n) + ' 준 ' + I(V2.i) + ' 제일 잘 보이는 자리에 놓여 있었대요. 이번 생에도 투닥거리는 건 그때부터 이어진 거래요.'];
+          }
+        }
+      } else {
+        best.ov = -1;
+      }
+    }
+    if (!best.real && best.ov > 0) {
+      mode = 'apart'; rel = '같은 시대를 산 사이'; names = ['같은 시대, 다른 하늘'];
+      var Ya = Math.max(a.b, b.b) + Math.floor(best.ov / 2);
+      when = yr(Ya);
+      st = [when + ', ' + U(a.n) + ' ' + a.city + '에서 ' + (a.k === 'p' ? j(a.job, '로') + ' 살고' : a.job + '로 지내고') + ' 있었고, ' + U(b.n) + ' ' + b.city + '에서 ' + (b.k === 'p' ? j(b.job, '로') + ' 살고' : b.job + '로 지내고') + ' 있었어요.',
+        a.rg === b.rg ? '같은 시대 같은 땅에 살았지만, 함께 있던 시간이 너무 짧아서 서로를 알아볼 새가 없었어요.' : '같은 해, 같은 하늘 아래였지만 너무 멀리 떨어져 있어서 서로를 만나지는 못했어요.',
+        '그래서 이번 생에 만나 쌓는 시간이 둘의 첫 번째 진짜 이야기예요. 다음 생에서 볼 수 있는 전생의 이야기가 지금 만들어지고 있어요.'];
+    } else if (!best.real) {
+      mode = 'next'; rel = '이번 생에 처음 만난 사이'; names = ['다음 생에 볼 전생 이야기'];
+      when = '';
+      st = ['둘의 전생을 하나하나 다 맞대 봤는데, 같은 시대에 같은 곳에서 산 적은 한 번도 없었어요.',
+        '그러니까 지금 둘이 함께 웃고 다투고 밥 먹는 시간이, 다음 생에서 꺼내 볼 전생 이야기가 되는 거예요.',
+        '다음 생에서 볼 수 있는 전생의 이야기가 지금 만들어지고 있어요.'];
+    }
+    var name = names[hp('nm', names.length)];
+    var score = cg.lo + h(pair + '|sc') % (cg.hi - cg.lo);
+    var rnd = rng(h(pair + '|chem'));
+    var chem = ['설렘', '티키타카', '의리'].map(function (l) { return { l: l, v: Math.min(99, cg.lo - 15 + Math.floor(rnd() * 40)) }; });
+    var jb = {}; B.lives.forEach(function (l) { jb[l.r.job] = 1; });
+    var twins = []; A.lives.forEach(function (l) { if (jb[l.r.job] && twins.indexOf(l.r.job) < 0) twins.push(l.r.job); });
+    return { alt: alt, alts: alts, twins: twins, A: A, B: B, la: la, lb: lb, ia: best.i, ib: best.k, mode: mode, when: when, same: same, real: best.real, more: Math.max(0, realN - 1),
+      name: name, rel: rel, story: st, cg: cg, score: score, chem: chem,
+      mission: MISSION[h(pair + '|mis') % MISSION.length] };
+  }
+
+  // ── 단톡방: 여러 명의 전생을 한꺼번에 맞대요 ──
+  var SPOT = {
+    kr: [['같은 서당 동기', '같은 서당에 다녔어요. 훈장님 몰래 돌려 쓰던 쪽지가 너무 웃겨서 다 같이 웃음이 터졌고, 결국 나란히 벌을 섰대요.'], ['장날 주막 평상 멤버', '장날마다 같은 주막 평상에 모였어요. 처음엔 자리 때문에 다퉜는데, 나중엔 서로 자리를 맡아 주는 사이가 됐대요.'], ['빨래터 수다 모임', '같은 빨래터에서 매일 만났어요. 빨래보다 수다가 길어서 늘 해가 져서야 집에 갔대요.']],
+    as: [['같은 찻집 단골', '같은 찻집 단골이었어요. 늘 같은 자리에 앉다 보니 결국 한 상에 모여 앉게 됐대요.'], ['같은 장터 이웃 가게', '같은 장터에 나란히 가게를 냈어요. 손님을 서로 몰래 보내 주다가 장터에서 제일 친한 이웃이 됐대요.']],
+    eu: [['광장 축제 같은 무대', '같은 광장 축제에서 한 무대에 섰어요. 리허설 땐 엉망이었는데 본무대에선 기가 막히게 맞아서 앙코르를 세 번 받았대요.'], ['같은 하숙집 식구', '같은 하숙집에 살았어요. 저녁마다 남은 빵을 나눠 먹으며 하루 이야기를 했는데, 그 시간이 다들 제일 좋았대요.']],
+    me: [['같은 대상단 동료', '같은 대상단을 따라 사막을 건넜어요. 모래바람 부는 밤마다 모닥불 앞에서 서로의 고향 노래를 가르쳐 줬대요.']],
+    other: [['같은 마을 단짝들', '같은 마을에 살았어요. 마을 잔치가 열리면 늘 같이 붙어 다녀서, 사람들이 한 묶음으로 불렀대요.']]
+  };
+  function group(ps) {
+    var keys = ps.map(function (p) { return p.key; }).sort().join('&');
+    var pairs = [];
+    for (var a = 0; a < ps.length; a++) for (var b = a + 1; b < ps.length; b++) pairs.push({ i: a, k: b, c: couple(ps[a], ps[b]) });
+    // 한 방 안에서 같은 관계가 몰리지 않게: 둘이 실제로 만난 여러 생 중에서 겹치지 않는 생을 골라 펼쳐요
+    var CAP = 2, cnt = {};
+    var order = pairs.filter(function (pr) { return pr.c.real; }).sort(function (x, y) {
+      return (x.c.alts.length - y.c.alts.length) || (h(keys + '|o|' + x.i + x.k) % 97 - h(keys + '|o|' + y.i + y.k) % 97);
+    });
+    order.forEach(function (pr) {
+      var opts = [pr.c];
+      if ((cnt[pr.c.rel] || 0) >= CAP) {
+        for (var q = 0; q < pr.c.alts.length && q < 6; q++) opts.push(couple(ps[pr.i], ps[pr.k], pr.c.alts[q]));
+      }
+      var pickc = opts[0];
+      for (var o = 0; o < opts.length; o++) if ((cnt[opts[o].rel] || 0) < (cnt[pickc.rel] || 0) || ((cnt[pickc.rel] || 0) >= CAP && (cnt[opts[o].rel] || 0) < CAP)) pickc = opts[o];
+      pr.c = pickc; cnt[pickc.rel] = (cnt[pickc.rel] || 0) + 1;
+    });
+    // 셋 이상이 같은 해, 같은 시대에 살았던 순간을 찾아요
+    var best = null;
+    ps.forEach(function (p) {
+      p.lives.forEach(function (l) {
+        [l.b + 18, Math.round((l.b + l.e) / 2)].forEach(function (Y) {
+          var by = {};
+          ps.forEach(function (q, qi) {
+            q.lives.forEach(function (m, mi) {
+              if (m.b + (m.r.k === 'p' ? 12 : 0) <= Y && Y <= m.e) { var g = m.r.rg + '|' + m.r.e + '|' + m.r.z; (by[g] = by[g] || []).push({ qi: qi, mi: mi }); }
+            });
+          });
+          for (var g in by) {
+            var uniq = {}; by[g].forEach(function (x) { if (!uniq[x.qi]) uniq[x.qi] = x; });
+            var mem = Object.keys(uniq).map(function (k) { return uniq[k]; });
+            var sc = mem.length * 1000 + h(keys + '|' + g + Y) % 997;
+            if (mem.length >= 3 && (!best || sc > best.sc)) best = { sc: sc, Y: Y, g: g, mem: mem };
+          }
+        });
+      });
+    });
+    var bond = null;
+    if (best) {
+      var z = best.g.split('|')[2], era = best.g.split('|')[1], pool = SPOT[z] || SPOT.other, sp = pool[h(keys + '|spot') % pool.length];
+      var names = best.mem.map(function (x) { return ps[x.qi].n; });
+      bond = { name: sp[0], when: yr(best.Y), era: era, mem: best.mem, names: names,
+        tx: yr(best.Y) + ' ' + era + ', ' + names.join(', ') + j(names[names.length - 1], '은').slice(names[names.length - 1].length) + ' ' + sp[1],
+        warm: '그때 누가 먼저 떠났든, 남은 사람들은 같은 자리를 오래 비워 뒀대요. 이번 생에 이 단톡방에 다시 모인 건 그 자리를 채우러 온 거래요.' };
+    }
+    else bond = { name: '다음 생에 꺼내 볼 단톡방', none: true, tx: '모두의 전생을 맞대 봤는데, 한꺼번에 같은 시대 같은 곳에 모인 적은 없었어요. 둘씩은 스친 적이 있어도요.', warm: '그러니까 이 단톡방이 처음이에요. 다음 생에서 볼 수 있는 전생의 이야기가 지금 이 방에서 만들어지고 있어요.' };
+    var sorted = pairs.slice().sort(function (x, y) { return y.c.score - x.c.score; });
+    function top(f) { var b = 0; ps.forEach(function (p, i) { if (f(p) > f(ps[b])) b = i; }); return b; }
+    var rich = top(function (p) { return p.N * 100 + p.years % 100; });
+    var old = top(function (p) { return -p.lives[0].b; });
+    var shine = top(function (p) { return ({ S: 4, A: 3, B: 2, C: 1 })[p.main.g] * 1000 + p.main.total; });
+    var laugh = top(function (p) { return ({ S: 1, A: 2, B: 3, C: 4 })[p.main.g] * 1000 - p.main.total; });
+    var awards = [
+      { t: '전생 부자', i: rich, d: ps[rich].N + '번이나 살아 봄' },
+      { t: '제일 오래된 영혼', i: old, d: yr(ps[old].lives[0].b) + '부터 있었음' },
+      { t: '반짝이 담당', i: shine, d: ps[shine].main.r.job },
+      { t: '웃음 담당', i: laugh, d: ps[laugh].main.r.job }
+    ];
+    return { ps: ps, pairs: sorted, best: sorted[0], worst: sorted[sorted.length - 1], bond: bond, awards: awards };
+  }
+  return { group: group, ROLES: ROLES, JOBS: JOBS, GRADE: GRADE, person: person, couple: couple, j: j, h: h, yr: yr };
+})();
+if (typeof module !== 'undefined') module.exports = JS;
+
+</script>
+<script>
+/* 전생도감 도트 캐릭터: 16×16 픽셀을 코드로 그려요 */
+var PX = (function () {
+  var BASE = [
+    '................',
+    '................',
+    '................',
+    '.....kkkkkk.....',
+    '....kHHHHHHk....',
+    '...kHHHHHHHHk...',
+    '...kHSSSSSSHk...',
+    '...kSSeSSeSSk...',
+    '...kSpSSSSpSk...',
+    '....kSSmmSSk....',
+    '.....kkkkkk.....',
+    '....kOOAAOOk....',
+    '...kOOOOOOOOk...',
+    '...kSOOOOOOSk...',
+    '....kOOOOOOk....',
+    '....kDk..kDk....'
+  ];
+  var HAT = {
+    gat: { 0: '......kkkk......', 1: '......kkkk......', 2: '......kkkk......', 3: '.kkkkkkkkkkkkkk.' },
+    crown: { 1: '....Y..YY..Y....', 2: '....YYYYYYYY....', 3: '....YrYYYYrY....' },
+    chef: { 0: '.....WWWWWW.....', 1: '....WWWWWWWW....', 2: '....WWWWWWWW....', 3: '....kkkkkkkk....' },
+    beret: { 2: '.....AAAAAA.....', 3: '...AAAAAAAAAA...', 4: '....kHHHHHHk....' },
+    helmet: { 0: '.......Y........', 1: '.....kMMMMk.....', 2: '....kMMMMMMk....', 3: '...kMMMMMMMMk...', 4: '...kMMMMMMMMk...' },
+    band: { 4: '...kAAAAAAAAk...', 5: '...kAAAAAAAAk...' },
+    turban: { 1: '.....WWWWWW.....', 2: '....WWWWAWWW....', 3: '...WWWWWWWWWW...', 4: '...WWWWWWWWWW...' },
+    straw: { 2: '.....TTTTTT.....', 3: '..TTTTTTTTTTTT..' },
+    feather: { 0: '..........AA....', 1: '..........A.....', 2: '....kAAAAAAk....', 3: '..AAAAAAAAAAAA..' },
+    fur: { 1: '....WWWWWWWW....', 2: '...WWWWWWWWWW...', 3: '...WWWWWWWWWW...' },
+    topknot: { 1: '.......kk.......', 2: '......kHHk......' },
+    flower: { 3: '...........PP...', 4: '..........PYPk..', 5: '...........PP...' },
+    cap: { 2: '....kAAAAAAk....', 3: '...kAAAAAAAAAA..' },
+    none: {}
+  };
+  // 손에 든 물건: 11번째 칸부터 5칸
+  var ITEM = {
+    brush: { 9: '...kk', 10: '...T.', 11: '..T..', 12: '.T...' },
+    book: { 11: '.AAAA', 12: '.AWWA', 13: '.AAAA' },
+    fan: { 10: '..YYY', 11: '.YYYY', 12: '..kY.', 13: '..k..' },
+    bowl: { 11: '.WWWW', 12: '.kYYk', 13: '..kk.' },
+    hammer: { 9: '..MMM', 10: '..MMM', 11: '...T.', 12: '...T.', 13: '...T.' },
+    star: { 9: '...Y.', 10: '..YYY', 11: '...Y.' },
+    scroll: { 11: '.TTTT', 12: '.TkkT', 13: '.TTTT' },
+    violin: { 9: '...k.', 10: '...T.', 11: '..TT.', 12: '.TTT.', 13: '..TT.' },
+    bread: { 9: '....T', 10: '...T.', 11: '..T..', 12: '.T...' },
+    flower: { 9: '..P.P', 10: '...P.', 11: '...g.', 12: '...g.' },
+    oar: { 8: '....T', 9: '...T.', 10: '..T..', 11: '.T...', 12: 'TT...' },
+    lamp: { 10: '..k..', 11: '.YYY.', 12: '.YrY.', 13: '.YYY.' },
+    letter: { 11: '.WWWW', 12: '.WkkW', 13: '.WWWW' },
+    flute: { 11: '.TTTT', 12: '.k.k.' },
+    gem: { 11: '..A..', 12: '.AWA.', 13: '..A..' },
+    staff: { 9: '...M.', 10: '...M.', 11: '...M.', 12: '...M.' },
+    cup: { 11: '.WWW.', 12: '.WWWk', 13: '..W..' },
+    key: { 11: '.YY..', 12: '.YYYY', 13: '...Y.' },
+    kite: { 8: '..rrr', 9: '.rWWr', 10: '.rWWr', 11: '..rrr', 12: '...k.' },
+    none: {}
+  };
+  var ANI = {
+    cat: { pal: { O: '#ffa64d' }, g: [
+      '................', '...k.......k....', '..kOk.....kOk...', '..kOOkkkkkOOk...', '.kOOOOOOOOOOOk..', '.kOOOOOOOOOOOk..',
+      '.kOOeOOOOOeOOk..', '.kOpOOOkOOOpOk..', '..kOOOOOOOOOk...', '...kkkkkkkkk....', '...kOWWWWWOk.kk.', '..kOOWWWWWOOkOk.',
+      '..kOOWWWWWOOkk..', '..kOOOOOOOOOk...', '...kOk...kOk....', '...kk.....kk....'] },
+    dog: { pal: { O: '#e8b878', B: '#8b5a3c' }, g: [
+      '................', '...kkkkkkkkk....', '..kOOOOOOOOOk...', '.kBkOOOOOOOkBk..', '.kBBOOOOOOOBBk..', '.kBBOOOOOOOBBk..',
+      '.kBOOeOOOeOOBk..', '..kOOOOkOOOOk...', '..kOpOmmmOpOk...', '...kkkkkkkkk....', '...kOOOOOOOk.k..', '..kOOWWWWWOOkOk.',
+      '..kOOWWWWWOOkk..', '..kOOOOOOOOOk...', '...kOk...kOk....', '...kk.....kk....'] },
+    frog: { pal: { O: '#7ccf6b' }, g: [
+      '................', '................', '..kkk.....kkk...', '.kWWek...kWWek..', '.kWWWkkkkkWWWk..', 'kOOOOOOOOOOOOOk.',
+      'kOOOOOOOOOOOOOk.', 'kOpOOOOOOOOOpOk.', 'kOOOkmmmmmkOOOk.', '.kOOOkkkkkOOOk..', '..kOOWWWWWOOk...', '.kOOOWWWWWOOOk..',
+      '.kOOOOOOOOOOOk..', 'kOOkkkkkkkkkOOk.', 'kkk.........kkk.', '................'] },
+    rooster: { pal: {}, g: [
+      '................', '.....rr.r.......', '....rrrrr.......', '....kkkkk.......', '...kWWWWWk......', '...kWeWWWkYY....',
+      '...kWWWWWkY.....', '...krWWWWk......', '...krWWWWWk.kk..', '...kWWWWWWWkAAk.', '..kWWWWWWWWWkAk.', '..kWWWWWWWWWWk..',
+      '...kWWWWWWWWk...', '....kkkkkkkk....', '......Y..Y......', '.....YY.YY......'] },
+    squirrel: { pal: { O: '#c97a3d', T: '#e8a868' }, g: [
+      '................', '..k.k.....kTk...', '.kOkOk...kTTTk..', '.kOOOOk..kTTTTk.', 'kOOOOOOk.kTTTTk.', 'kOeOOeOk.kTTTTk.',
+      'kOOkOOOk.kTTTk..', 'kpOOOOpk.kTTTk..', '.kOOOOk.kTTTk...', '.kOWWOOkkTTk....', 'kOOWWOOOkTk.....', 'kOOWWOOOOk......',
+      'kOOYYOOOk.......', '.kOOOOOk........', '.kk..kk.........', '................'] },
+    otter: { pal: { O: '#8b5a3c', T: '#e8c8a0' }, g: [
+      '................', '................', '....kkkkkkk.....', '..kkOOOOOOOkk...', '.kOOOOOOOOOOOk..', '.kOTTeOOOeTTOk..',
+      '.kOTTTTkTTTTOk..', '.kOpTTmmmTTpOk..', '..kOOTTTTTOOk...', '...kOOOOOOOk....', '..kOOTTTTTOOk...', '.kOOkTTTTTkOOk..',
+      '.kOOkTWWWTkOOk..', '..kOOTTTTTOOk...', '...kOOkkkOOk....', '....kk...kk.....'] },
+    penguin: { pal: { B: '#2b2b44' }, g: [
+      '................', '.....kkkkkk.....', '....kBBBBBBk....', '...kBBBBBBBBk...', '...kBWWBBWWBk...', '...kBWeBBeWBk...',
+      '...kBWWYYWWBk...', '...kBpWYYWpBk...', '..kBBWWWWWWBBk..', '.kBBkWWWWWWkBBk.', '.kBk.WWWWWW.kBk.', '..k..WWWWWW..k..',
+      '....kWWWWWWk....', '....kkkkkkkk....', '....YY....YY....', '................'] },
+    panda: { pal: { B: '#2b2b44' }, g: [
+      '................', '..kk.......kk...', '.kBBk.....kBBk..', '.kBBkkkkkkkBBk..', '..kWWWWWWWWWk...', '.kWWWWWWWWWWWk..',
+      '.kWBBWWWWWBBWk..', '.kWBeWWWWWeBWk..', '.kWpWWWkWWWpWk..', '..kWWWWmWWWWk...', '...kkkkkkkkk....', '..kBBWWWWWBBk...',
+      '.kBBBWWWWWBBBk..', '.kBBWWWWWWWBBk..', '..kBBk...kBBk...', '...kk.....kk....'] },
+    ginkgo: { pal: {}, g: [
+      '.....YYYYY......', '...YYYYYYYYY....', '..YYYYAYYYYYY...', '.YYYAYYYYYAYYY..', '.YYYYYYYYYYYYY..', 'YYYYYYYYAYYYYYY.',
+      'YYAYYYYYYYYYAYY.', '.YYYYeYYYeYYYY..', '.YYYYYYmYYYYYY..', '..YYYYYYYYYYY...', '....YYkTTkYY....', '......kTTk......',
+      '......kTTk......', '......kTTk......', '....kkTTTTkk....', '...kTTTTTTTTk...'] },
+    persimmon: { pal: { G: '#5aa84f' }, g: [
+      '.....GGGGG......', '...GGGGrGGGG....', '..GGrGGGGGGrG...', '.GGGGGGGGGGGGG..', '.GrGGGGGGGGGrG..', 'GGGGGGGrGGGGGGG.',
+      'GGGGeGGGGGeGGGG.', '.GGGGGGmGGGGrG..', '.GrGGGGGGGGGGG..', '..GGGGGGGGGrG...', '....GGkTTkGG....', '......kTTk......',
+      '......kTTk......', '......kTTk......', '....kkTTTTkk....', '...kTTTTTTTTk...'] },
+    crane: { pal: { R: '#ff5a3c', B: '#2b2b44' }, g: [
+      '................', '.......RR.......', '......kWWk......', '......kWeWkYY...', '......kWWWk.....', '.......kBk......', '.......kBk......', '......kWWWk.....', '...kkkWWWWWkk...', '..kWWWWWWWWWBk..', '.kWWWWpWWWWBBk..', '..kWWWWWWWBBk...', '....kkkkkkkk....', '......k..k......', '......k..k......', '.....kk.kk......'] },
+    tiger: { pal: { O: '#ffa64d', B: '#2b2b44' }, g: [
+      '................', '..kk.......kk...', '.kOOk.....kOOk..', '.kOOkkkkkkkOOk..', '.kOBOOOBOOOBOk..', 'kOOOOOOOOOOOOOk.', 'kOOeOOOOOOOeOOk.', 'kOWWOOOkOOOWWOk.', 'kOpWWWmmmWWWpOk.', '.kOWWWWWWWWWOk..', '..kkkkkkkkkkk...', '..kOBOOOOOBOk...', '.kOOOBWWWBOOOk..', '.kOOOWWWWWOOOk..', '..kOOk...kOOk...', '...kk.....kk....'] },
+    carp: { pal: { O: '#ff7a3d', R: '#ffcf3f', B: '#8fd0f0' }, g: [
+      '................', '................', '................', '.....kkkkkk.....', '...kkOOOOOOkk...', '..kOOOROOROOOk.k', '.kOeOOOOOOOOOkOk', '.kOOOROOROOROOOk', '.kpOOOOOOOOOOkOk', '..kmOOROOROOOk.k', '...kkOOOOOOkk...', '.....kkkkkk.....', '................', '..B....B....B...', '.BBB..BBB..BBB..', '................'] },
+    owl: { pal: { O: '#a77b5a', T: '#e8c8a0' }, g: [
+      '................', '...k.......k....', '..kOk.....kOk...', '..kOOkkkkkOOk...', '.kOOOOOOOOOOOk..', '.kOWWWOOOWWWOk..', '.kWWeWWOWWeWWk..', '.kOWWWOYOWWWOk..', '.kOOOOOYOOOOOk..', '..kOTTTTTTTOk...', '..kOTkTkTkTOk...', '..kOTTTTTTTOk...', '...kOTTTTTOk....', '....kkkkkkk.....', '.....Y...Y......', '................'] },
+    turtle: { pal: { G: '#5aa84f', D: '#2f7a4a', S: '#c8e6a0' }, g: [
+      '................', '................', '................', '.....kkkkkk.....', '...kkGGDDGGkk...', '..kGGDGGGGDGGk..', '.kGGGGDDDDGGGGk.', '.kGDGGDGGDGGDGk.', 'kkGGGGDDDDGGGGkk', 'kSkkkkkkkkkkkkSk', 'kSSk.......kSSek', '.kk.........kSSk', '.............kmk', '..............k.', '................', '................'] },
+    horse: { pal: { O: '#c97a3d', B: '#5a3a26' }, g: [
+      '................', '....kk...kk.....', '....kOk.kOk.....', '...kBkkkkkBk....', '...kBOOOOOBk....', '...kOeOOOeOk....', '...kOOOOOOOk....', '....kOOOOOk.....', '....kOWWWOk.....', '....kWpWpWk.....', '.....kkkkk......', '...kOOOOOOOk....', '..kOOOOOOOOOk...', '..kOOOOOOOOOk...', '...kOk...kOk....', '...kk.....kk....'] },
+    pine: { pal: { G: '#2f7a4a' }, g: [
+      '.......G........', '......GGG.......', '.....GGGGG......', '....GGGGGGG.....', '......GGG.......', '....GGGGGGG.....', '...GGeGGGeGG....', '..GGGGGmGGGGG...', '.....GGGGG......', '...GGGGGGGGG....', '..GGGGGGGGGGG...', '.GGGGGGGGGGGGG..', '......kTTk......', '......kTTk......', '....kkTTTTkk....', '...kTTTTTTTTk...'] }
+  };
+  ANI.plum = { pal: { G: '#ffc2d4', r: '#ffffff' }, g: ANI.persimmon.g };
+  var COMMON = { k: '#1b1830', e: '#1b1830', S: '#ffd9b8', p: '#ff9db0', m: '#e0566b', D: '#5a4636', Y: '#ffcf3f', r: '#ff5a3c', W: '#ffffff', M: '#b8c0d4', T: '#d9a066', P: '#ff7eb6', g: '#5aa84f' };
+  // 전생 이름 → [모자, 물건, 옷 색, 머리 색, 포인트 색] 또는 동물 이름
+  var CFG = {
+    '벽란도 해상 무역왕': ['band', 'gem', '#3d5afe', '#1b1830', '#ffcf3f'],
+    '집현전 수석 학자': ['gat', 'book', '#6c8cff', '#1b1830', '#ffffff'],
+    '서라벌 최고 인기 화랑': ['topknot', 'flower', '#ff5fa2', '#1b1830', '#ffcf3f'],
+    '밀라노 천재 발명가': ['beret', 'scroll', '#8b5a3c', '#c8c8d4', '#8a5cf6'],
+    '피라미드 수석 설계자': ['band', 'staff', '#ffffff', '#1b1830', '#ffcf3f'],
+    '해동성국 외교 대사': ['feather', 'letter', '#2f9e8f', '#1b1830', '#ffcf3f'],
+    '황실 수석 요리사': ['chef', 'bowl', '#ffffff', '#1b1830', '#ff5a3c'],
+    '조선 최고의 명창': ['gat', 'fan', '#ffffff', '#1b1830', '#ff5a3c'],
+    '청자 빚던 도공': ['band', 'cup', '#c9b79c', '#1b1830', '#6fd0c8'],
+    '첨성대 별지기': ['none', 'star', '#3d5afe', '#1b1830', '#ffcf3f'],
+    '도화서 화원': ['gat', 'brush', '#8fa8c8', '#1b1830', '#ffffff'],
+    '금동 향로 장인': ['band', 'lamp', '#b0702c', '#1b1830', '#ffcf3f'],
+    '궁궐 수라간 숙수': ['chef', 'bowl', '#ffffff', '#1b1830', '#ff9db0'],
+    '내의원 어의': ['gat', 'staff', '#6c8cff', '#1b1830', '#ffffff'],
+    '국경 성곽 수비대장': ['helmet', 'none', '#d0463a', '#1b1830', '#ffcf3f'],
+    '가야금 만들던 장인': ['topknot', 'violin', '#c9b79c', '#1b1830', '#ff5a3c'],
+    '축제 가면 장인': ['beret', 'gem', '#2b2b55', '#8b5a3c', '#ff5a3c'],
+    '대상 행렬의 길잡이': ['turban', 'scroll', '#e0a54a', '#1b1830', '#ff5a3c'],
+    '궁정 악단 바이올리니스트': ['none', 'violin', '#2b2b55', '#e8c070', '#ffffff'],
+    '오로라 아래 항해사': ['fur', 'none', '#3a6ea5', '#e8c070', '#ffffff'],
+    '달력 만든 천문학자': ['feather', 'star', '#ffffff', '#1b1830', '#2bb0a0'],
+    '궁정 초상화가': ['beret', 'brush', '#8a5cf6', '#8b5a3c', '#ff5fa2'],
+    '벽화 속 춤꾼': ['flower', 'fan', '#ff7a3d', '#1b1830', '#ffcf3f'],
+    '궁궐 후원 정원사': ['straw', 'flower', '#c8e6a0', '#1b1830', '#ffffff'],
+    '한양 떡집 사장': ['band', 'bowl', '#ff9db0', '#1b1830', '#ffffff'],
+    '팔도 유랑 소리꾼': ['gat', 'fan', '#ffffff', '#1b1830', '#ff5a3c'],
+    '종로 세책방 주인': ['none', 'book', '#a77b5a', '#1b1830', '#3d5afe'],
+    '전국구 보부상': ['straw', 'letter', '#d8c8a8', '#1b1830', '#ff5a3c'],
+    '고양이 신전 관리인': ['band', 'gem', '#ffffff', '#1b1830', '#ffcf3f'],
+    '화과자 장인': ['band', 'bowl', '#3d5a8a', '#1b1830', '#ff7eb6'],
+    '개봉 찻집 주인': ['none', 'cup', '#2f9e8f', '#1b1830', '#ffcf3f'],
+    '몽마르트르 제빵사': ['chef', 'bread', '#ffffff', '#e8c070', '#3d5afe'],
+    '안데스 알파카 목동': ['fur', 'none', '#ff5a3c', '#1b1830', '#ffcf3f'],
+    '골목 시계 수리공': ['cap', 'key', '#8b5a3c', '#a0522d', '#555577'],
+    '마을 서당 훈장': ['gat', 'book', '#ffffff', '#c8c8d4', '#ff5a3c'],
+    '장터 대장장이': ['band', 'hammer', '#6b5a4a', '#1b1830', '#ff5a3c'],
+    '나전칠기 장인': ['band', 'gem', '#4a3a5a', '#1b1830', '#6fd0c8'],
+    '전주 한지 장인': ['band', 'letter', '#e9e3d0', '#1b1830', '#3d5afe'],
+    '장터 주막 주인': ['band', 'bowl', '#c9a06a', '#1b1830', '#ff7a3d'],
+    '한강 나루 뱃사공': ['straw', 'oar', '#8fa8c8', '#1b1830', '#ffffff'],
+    '금실 비단 직조공': ['flower', 'scroll', '#ffcf3f', '#1b1830', '#ff5a3c'],
+    '옹기 굽던 장인': ['band', 'cup', '#8b6a4a', '#1b1830', '#c9a06a'],
+    '북촌 한옥 목수': ['band', 'hammer', '#c9b79c', '#1b1830', '#ffffff'],
+    '꽃신 만들던 장인': ['none', 'flower', '#ff7eb6', '#1b1830', '#ffffff'],
+    '지혜의 집 필사가': ['turban', 'brush', '#2f9e8f', '#1b1830', '#ffcf3f'],
+    '초원의 말 목동': ['fur', 'none', '#3d5afe', '#1b1830', '#ffcf3f'],
+    '향신료 상인': ['turban', 'gem', '#ff7a3d', '#1b1830', '#ffcf3f'],
+    '튤립 농부': ['straw', 'flower', '#3d5afe', '#e8c070', '#ffffff'],
+    '파리 모자 장인': ['feather', 'none', '#2b2b55', '#8b5a3c', '#ff5fa2'],
+    '카누 항해사': ['flower', 'oar', '#ff7a3d', '#1b1830', '#ffcf3f'],
+    '방패연 만드는 장인': ['band', 'kite', '#ffffff', '#1b1830', '#3d5afe'],
+    '궁궐 지붕 고양이': 'cat', '산사 앞 은행나무': 'ginkgo', '국밥집 앞 누렁이': 'dog', '궁궐 연못 개구리': 'frog',
+    '꾸벅꾸벅 성문 문지기': ['helmet', 'key', '#d0463a', '#1b1830', '#ffcf3f'],
+    '새벽 깨우던 마을 수탉': 'rooster', '절 돌담 다람쥐': 'squirrel',
+    '서당 맨 뒷자리 학동': ['topknot', 'book', '#ffffff', '#1b1830', '#ff9db0'],
+    '빨래터 소문 대장': ['band', 'none', '#ff9db0', '#1b1830', '#6fd0c8'],
+    '맑은 강 수달': 'otter',
+    '콧노래 나무꾼': ['none', 'hammer', '#8b6a4a', '#1b1830', '#ffffff'],
+    '인심 좋은 엿장수': ['straw', 'none', '#ffffff', '#1b1830', '#ff5a3c'],
+    '알프스 양치기': ['feather', 'flute', '#2f9e8f', '#e8c070', '#ff5a3c'],
+    '다락방 무명 시인': ['beret', 'letter', '#8a5cf6', '#8b5a3c', '#2b2b55'],
+    '남극 황제펭귄': 'penguin', '대나무숲 판다': 'panda', '시골집 마당 감나무': 'persimmon',
+    '외딴섬 등대지기': ['cap', 'lamp', '#ffcf3f', '#1b1830', '#3d5afe'],
+    '시골 우편배달부': ['cap', 'letter', '#ff5a3c', '#8b5a3c', '#3d5afe'],
+    '장터 꽃장수': ['band', 'flower', '#ffcf3f', '#1b1830', '#ff7eb6']
+  };
+
+  function grid(title) {
+    var c = CFG[title] || ['none', 'none', '#ffffff', '#1b1830', '#ff5a3c'];
+    if (typeof c === 'string') { var a = ANI[c]; return { g: a.g, pal: Object.assign({}, COMMON, { O: '#ffa64d', A: '#ff5a3c', B: '#2b2b44', H: '#1b1830' }, a.pal) }; }
+    var rows = BASE.slice(), hat = HAT[c[0]] || {}, it = ITEM[c[1]] || {};
+    for (var r in hat) rows[r] = merge(rows[r], hat[r], 0);
+    for (var r2 in it) rows[r2] = merge(rows[r2], it[r2], 11);
+    return { g: rows, pal: Object.assign({}, COMMON, { O: c[2], H: c[3], A: c[4] }) };
+  }
+  function merge(row, over, at) {
+    var a = row.split('');
+    for (var i = 0; i < over.length; i++) if (over[i] !== '.') a[at + i] = over[i];
+    return a.join('');
+  }
+  // ctx에 x, y 위치로 한 칸 s 크기로 그려요
+  function draw(ctx, title, x, y, s, shadow) {
+    var d = grid(title);
+    if (shadow) { ctx.fillStyle = 'rgba(27,24,48,.18)'; ctx.fillRect(x + 3 * s, y + 15.5 * s, 10 * s, s); }
+    for (var r = 0; r < 16; r++) for (var c = 0; c < 16; c++) {
+      var ch = d.g[r][c]; if (ch === '.' || ch === undefined) continue;
+      ctx.fillStyle = d.pal[ch] || '#ff00ff'; ctx.fillRect(x + c * s, y + r * s, s, s);
+    }
+  }
+  var cache = {};
+  function url(title, s) {
+    var k = title + '|' + s; if (cache[k]) return cache[k];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 16 * s;
+    var x = cv.getContext('2d'); draw(x, title, 0, 0, s, false);
+    return (cache[k] = cv.toDataURL('image/png'));
+  }
+  function silhouette(ctx, x, y, s, col) {
+    var d = grid('');
+    ctx.fillStyle = col;
+    for (var r = 0; r < 16; r++) for (var c = 0; c < 16; c++) if (d.g[r][c] !== '.') ctx.fillRect(x + c * s, y + r * s, s, s);
+  }
+  function shadowUrl(s, col) {
+    var k = 'sil|' + s + col; if (cache[k]) return cache[k];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 16 * s;
+    silhouette(cv.getContext('2d'), 0, 0, s, col); return (cache[k] = cv.toDataURL('image/png'));
+  }
+  return { draw: draw, url: url, grid: grid, shadowUrl: shadowUrl, CFG: CFG };
+})();
+if (typeof module !== 'undefined') module.exports = PX;
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const hot = window.claude && window.claude.hot;
+const j = JS.j, yr = JS.yr;
+const GC = { S: '#ff7a3d', A: '#3d5afe', B: '#8a5cf6', C: '#ff7eb6' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S = { mode: 'solo', gn: 3, n1: '', b1: '', n2: '', b2: '', n3: '', b3: '', n4: '', b4: '', n5: '', b5: '', peek: -1, mopen: {}, view: 'test', shown: false, open: {}, sel: -1 };
+let cur = null, blob = null, burl = null, dl = null;
+
+const pad = n => String(n).padStart(2, '0');
+const now = new Date();
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
+JS.ROLES.forEach(r => { if (r.px && !PX.CFG[r.t]) PX.CFG[r.t] = r.px; });
+const av = (title, s, cls) => '<img class="px ' + (cls || '') + '" alt="" src="' + PX.url(title, s || 8) + '">';
+
+/* ---------- 첫 화면 ---------- */
+$('heroPx').innerHTML = ['서라벌 최고 인기 화랑', '궁궐 지붕 고양이', '몽마르트르 제빵사', '남극 황제펭귄', '조선 최고의 명창'].map(t => av(t, 8)).join('');
+
+/* ---------- 생일 고르기 ---------- */
+function fillBD(n) {
+  const y = $('y' + n), m = $('m' + n), d = $('d' + n);
+  y.innerHTML = '<option value="">년도</option>' + Array.from({ length: now.getFullYear() - 1929 }, (_, i) => now.getFullYear() - i).map(v => '<option value="' + v + '">' + v + '년</option>').join('');
+  m.innerHTML = '<option value="">월</option>' + Array.from({ length: 12 }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '월</option>').join('');
+  const days = () => {
+    const keep = d.value, Y = +y.value || 2000, Mo = +m.value || 1, max = new Date(Y, Mo, 0).getDate();
+    d.innerHTML = '<option value="">일</option>' + Array.from({ length: max }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '일</option>').join('');
+    if (keep && +keep <= max) d.value = keep;
+  };
+  days();
+  const sync = () => { S['b' + n] = y.value && m.value && d.value ? y.value + '-' + pad(m.value) + '-' + pad(d.value) : ''; };
+  y.addEventListener('change', () => { days(); sync(); });
+  m.addEventListener('change', () => { days(); sync(); });
+  d.addEventListener('change', sync);
+  return v => { const p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); y.value = p ? p[1] : ''; m.value = p ? String(+p[2]) : ''; days(); d.value = p ? String(+p[3]) : ''; };
+}
+const setBD = { 1: fillBD(1), 2: fillBD(2), 3: fillBD(3), 4: fillBD(4), 5: fillBD(5) };
+
+function setMode(m) {
+  S.mode = m; S.gn = Math.min(5, Math.max(3, S.gn || 3));
+  $('m-solo').checked = m === 'solo'; $('m-couple').checked = m === 'couple'; $('m-group').checked = m === 'group';
+  $('p2').hidden = m === 'solo';
+  $('lg2').textContent = m === 'group' ? '친구 1' : '상대';
+  [3, 4, 5].forEach(n => { $('p' + n).hidden = !(m === 'group' && n <= S.gn); });
+  $('gadd').hidden = m !== 'group';
+  $('addf').disabled = S.gn >= 5; $('delf').disabled = S.gn <= 3;
+  $('go').textContent = m === 'couple' ? '우리 인연 찾기' : m === 'group' ? '단톡방 전생 보기' : '내 전생 보기';
+  $('modehint').textContent = m === 'couple'
+    ? '두 사람의 전생을 맞대어, 같은 시대 같은 곳에서 진짜 만났던 생을 찾아요. 각자 혼자 본 전생도 그대로 나와요.'
+    : m === 'group' ? '나를 포함해 3명에서 5명까지 넣으면, 서로 전생에 어떤 사이였는지 한 번에 나와요. 가입이나 초대는 필요 없어요.'
+    : '사람마다 3번에서 8번의 전생이 있어요. 하나씩 열어 보세요.';
+}
+const okDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+function check() {
+  if (!S.n1.trim()) return '이름을 입력해 주세요.';
+  if (!okDate(S.b1)) return '생일을 년, 월, 일까지 골라 주세요.';
+  if (S.mode === 'couple') {
+    if (!S.n2.trim()) return '상대 이름을 입력해 주세요.';
+    if (!okDate(S.b2)) return '상대 생일을 년, 월, 일까지 골라 주세요.';
+  }
+  if (S.mode === 'group') {
+    for (let n = 2; n <= S.gn; n++) {
+      if (!String(S['n' + n] || '').trim()) return '친구 ' + (n - 1) + '의 이름을 입력해 주세요.';
+      if (!okDate(S['b' + n])) return '친구 ' + (n - 1) + '의 생일을 년, 월, 일까지 골라 주세요.';
+    }
+  }
+  return '';
+}
+function compute() {
+  const p1 = JS.person(S.n1, S.b1);
+  if (S.mode === 'group') {
+    const ps = [p1]; for (let n = 2; n <= S.gn; n++) ps.push(JS.person(S['n' + n], S['b' + n]));
+    return { mode: 'group', p1, g: JS.group(ps) };
+  }
+  if (S.mode !== 'couple') return { mode: 'solo', p1 };
+  const p2 = JS.person(S.n2, S.b2);
+  return { mode: 'couple', p1, p2, c: JS.couple(p1, p2) };
+}
+/* ---------- 진짜 공유 ---------- */
+// 폰의 공유창을 띄우고, 공유를 마쳤을 때만 ok를 불러요
+let pending = null;
+document.addEventListener('visibilitychange', () => {
+  if (!pending) return;
+  if (document.visibilityState === 'hidden') { pending.left = Date.now(); return; }
+  if (!pending.left) return;
+  const away = Date.now() - pending.left;
+  if (away >= 3000) { const p = pending; pending = null; p.ok(); toast('다녀오셨네요! ' + p.doneMsg); }
+  else { pending.left = 0; toast('공유를 마치고 돌아오면 열려요'); }
+});
+// 친구에게 보내는 초대 링크예요
+const INVITE_URL = 'https://tkdals1278.github.io/jeonsaengdogam/';
+function inviteText() {
+  const lead = cur.mode === 'group' ? '우리 단톡방 전생에 무슨 사이였는지 나왔어 ㅋㅋ'
+    : cur.mode === 'couple' ? '우리 둘 전생에 무슨 사이였는지 나왔어 ㅋㅋ'
+    : '나 전생을 ' + cur.p1.N + '번이나 살았대 ㅋㅋ';
+  return '[전생도감] ' + lead + '\n너는 전생에 뭐였는지 봐 봐. 이름이랑 생일만 넣으면 돼';
+}
+let shareReq = null;
+// 공유 방법을 고르는 창을 열어요. 공유를 마치거나, 고른 앱에 다녀와야 ok를 불러요
+// ok가 있으면 잠금 해제용 공유, 없으면 그냥 친구에게 보내는 공유예요
+function shareThen(ok, doneMsg, text) {
+  shareReq = { ok, doneMsg, text: text || inviteText() };
+  $('shtitle').textContent = ok ? '친구를 불러 볼까요?' : '이 사람을 찾아볼까요?';
+  $('shnote').innerHTML = ok ? '초대 링크를 보내고 돌아오면 나머지 전생이 열려요.<br>친구는 링크로 들어와 자기 전생을 바로 볼 수 있어요.'
+    : '생각나는 친구에게 보내 보세요.<br>친구가 링크로 들어와 해 보면 정말 그 전생인지 알 수 있어요.';
+  $('sharesheet').hidden = false;
+}
+function closeShare() { $('sharesheet').hidden = true; }
+// 고른 앱으로 보내러 갈 때. 잠금 해제용이면 다녀와야 열려요
+function armReturn(head) {
+  const unlock = !!shareReq.ok;
+  if (unlock) pending = { ok: shareReq.ok, doneMsg: shareReq.doneMsg, left: 0 };
+  closeShare(); toast(head + (unlock ? ' 보내고 돌아오면 열려요' : ' 붙여넣어 보내 보세요'));
+}
+function copyInvite() {
+  const t = shareReq.text + '\n' + INVITE_URL;
+  return navigator.clipboard ? navigator.clipboard.writeText(t).then(() => true, () => false) : Promise.resolve(false);
+}
+$('sh-close').onclick = closeShare;
+$('sharesheet').addEventListener('click', e => { if (e.target.id === 'sharesheet') closeShare(); });
+// 카카오톡: 실제 앱에선 카카오 공유(SDK)로 바로 보내요. 지금은 링크를 복사해 두고 카톡에서 붙여넣어요
+$('sh-kakao').onclick = () => { if (!shareReq) return; copyInvite().then(ok => armReturn(ok ? '초대 링크를 복사했어요. 카카오톡에서 친구에게' : '복사가 안 돼요. 카카오톡에서 친구에게 링크를')); };
+// 인스타 스토리: 카드를 저장하고 링크를 복사해 두면, 스토리에 카드를 올리고 링크 스티커에 붙여넣어요
+$('sh-insta').onclick = () => {
+  if (!shareReq) return;
+  if (dl && blob) dl.save({ filename: '전생도감-카드.png', data: blob }).catch(() => {});
+  copyInvite().then(ok => armReturn((dl && blob ? '카드를 저장하고 ' : '') + (ok ? '초대 링크를 복사했어요. ' : '') + '인스타 스토리에 카드를 올리고 링크 스티커에'));
+};
+$('sh-copy').onclick = () => { if (!shareReq) return; copyInvite().then(ok => ok ? armReturn('초대 링크를 복사했어요. 보내고 싶은 곳에') : toast('이 화면에선 복사가 안 돼요. 다른 방법을 골라 주세요')); };
+// 더보기: 폰의 공유창. 잠금 해제용이면 공유를 마쳤을 때만 열려요
+$('sh-more').onclick = () => {
+  if (!shareReq) return;
+  const r = shareReq, data = { title: '전생도감', text: r.text, url: INVITE_URL };
+  const fallback = () => copyInvite().then(ok => armReturn('여기선 공유창이 안 떠요. ' + (ok ? '초대 링크를 복사했어요.' : '')));
+  if (!navigator.share) { fallback(); return; }
+  let p;
+  try { p = navigator.share(data); } catch (e) { fallback(); return; }
+  p.then(() => { closeShare(); shareReq = null; if (r.ok) { r.ok(); toast('공유 고마워요! ' + r.doneMsg); } else toast('보냈어요! 친구가 해 보면 알 수 있어요'); })
+    .catch(e => { if (e && e.name === 'AbortError') { if (r.ok) toast('공유를 마치면 열려요'); } else fallback(); });
+};
+
+/* ---------- 열린 전생 ---------- */
+const opened = p => { const o = S.open[p.key]; return o && o.length ? o : (S.open[p.key] = [p.M]); };
+const isOpen = (p, i) => opened(p).includes(i);
+const lockedCount = p => p.N - opened(p).length;
+
+/* ---------- 결과 ---------- */
+function bars(list, pk) {
+  return '<div class="bars">' + list.map(s => '<div class="bar' + (s.l === pk ? ' pk' : '') + '"><b>' + esc(s.l) + '</b><span><i style="width:' + s.v + '%"></i></span><em>' + s.v + '</em></div>').join('') + '</div>';
+}
+function span(l) { return yr(l.b) + ' ~ ' + yr(l.e) + ' · ' + l.span + '년의 생'; }
+function lifeRows(p) {
+  let h = '';
+  p.lives.forEach((l, i) => {
+    if (i > 0) { const gp = l.b - p.lives[i - 1].e; h += '<div class="gapl">' + gp + '년 동안 쉬어 감</div>'; }
+    const o = isOpen(p, i), on = i === S.sel;
+    h += o
+      ? '<button type="button" class="lv' + (on ? ' on' : '') + '" data-life="' + i + '">' + av(l.r.t, 4) + '<span><b>' + (i + 1) + '번째 · ' + esc(l.r.t) + '</b><small>' + esc(span(l)) + '</small></span><em>' + (on ? '보는 중' : '보기') + '</em></button>'
+      : '<div class="lv lock' + (l.g === 'S' ? ' glow' : '') + '"><img class="px" alt="" src="' + PX.shadowUrl(4, l.g === 'S' ? '#f2c14e' : '#c9bfa0') + '"><span><b>' + (i + 1) + '번째 · ???</b><small>' + esc(l.r.e) + ' 어딘가 · ' + l.span + '년의 생' + (l.g === 'S' ? ' · 유난히 반짝이는 생' : '') + '</small></span><em>잠김</em></div>';
+  });
+  return h;
+}
+function lifeDetail(p, i) {
+  const l = p.lives[i], r = l.r, life = l.life(p.n);
+  return '<div class="gcard g' + l.g + '" style="text-align:center;padding-top:26px"><span class="badge">' + l.g + '</span>' + av(r.t, 10, 'av') +
+    '<h2 style="max-width:none;margin:6px 0 4px">' + esc(r.t) + '</h2><div class="meta">' + esc(r.e + ' · ' + r.p) + '</div><div class="meta" style="font-size:14px">' + esc(span(l)) + '</div>' +
+    '<div class="meta" style="font-size:14px;margin-top:6px">' + esc('전생 이름 ' + l.nm + ' · ' + l.who + ' · 별명 ' + l.nick) + '</div></div>' +
+    '<div class="sec"><h3><i></i>' + (i + 1) + '번째 전생 이야기</h3><ol class="tl">' + life.map(x => '<li><b>' + esc(x.h) + '</b><p>' + esc(x.t) + '</p></li>').join('') + '</ol>' +
+    '<ul class="tmi">' + l.tmi.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' +
+    '<div class="sec"><h3><i></i>전생의 내가 지금의 나에게</h3><div class="box letter"><p>' + esc(l.letter(p.n)) + '</p><span>' + esc(yr(l.e) + ', ' + l.nm + ' 씀') + '</span></div></div>' +
+    '<div class="sec"><h3><i></i>그 생의 능력치</h3><div class="box">' + bars(l.stats, r.pk) + '<div class="tot"><span>종합 점수</span><b>' + l.total + '</b></div></div></div>' +
+    '<div class="sec"><h3><i></i>그 생의 명대사</h3><div class="box quote">' + esc(r.q) + '</div></div>';
+}
+function unlockBox(p) {
+  const left = lockedCount(p);
+  if (!left) return '<p class="note" style="text-align:center;font-weight:700">모든 전생이 열렸어요.</p>';
+  return '<div class="unl"><button class="btn yel" type="button" data-act="share" style="width:100%">공유하고 남은 ' + left + '개 전부 열기</button></div>';
+}
+function renderSolo(p) {
+  if (S.sel < 0 || !isOpen(p, S.sel)) S.sel = p.M;
+  const o = opened(p).length;
+  return '<p class="hd">' + esc(p.n) + '님은 총 <b>' + p.N + '번</b>의 전생을 살았어요.<br>' + (o === 1 ? '그중 <b>' + (p.M + 1) + '번째</b> 전생이 열렸어요.' : '지금까지 <b>' + o + '개</b>가 열렸어요.') + '</p>' +
+    '<div class="sec" style="margin-top:0"><h3><i></i>전생 연표</h3><div class="lives" id="lives">' + lifeRows(p) + '</div>' + unlockBox(p) + '</div>' +
+    '<div id="detail" class="sec">' + lifeDetail(p, S.sel) + '</div>' +
+    '<div class="acts"><button class="btn main w" type="button" data-act="card">카드 이미지 만들기</button>' +
+    '<button class="btn" type="button" data-act="brag">생각나는 사람에게 보내기</button><button class="btn yel" type="button" data-act="duo">그 사람과 인연 보기</button></div>' +
+    '<div class="sec"><h3><i></i>전생 기록</h3><div class="facts">' +
+    '<div><b>' + p.years.toLocaleString('ko-KR') + '년</b>모든 전생을 합친 시간</div>' +
+    '<div><b>' + yr(p.lives[0].b) + '</b>가장 처음 태어난 해</div>' +
+    '<div><b>' + (p.N - p.animals) + '번</b>사람으로 산 생</div>' +
+    '<div><b>' + p.animals + '번</b>동물이나 나무로 산 생</div></div></div>' +
+    '<div class="sec"><h3><i></i>현생에 남은 흔적</h3><ul class="traces">' + p.traces.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' +
+    '<div class="sec"><h3><i></i>이번 생 인연 힌트</h3><div class="duo2">' +
+    '<div class="mini g' + p.match.g + '"><small>찰떡 전생</small>' + av(p.match.t, 3) + '<b>' + esc(p.match.t) + '</b><button class="btn yel find" type="button" data-act="find" data-k="match">이 사람 찾으러 가기</button></div>' +
+    '<div class="mini g' + p.rival.g + '"><small>티격태격 전생</small>' + av(p.rival.t, 3) + '<b>' + esc(p.rival.t) + '</b><button class="btn yel find" type="button" data-act="find" data-k="rival">이 사람 찾으러 가기</button></div></div>' +
+    '<p class="note">주변에 이 전생인 사람이 있을지도 몰라요. 생각나는 친구에게 보내 보세요.</p></div>';
+}
+const RELC = { next: '#8fa8c8', apart: '#8fa8c8' };
+function relLine(c) {
+  if (c.mode === 'next') return '전생엔 만난 적 없어요';
+  if (c.mode === 'apart') return '같은 시대, 다른 곳에 살았어요';
+  return '전생에 ' + c.rel;
+}
+function storyBox(c) {
+  return '<div class="box story">' + c.story.map(s => '<p>' + esc(s) + '</p>').join('') + '</div>';
+}
+function renderDuo(r) {
+  const c = r.c, met = c.mode !== 'next';
+  const side = (P, L, i) => '<div class="mini g' + L.g + '"><small>' + esc(P.n) + ' · ' + (i + 1) + '번째 전생</small>' + av(L.r.t, 4) + '<b>' + esc(L.r.job) + '</b><span style="font-size:13px;font-family:Pretendard,sans-serif;text-shadow:none;align-self:flex-start">' + esc(L.r.city + ' · ' + yr(L.b) + ' ~ ' + yr(L.e)) + '</span></div>';
+  const head = c.real ? '둘은 <b>' + esc(c.when) + '</b>, 같은 곳에서 진짜로 만났던 사이예요.'
+    : c.mode === 'apart' ? '둘은 <b>' + esc(c.when) + '</b> 무렵 같은 시대를 살았지만 만나지는 못했어요.'
+    : '둘의 전생을 다 맞대 봤는데, 겹치는 생이 없었어요.';
+  const pk = c.A.key + '&' + c.B.key;
+  const more = !(c.real && c.more > 0) ? ''
+    : !S.mopen[pk] ? '<div class="morel"><span>다른 생에서도 ' + c.more + '번 스쳐 지나갔어요.</span><button class="btn yel" type="button" data-act="morerel">공유하고 열기</button></div>'
+    : '<div class="sec"><h3><i></i>다른 생의 만남 ' + c.more + '번</h3><div class="pairs">' + c.alts.map(x => {
+      const d = JS.couple(c.A, c.B, x);
+      return '<details><summary>' + av(d.la.r.t, 2) + av(d.lb.r.t, 2) + esc(d.when) + '<em style="background:' + GC[d.cg.g] + '">' + esc(d.rel) + '</em></summary><div class="pst"><p><b>' + esc(d.name) + '</b></p>' + d.story.map(s => '<p>' + esc(s) + '</p>').join('') + '</div></details>';
+    }).join('') + '</div></div>';
+  return '<div class="gcard g' + (c.real ? c.cg.g : 'B') + ' cg" style="padding-top:24px"><span class="gn">' + esc(relLine(c)) + '</span><div style="display:flex;justify-content:center;gap:8px;margin:12px 0 4px">' + av(c.la.r.t, 6) + av(c.lb.r.t, 6) + '</div>' +
+    '<h2 style="max-width:none">' + esc(c.name) + '</h2><div class="meta" style="font-size:18px">' + esc('이번 생 케미 ' + c.score + '점') + '</div></div>' +
+    '<p class="hd">' + head + '</p>' +
+    (met ? '<div class="duo2">' + side(c.A, c.la, c.ia) + side(c.B, c.lb, c.ib) + '</div>' : '') + more +
+    (c.twins.length ? '<p class="twin">둘 다 전생 어딘가에서 <b>' + esc(c.twins[0]) + '</b>' + (c.twins.length > 1 ? ' 외 ' + (c.twins.length - 1) + '가지 일' : '') + '을 했던 적이 있어요. 너도 전생에 ' + esc(c.twins[0]) + '?</p>' : '') +
+    '<div class="sec"><h3><i></i>' + (c.real ? '그때 둘은' : '둘의 이야기') + '</h3>' + storyBox(c) + '</div>' +
+    '<div class="sec"><h3><i></i>이번 생 둘의 케미</h3><div class="box">' + bars(c.chem, '') + '</div></div>' +
+    '<div class="sec"><h3><i></i>이번 생 둘의 과제</h3><div class="mis">' + esc(c.mission) + '</div></div>' +
+    '<div class="acts"><button class="btn main w" type="button" data-act="card">카드 이미지 만들기</button>' +
+    '<button class="btn" type="button" data-act="brag">' + esc(r.p2.n) + '님에게 보내기</button><button class="btn yel" type="button" data-act="me">내 전생 전부 보기</button></div>';
+}
+function renderGroup(r) {
+  const g = r.g, ps = g.ps;
+  const mem = '<div class="grow">' + ps.map(p => '<div class="gm">' + av(p.main.r.t, 4) + esc(p.n) + '<small>' + esc(p.main.r.job) + '</small></div>').join('') + '</div>';
+  const bond = '<div class="sec"><h3><i></i>' + (g.bond.none ? '이 단톡방의 전생' : '다 같이 모였던 생') + '</h3><div class="box story"><p><b>' + esc(g.bond.name) + '</b></p><p>' + esc(g.bond.tx) + '</p><p>' + esc(g.bond.warm) + '</p></div></div>';
+  const aw = '<div class="sec"><h3><i></i>이 방의 전생 담당</h3><div class="awards">' + g.awards.map(a => '<div><b>' + esc(a.t) + '</b><span>' + esc(ps[a.i].n) + '</span><small>' + esc(a.d) + '</small></div>').join('') + '</div></div>';
+  const pairs = '<div class="sec"><h3><i></i>서로 전생에 어떤 사이였을까</h3><div class="pairs">' + g.pairs.map(x => {
+    const c = x.c, A = ps[x.i], B = ps[x.k], col = c.real ? GC[c.cg.g] : RELC[c.mode];
+    return '<details><summary>' + av(A.main.r.t, 2) + av(B.main.r.t, 2) + esc(A.n + ' × ' + B.n) + '<em style="background:' + col + '">' + esc(c.real ? c.rel : c.mode === 'apart' ? '같은 시대, 다른 곳' : '다음 생에 만들 이야기') + '</em></summary><div class="pst"><p><b>' + esc(c.name) + '</b>' + (c.real ? ' · ' + esc(c.when) : '') + '</p>' + (c.real && c.more > 0 ? '<p class="note" style="margin:0 0 8px">둘은 전생에 ' + (c.more + 1) + '번 만났어요. ' + (c.alt ? '이 방에선 그중 ' + esc(c.when) + '의 만남을 펼쳤어요.' : '여기선 가장 진한 만남을 펼쳤어요.') + '</p>' : '') + c.story.map(s => '<p>' + esc(s) + '</p>').join('') + '</div></details>';
+  }).join('') + '</div><p class="note">눌러서 둘의 이야기를 열어 보세요.</p></div>';
+  const peek = '<div class="sec"><h3><i></i>각자 전생 열어보기</h3><div class="peek">' + ps.map((p, i) => '<button class="btn" type="button" data-act="peek" data-i="' + i + '">' + esc(p.n) + '님 전생 보기</button>').join('') + '</div></div>';
+  return '<p class="hd"><b>' + ps.length + '명</b>의 전생을 한꺼번에 맞대 봤어요.</p>' + mem + bond + aw + pairs +
+    '<div class="acts"><button class="btn main w" type="button" data-act="card">단체 카드 만들기</button><button class="btn" type="button" data-act="brag">단톡방에 보내기</button></div>' + peek;
+}
+function render(scroll) {
+  const el = $('result');
+  if (cur.mode === 'couple') {
+    // 인연에서 드러난 전생은 각자 연표에서도 열려요
+    const a = opened(cur.c.A), b = opened(cur.c.B);
+    if (!a.includes(cur.c.ia)) a.push(cur.c.ia);
+    if (!b.includes(cur.c.ib)) b.push(cur.c.ib);
+  }
+  el.innerHTML = cur.mode === 'couple' ? renderDuo(cur) : cur.mode === 'group' ? renderGroup(cur) : (cur.from ? '<button class="btn backg" type="button" data-act="backg">← 단톡방으로</button>' : '') + renderSolo(cur.p1);
+  el.hidden = false; S.shown = true; blob = null;
+  // 공유창에 카드 이미지를 바로 실을 수 있게 미리 그려 둬요
+  const mine = cur; drawCard(cur).then(b => { if (cur === mine && !blob) blob = b; }).catch(() => {});
+  if (scroll) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+function reveal(done) {
+  const c = cur.mode === 'couple', gp = cur.mode === 'group';
+  const L = c ? cur.c.la : cur.p1.main, g = L.g;
+  $('rvf').style.background = g === 'S' ? 'linear-gradient(125deg,#ffcf3f,#ff7a3d 35%,#ff5fa2 65%,#7ad7ff)' : GC[g];
+  $('rvimg').src = PX.url(L.r.t, 8);
+  $('rvn').textContent = gp ? cur.g.ps.length + '명의 단톡방' : c ? cur.c.name : (cur.p1.M + 1) + '번째 전생';
+  $('rvt').textContent = gp ? '모두의 전생을 한꺼번에 맞대 보는 중…' : c ? '두 사람의 전생을 맞대 보는 중…' : '총 ' + cur.p1.N + '번의 전생 중 하나를 여는 중…';
+  const rv = $('reveal'), inn = rv.querySelector('.in3');
+  inn.style.animation = 'none'; void inn.offsetWidth; inn.style.animation = '';
+  rv.hidden = false;
+  let fin = false;
+  const end = () => { if (fin) return; fin = true; rv.hidden = true; done(); };
+  rv.onclick = end;
+  setTimeout(end, reduce ? 200 : 2300);
+}
+
+/* ---------- 공유 카드 (1080×1920) ---------- */
+const JU = 'Jua, Pretendard, sans-serif', PR = 'Pretendard, "Apple SD Gothic Neo", sans-serif';
+const W = 1080, H = 1920, INK = '#1b1830';
+async function fonts() { try { await Promise.all(['72px Jua', '500 40px Pretendard', '800 40px Pretendard'].map(f => document.fonts.load(f, '전생도감 가나다'))); } catch (e) {} }
+function wrapT(x, t, w) {
+  const out = [];
+  for (const para of String(t).split('\n')) {
+    let line = '';
+    for (const word of para.split(' ')) {
+      const tryL = line ? line + ' ' + word : word;
+      if (x.measureText(tryL).width <= w) { line = tryL; continue; }
+      if (line) out.push(line);
+      if (x.measureText(word).width <= w) { line = word; continue; }
+      let s = ''; for (const ch of word) { if (x.measureText(s + ch).width > w) { out.push(s); s = ch; } else s += ch; }
+      line = s;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function gfill(x, g, a, b, w, h) {
+  if (g !== 'S') return GC[g];
+  const gr = x.createLinearGradient(a, b, a + w, b + h);
+  [[0, '#ffcf3f'], [.35, '#ff7a3d'], [.65, '#ff5fa2'], [1, '#7ad7ff']].forEach(([o, c]) => gr.addColorStop(o, c));
+  return gr;
+}
+async function drawCard(r) {
+  await fonts();
+  if (r.mode === 'group') return drawGroupCard(r);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#ffe15a'; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(27,24,48,.08)';
+  for (let yy = 30; yy < H; yy += 60) for (let xx = (yy / 60 % 2) * 30 + 30; xx < W; xx += 60) { x.beginPath(); x.arc(xx, yy, 5, 0, 7); x.fill(); }
+  x.fillStyle = INK; x.font = '64px ' + JU; x.fillText('전생도감', 80, 128);
+  const duo = r.mode === 'couple', L = duo ? r.c.la : r.p1.main;
+  const cx = 70, cy = 180, cw = 940, ch = 1420;
+  x.fillStyle = INK; rr(x, cx + 16, cy + 16, cw, ch, 56); x.fill();
+  x.fillStyle = gfill(x, duo ? r.c.cg.g : L.g, cx, cy, cw, ch); rr(x, cx, cy, cw, ch, 56); x.fill();
+  x.lineWidth = 8; x.strokeStyle = INK; rr(x, cx, cy, cw, ch, 56); x.stroke();
+  x.imageSmoothingEnabled = false;
+  if (duo) { PX.draw(x, r.c.la.r.t, cx + 150, cy + 80, 20, true); PX.draw(x, r.c.lb.r.t, cx + cw - 150 - 320, cy + 80, 20, true); }
+  else PX.draw(x, L.r.t, cx + cw / 2 - 208, cy + 60, 26, true);
+  let y = cy + (duo ? 440 : 500);
+  x.textAlign = 'center';
+  const pill = duo ? r.c.A.n + ' × ' + r.c.B.n : '총 ' + r.p1.N + '번의 전생 중 ' + (r.p1.M + 1) + '번째';
+  x.font = '800 36px ' + PR; const pw = x.measureText(pill).width + 60;
+  x.fillStyle = INK; rr(x, W / 2 - pw / 2, y, pw, 66, 33); x.fill(); x.fillStyle = '#fff'; x.fillText(pill, W / 2, y + 46);
+  y += 76;
+  const tx = (t, font, col, lh) => { x.font = font; x.fillStyle = col; for (const l of wrapT(x, t, cw - 100)) { y += lh; x.fillText(l, W / 2, y); } };
+  x.save(); x.shadowColor = 'rgba(27,24,48,.35)'; x.shadowOffsetX = 4; x.shadowOffsetY = 4;
+  tx(duo ? r.c.name : L.r.t, '92px ' + JU, '#ffffff', 104); x.restore();
+  y += 6;
+  tx(duo ? (r.c.real ? r.c.when + ' · 전생에 ' + r.c.rel : r.c.mode === 'apart' ? '같은 시대, 다른 곳에 살았던 사이' : '다음 생에 볼 이야기를 만드는 중') : L.r.e + ' · ' + yr(L.b) + '생 · ' + L.span + '년의 생', '800 36px ' + PR, '#ffffff', 52);
+  x.textAlign = 'left';
+  const by = y + 36, bw = cw - 80, bx = cx + 40;
+  const body = duo ? r.c.story[0] : L.life(r.p1.n)[1].t;
+  let fs = 42, lines;
+  for (;;) { x.font = '500 ' + fs + 'px ' + PR; lines = wrapT(x, body, bw - 80); if (lines.length * fs * 1.55 + 200 <= cy + ch - 50 - by || fs <= 28) break; fs -= 2; }
+  const lh = Math.round(fs * 1.55), bh = Math.min(cy + ch - 44 - by, lines.length * lh + 190);
+  x.fillStyle = '#ffffff'; rr(x, bx, by, bw, bh, 36); x.fill(); x.lineWidth = 6; x.strokeStyle = INK; rr(x, bx, by, bw, bh, 36); x.stroke();
+  let yy = by + 18; x.fillStyle = INK; x.font = '500 ' + fs + 'px ' + PR;
+  for (const l of lines) { yy += lh; x.fillText(l, bx + 40, yy); }
+  yy += 30; x.font = '44px ' + JU; x.fillStyle = '#ff4d2e';
+  for (const l of wrapT(x, duo ? '이번 생 케미 ' + r.c.score + '점' : '“' + L.r.q + '”', bw - 80)) { yy += 56; x.fillText(l, bx + 40, yy); }
+  x.textAlign = 'center'; x.fillStyle = INK;
+  x.font = '64px ' + JU; x.fillText(duo ? '우리 둘은 전생에 무슨 사이였을까?' : '너의 전생은 무엇이었을까?', W / 2, H - 170);
+  x.font = '700 32px ' + PR; x.fillText('재미로 보는 전생 테스트 · 전생도감', W / 2, H - 108);
+  x.textAlign = 'left';
+  return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+}
+function brag(r) {
+  if (r.mode === 'group') {
+    const g = r.g, ps = g.ps, bst = g.best, w = g.worst;
+    return '[전생도감] 우리 단톡방 전생 관계 나옴 ㅋㅋ\n' + (g.bond.none ? '다 같이 모인 전생은 없대. 이 방이 처음이래' : g.bond.names.join(', ') + ' 전생에 ' + j(g.bond.name, '였').replace(/어요$/, '대')) +
+      '\n제일 찰떡: ' + ps[bst.i].n + ' × ' + ps[bst.k].n + (bst.c.real ? ' (전생에 ' + bst.c.rel + ')' : '') +
+      '\n' + g.awards[3].t + ': ' + ps[g.awards[3].i].n + ' (' + g.awards[3].d + ')' + '\n너네 전생도 열어 봐';
+  }
+  if (r.mode === 'couple') {
+    const c = r.c;
+    if (c.real) return '[전생도감] 우리 전생에 ' + j(c.rel, '였').replace(/어요$/, '대') + ' ㅋㅋ\n' + c.when + ', ' + j(c.name, '였').replace(/어요$/, '대') + '\n이번 생에 다시 만난 데는 이유가 있었나 봐. 너도 누구랑 무슨 사이였는지 봐 봐';
+    return '[전생도감] 우리 전생엔 한 번도 못 만났대\n대신 다음 생에서 볼 수 있는 전생의 이야기가 지금 만들어지고 있대 ㅋㅋ\n너는 누구랑 전생에 만났는지 봐 봐';
+  }
+  const p = r.p1, L = p.main; return '[전생도감] 나 전생에 ' + L.r.job + ' ' + j(L.nm, '였').replace(/어요$/, '대') + ' ㅋㅋ\n"' + L.r.q + '"\n전생의 내가 편지까지 남겼는데 좀 찡함…\n너는 전생에 뭐였을까? 혹시 우리 전생에 아는 사이 아니었을까?';
+}
+async function drawGroupCard(r) {
+  const g = r.g, ps = g.ps;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#ffe15a'; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(27,24,48,.08)';
+  for (let yy = 30; yy < H; yy += 60) for (let xx = (yy / 60 % 2) * 30 + 30; xx < W; xx += 60) { x.beginPath(); x.arc(xx, yy, 5, 0, 7); x.fill(); }
+  x.fillStyle = INK; x.font = '64px ' + JU; x.fillText('전생도감', 80, 128);
+  const cx = 70, cy = 180, cw = 940, ch = 1420;
+  x.fillStyle = INK; rr(x, cx + 16, cy + 16, cw, ch, 56); x.fill();
+  x.fillStyle = '#8a5cf6'; rr(x, cx, cy, cw, ch, 56); x.fill();
+  x.lineWidth = 8; x.strokeStyle = INK; rr(x, cx, cy, cw, ch, 56); x.stroke();
+  x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = '60px ' + JU; x.fillText('우리 단톡방의 전생', W / 2, cy + 100);
+  x.imageSmoothingEnabled = false;
+  const n = ps.length, s = n >= 5 ? 9 : 11, cell = cw / n;
+  ps.forEach((p, i) => {
+    const mx = cx + cell * i + cell / 2;
+    PX.draw(x, p.main.r.t, mx - 8 * s, cy + 150, s, true);
+    x.fillStyle = '#fff'; x.font = '800 34px ' + PR; x.fillText(p.n, mx, cy + 150 + 16 * s + 52);
+    x.font = '600 26px ' + PR; for (const [k, l] of wrapT(x, p.main.r.job, cell - 16).slice(0, 2).entries()) x.fillText(l, mx, cy + 150 + 16 * s + 92 + k * 32);
+  });
+  let y = cy + 150 + 16 * s + 180;
+  const bx = cx + 40, bw = cw - 80;
+  const box = (title, lines, col) => {
+    x.font = '500 34px ' + PR;
+    const ls = lines.flatMap(t => wrapT(x, t, bw - 70));
+    const bh = 86 + ls.length * 50;
+    x.fillStyle = '#fff'; rr(x, bx, y, bw, bh, 30); x.fill(); x.lineWidth = 6; x.strokeStyle = INK; rr(x, bx, y, bw, bh, 30); x.stroke();
+    x.textAlign = 'left'; x.fillStyle = col; x.font = '40px ' + JU; x.fillText(title, bx + 34, y + 58);
+    x.fillStyle = INK; x.font = '500 34px ' + PR; ls.forEach((l, k) => x.fillText(l, bx + 34, y + 110 + k * 50));
+    y += bh + 24;
+  };
+  box(g.bond.name, [g.bond.none ? '다 같이 모인 전생은 없었어요. 이 방이 우리의 첫 전생 이야기예요.' : g.bond.names.join(', ') + j(g.bond.names[g.bond.names.length - 1], '은').slice(g.bond.names[g.bond.names.length - 1].length) + ' ' + g.bond.when + ' 같은 곳에 모여 살았어요.'], '#ff4d2e');
+  const top = g.pairs.filter(p => p.c.real).slice(0, 3);
+  if (top.length) box('전생에 이런 사이', top.map(p => ps[p.i].n + ' × ' + ps[p.k].n + ' · ' + p.c.rel), '#3d5afe');
+  x.textAlign = 'center'; x.fillStyle = INK;
+  x.font = '56px ' + JU; x.fillText('너네 단톡방은 전생에 무슨 사이?', W / 2, H - 170);
+  x.font = '700 32px ' + PR; x.fillText('재미로 보는 전생 테스트 · 전생도감', W / 2, H - 108);
+  x.textAlign = 'left';
+  return new Promise(ok => cv.toBlob(b => ok(b), 'image/png'));
+}
+
+/* ---------- 화면 전환 ---------- */
+function show() {
+  S.view = 'test';
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 이벤트 ---------- */
+['n1', 'n2', 'n3', 'n4', 'n5'].forEach(id => $(id).addEventListener('input', e => { S[id] = e.target.value; }));
+$('m-solo').addEventListener('change', () => setMode('solo'));
+$('m-couple').addEventListener('change', () => setMode('couple'));
+$('m-group').addEventListener('change', () => setMode('group'));
+$('addf').onclick = () => { S.gn = Math.min(5, S.gn + 1); setMode('group'); };
+$('delf').onclick = () => { S.gn = Math.max(3, S.gn - 1); setMode('group'); };
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = check(); $('err').textContent = m; if (m) return;
+  S.sel = -1; pending = null; cur = compute();
+  reveal(() => render(true));
+});
+$('result').addEventListener('click', e => {
+  const lv = e.target.closest('[data-life]');
+  if (lv && cur.mode === 'solo') {
+    S.sel = +lv.dataset.life; $('lives').innerHTML = lifeRows(cur.p1); $('detail').innerHTML = lifeDetail(cur.p1, S.sel);
+    $('detail').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return;
+  }
+  const b = e.target.closest('[data-act]'); if (!b || !cur) return;
+  const a = b.dataset.act;
+  if (a === 'card') openCard();
+  else if (a === 'brag') copyBrag('친구한테 보낼 문구를 복사했어요. 단톡방에 붙여 넣어 보세요');
+  else if (a === 'share') {
+    const p = cur.p1;
+    shareThen(() => {
+      S.open[p.key] = p.lives.map((_, i) => i); render(false);
+      setTimeout(() => $('lives').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }), 50);
+    }, '모든 전생이 열렸어요');
+  }
+  else if (a === 'find') {
+    const p = cur.p1, m = b.dataset.k === 'rival' ? p.rival : p.match;
+    shareThen(null, '', '[전생도감] 내 전생 ' + (b.dataset.k === 'rival' ? '티격태격 상대는 ' : '찰떡궁합은 ') + "'" + m.t + "'래. 혹시 너야?\n이름이랑 생일만 넣으면 바로 알 수 있어");
+  }
+  else if (a === 'morerel') { const k = cur.c.A.key + '&' + cur.c.B.key; shareThen(() => { S.mopen[k] = 1; render(false); }, '다른 생의 만남이 열렸어요'); }
+  else if (a === 'peek') { const g = cur; cur = { mode: 'solo', p1: g.g.ps[+b.dataset.i], from: g }; S.sel = -1; render(true); }
+  else if (a === 'backg' && cur.from) { cur = cur.from; render(true); }
+  else if (a === 'duo') { setMode('couple'); $('result').hidden = true; S.shown = false; $('f').scrollIntoView({ block: 'start' }); $('n2').focus(); }
+  else if (a === 'me') { setMode('solo'); S.sel = -1; cur = compute(); render(true); }
+});
+function copyBrag(msg) {
+  navigator.clipboard.writeText(brag(cur) + '\n' + INVITE_URL).then(() => { if (msg) toast(msg); }).catch(() => { if (msg) toast('복사가 안 돼요. 카드 이미지로 보내 보세요'); });
+}
+async function openCard() {
+  $('sheet').hidden = false; $('card').removeAttribute('src'); $('card').alt = brag(cur);
+  if (!blob) blob = await drawCard(cur);
+  if (blob) { if (burl) URL.revokeObjectURL(burl); burl = URL.createObjectURL(blob); $('card').src = burl; }
+}
+$('closesheet').onclick = () => { $('sheet').hidden = true; };
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('sheet').hidden = true; });
+$('save').onclick = () => {
+  if (!blob) return;
+  if (!dl) { toast('카드를 길게 눌러 사진에 저장해 주세요'); return; }
+  dl.save({ filename: '전생도감-카드.png', data: blob }).then(() => toast('카드를 저장했어요')).catch(e => {
+    const c = e && e.code; if (c === 'declined') return;
+    toast(c === 'rate_limited' ? '잠시 뒤 다시 눌러 주세요' : '여기서는 저장이 안 돼요. 카드를 길게 눌러 저장해 주세요');
+  });
+};
+/* ---------- 시작 ---------- */
+function start(d) {
+  if (d && typeof d === 'object') Object.assign(S, d);
+  // 예전 버전에서 공유 없이 열렸던 기록은 지우고 새로 시작해요
+  if (S.ov !== 2) { S.open = {}; S.mopen = {}; S.ov = 2; }
+  if (!S.open || typeof S.open !== 'object') S.open = {};
+  if (!S.mopen || typeof S.mopen !== 'object') S.mopen = {};
+  [1, 2, 3, 4, 5].forEach(n => { $('n' + n).value = S['n' + n] || ''; setBD[n](S['b' + n]); });
+  setMode(S.mode === 'couple' || S.mode === 'group' ? S.mode : 'solo');
+  if (S.shown && !check()) { cur = compute(); render(false); } else { S.shown = false; }
+}
+if (hot && hot.snapshot) hot.snapshot(() => S);
+// claude.ai 밖(일반 웹)에서는 이 기기에만 입력값과 열린 전생을 기억해요. 서버로는 아무것도 보내지 않아요
+const LS = 'jeonsaengdogam.v1';
+function loadLocal() { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } }
+if (!hot) { setInterval(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }, 1500); window.addEventListener('pagehide', () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }); }
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || loadLocal());
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+}
+
+</script>
+</body>
+</html>
